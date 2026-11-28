@@ -40,7 +40,7 @@ export function Hero() {
           <Photo
             photo={photos.hero}
             priority
-            sizes="(min-width: 1280px) 470px, (min-width: 1024px) 40vw, calc(100vw - 32px)"
+            sizes="(min-width: 1024px) min(470px, 40vw), calc(100vw - 32px)"
             className="aspect-[4/3] lg:aspect-[4/5]"
           />
           <figcaption className="relative z-10 mx-3 -mt-14 lg:absolute lg:bottom-10 lg:-left-10 lg:mx-0 lg:mt-0">

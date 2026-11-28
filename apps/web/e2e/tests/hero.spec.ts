@@ -25,13 +25,17 @@ test.describe("Beranda: hero", () => {
       await page.setViewportSize({ width, height: 900 });
       await visit(page, "/");
       const found = await page.evaluate(() => {
-        const photo = document.querySelector("main .photo-frame")!.getBoundingClientRect();
+        const frame = document.querySelector("main .photo-frame")!;
+        const photo = frame.getBoundingClientRect();
         const h1 = document.querySelector("h1")!;
+        const textRight = h1.parentElement!.getBoundingClientRect().right;
         const lineHeight = parseFloat(getComputedStyle(h1).lineHeight);
         const cta = [...document.querySelectorAll("[data-testid=site-header] a")].find((a) => /Coba gratis/.test(a.textContent ?? ""));
         return {
           photoRight: photo.right,
           photoLeft: photo.left,
+          textRight,
+          cornerRight: getComputedStyle(frame).borderTopRightRadius,
           headerRight: cta?.getBoundingClientRect().right ?? null,
           viewport: document.documentElement.clientWidth,
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -42,6 +46,10 @@ test.describe("Beranda: hero", () => {
       expect(found.lines).toBeLessThanOrEqual(5);
       // Never the screen edge: at least the page gutter is left on the right.
       expect(found.viewport - found.photoRight).toBeGreaterThanOrEqual(15);
+      // Rounded on every corner, including the right one that used to be square against the screen edge.
+      expect(found.cornerRight).not.toBe("0px");
+      // Side by side from 1024 px: the photo never runs under the text column.
+      if (width >= 1024) expect(found.photoLeft).toBeGreaterThanOrEqual(found.textRight);
       // From 1024 px the photo lines up with the header's right edge (the "Coba gratis" button on desktop).
       if (width >= 1024) expect(Math.abs(found.photoRight - (found.headerRight ?? -1))).toBeLessThanOrEqual(1);
       await close();
