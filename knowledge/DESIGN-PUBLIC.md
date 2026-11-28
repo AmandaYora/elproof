@@ -1,144 +1,182 @@
 # DESIGN-PUBLIC.md — Situs publik ElProof (12 halaman sebelum masuk)
 
-> Status: arah "Bukti yang Terlihat" sejak 16 Nov 2026 (ADR-0045; riset dan brief: `docs/plan/redesign-situs-publik/BRIEF.md`).
-> Bagian di bawah yang masih menyebut plum/blush adalah arah lama "Janji Terbukti" (ADR-0038); nilai warna yang berlaku ada di §3.
-> Dipakai sejak 10 Nov 2026 (ADR-0038). Ringkasan dari brief desain bersumber tugas redesain halaman publik (riset
-> 10 Nov 2026; sumber di §8). Aplikasi setelah login mengikuti `DESIGN.md`; dokumen ini hanya untuk Beranda, Tentang Kami,
-> FAQ, Kontak, Syarat & Ketentuan, Kebijakan Privasi, Pemrosesan Data, Kebijakan Refund, Masuk, Daftar, Siapkan workspace,
-> dan Undangan.
+> Status: arah **"Surat undangan"** sejak 28 Nov 2026 (ADR-0052, mempersempit ADR-0045). Aplikasi setelah login mengikuti
+> `DESIGN.md`; dokumen ini hanya untuk Beranda, Tentang kami, FAQ, Kontak, empat halaman hukum, Masuk, Daftar, Siapkan
+> workspace, dan Undangan. Riset dan brief tugas T-20261128-1; sumber di §12.
 
 ## 1. Kasus dan arah
 
-- **Audiens:** pemilik dan tim WO Indonesia yang menilai ElProof sebelum mendaftar, banyak dari tautan WhatsApp/Instagram di
-  HP Android kelas menengah. Pertanyaan yang harus terjawab dalam beberapa detik: "Ini untuk WO seperti saya? Apa bedanya
-  dengan WhatsApp + spreadsheet? Berapa harganya? Bagaimana mulai?"
-- **Arah terpilih (pengguna):** **"Janji Terbukti"** — editorial yang tenang dan hangat: plum tua, emas segel hanya sebagai
-  hiasan, latar putih dengan pita blush. **Satu keluarga huruf** (Plus Jakarta Sans), judul tebal dan rapat. Keanggunan
-  datang dari warna, ruang kosong, segel, dan komposisi, bukan dari huruf serif.
-- **Elemen khas:** segel bukti (`ProofSeal`) yang dicapkan satu kali pada pembayaran yang sudah diverifikasi di pratinjau
-  Portal Klien. Segel hanya muncul pada hal yang benar-benar terverifikasi.
-- **Logo:** logo navy-emas (`AppLogoMark`) + nama ElProof (`BrandMark`), sama di header, footer, dan layar masuk.
-- **Arah sekarang (16 Nov 2026, ADR-0045):** navy + emas segel dari logo; hero = judul lebar + `HeroScreens` (WO Console + Portal Klien,
-  segel yang sama pada "Termin 2" di kedua layar); pita bukti berisi fakta yang bisa dicek; bento `Journey` "Dari H-180 sampai hari H";
-  kartu harga; WhatsApp di header, di samping setiap "Coba gratis", dan bilah aksi HP yang muncul setelah hero lewat.
-- **Copy (16 Nov 2026, keputusan pemilik):** ditulis dari sudut pandang pemilik WO, di dua pilar yang mereka pedulikan:
-  **kerja tim lebih ringan** (efektif, efisien) dan **klien lebih percaya, penjualan ikut naik**. Hero "Kerja tim lebih ringan,
-  klien makin percaya."; pita di bawah hero berisi manfaat (bukan siapa pembuatnya); bento = pilar 1; pita navy = pilar 2.
-  Setiap manfaat disertai mekanismenya (fitur yang benar-benar ada), tanpa angka yang tidak bisa dibuktikan. Siapa pembuatnya
-  (Elcodelabs) cukup di footer dan Tentang Kami.
+- **Audiens:** pemilik dan tim wedding organizer (WO) Indonesia yang menilai ElProof sebelum mendaftar, kebanyakan dari tautan
+  WhatsApp atau Instagram di HP Android. Pertanyaan yang harus terjawab dalam beberapa detik: "Ini untuk WO seperti saya?
+  Apa bedanya dengan WhatsApp + spreadsheet? Berapa harganya? Bagaimana mulai?"
+- **Arah:** campuran tepercaya + hangat. Kertas undangan hangat (`--paper`) sebagai latar, navy logo sebagai warna kerja dan
+  pita gelap, emas logo hanya untuk segel dan garis. Judul pakai **Lora** (serif, semibold), isi **Plus Jakarta Sans**.
+  Foto pernikahan Indonesia berlisensi bebas membawa kehangatan; layar produk dan slip bukti membawa kepercayaan.
+- **Elemen khas:** slip bukti (`ProofSlip`) yang menempel di foto: satu bukti nyata dari pernikahan contoh, dengan tepi emas dan
+  segel "Terverifikasi". Teksnya membawa seluruh arti; segel dan kemiringan hanya hiasan.
+- **Logo:** `BrandMark` (logo navy-emas + nama), sama di header, footer, dan layar masuk.
+- **Bukti sosial hanya satu:** jumlah WO ("20+"), dibaca dari API, tersembunyi bila kurang dari 20 (§10). Tanpa testimoni, tanpa
+  logo pelanggan, tanpa angka lain tentang pengguna.
 
 ## 2. Temuan → keputusan (ringkas)
 
 | Temuan | Keputusan |
 |---|---|
-| Landing B2B yang dinilai profesional menaruh UI produk nyata dan judul spesifik di atas lipatan [linear][attio][stripe] | Hero = judul tentang hasil untuk WO + pratinjau Portal Klien (HTML/CSS, bukan gambar/video) |
-| Demo interaktif pendek (≤ 6 langkah, tanpa formulir gerbang) lebih efektif dari video; di HP perlu bentuk khusus [navattic] | Pratinjau WO Console bertab yang bisa diklik + cerita H-180 → hari H; dimuat lazy |
-| Pesaing lokal tanpa harga publik atau dengan klaim yang tidak cocok hitungannya [gatera][yourdae][aksana] | Harga dari data paket aktif, "Paling hemat"/"Hemat X%" dihitung, tanpa superlatif dan tanpa testimoni |
-| Scrolljacking membingungkan; animasi saat menggulir harus bisa dimatikan [nng-scrolljack][wcag-233] | Reveal CSS saja, hanya Beranda/Tentang, mati bila "kurangi gerakan"; tanpa parallax |
+| Landing B2B yang dinilai profesional menaruh UI produk nyata dan judul spesifik di atas lipatan [linear][attio][stripe] | Hero = judul tentang hasil untuk WO + foto + slip bukti; layar produk langsung di bawahnya |
+| Pesaing lokal sering tanpa harga publik atau dengan klaim yang tidak cocok hitungannya [gatera][yourdae][aksana] | Harga dari data paket aktif, tanpa superlatif dan tanpa testimoni |
+| Foto nyata orang dan tempat meningkatkan rasa percaya jika bukan stok yang jelas-jelas generik | Foto pernikahan adat Indonesia berlisensi Pexels/Unsplash, bingkai `.photo-frame` yang menyamakan warna (§6) |
+| Scrolljacking membingungkan; animasi saat menggulir harus bisa dimatikan [nng-scrolljack][wcag-233] | Reveal CSS saja, hanya Beranda dan Tentang kami, mati bila "kurangi gerakan"; tanpa parallax |
 | Masuk/daftar: tombol Google sama menonjol, formulir di atas pada HP, `autocomplete` benar [google-brand][webdev-signup] | Tata letak terbelah; di HP formulir lebih dulu, panel foto disembunyikan |
 
 ## 3. Token (`src/theme/theme.css` + permukaan di `marketing.css`)
 
-Sejak ADR-0045 (16 Nov 2026) palet navy + emas dipakai semua permukaan; `marketing.css` hanya mengganti permukaan publik (halaman
-putih, pita kabut, garis). Tabel kontras lengkap: `DESIGN.md` §4.1.
+Palet navy + emas dipakai semua permukaan (ADR-0045). `marketing.css` hanya mengganti permukaan publik: `<html data-surface="marketing">`
+(`useDocumentSurface`) menukar `--background` ke kertas, `--muted`/`--secondary` ke kertas dalam, `--border` ke garis kertas.
+Kartu tetap putih di atas kertas. Tabel kontras aplikasi: `DESIGN.md` §4.1.
 
 | Peran | Nilai | Kontras (dihitung) |
 |---|---|---|
-| `--background` / `--card` | #FFFFFF | — |
-| `--foreground` | #0B1B43 | 16,77:1 di putih · 14,82:1 di kabut |
-| `--muted` (pita kabut) | #EEF1F7 | — |
-| `--muted-foreground` | #4F5A78 | 6,85:1 di putih · 6,05:1 di kabut |
-| `--input` (batas kontrol) | #7A84A0 | 3,73:1 di putih · 3,29:1 di kabut |
-| `--primary` navy (tombol, pita gelap, fokus) | #0B1B43 | 16,77:1 dengan teks putih |
+| `--paper` (latar halaman publik) | #FAF7F2 | — |
+| `--paper-deep` (pita bagian, permukaan tenang) | #EFE7D8 | `--muted-foreground` 5,57:1 · `--seal-text` 5,16:1 |
+| `--paper-line` (garis, hiasan) | #DDD3C2 | non-teks |
+| `--foreground` / `--primary` navy | #0B1B43 | 16,77:1 di putih |
+| `--muted-foreground` | #4F5A78 | 6,85:1 di putih |
 | `--seal` emas (segel, garis, ikon di latar terang; non-teks) | #B4853D | 3,30:1 di putih |
 | `--seal-on-primary` emas logo (di pita navy, boleh teks) | #E0B074 | 8,49:1 di navy |
 | `--seal-text` / `--seal-soft` | #7A5A1E / #F8F0E1 | 5,60:1 |
-| `--highlight-text` (mis. "H-180") | #8A5A12 | 5,91:1 di putih |
 | `--on-primary-muted` (teks redup di navy) | #C3CBE0 | 10,33:1 |
 
-Status (Lunas, Belum dibayar) tetap memakai token status konsol + ikon + teks. Huruf: Plus Jakarta Sans; skala judul
-satu sumber di `homepage/components/typography.ts` (`TYPE`), semua **bold 700** (bukan extrabold) dengan tracking tipis:
-hero 52/44/34 px (desktop/tablet/HP, line-height 1,12, dua baris di desktop), h1 halaman lain 40/30 px, h2 bagian 34/26 px,
-subjudul 21/19 px. Judul hanya mengantar; yang "keras" adalah layar produk (18 Nov 2026: hero 72 px extrabold dinilai
-pemilik terlalu besar dan tidak profesional). Badan 16–18 px, baris ≤ 70 karakter; uang "Rp1.500.000" tabular. Sudut: kontrol & tombol pil, kartu 16 px, bingkai HP 32–40 px. Target sentuh ≥ 44 px (CTA 48 px).
+Warna di komponen selalu lewat token semantik (`bg-paper`, `bg-primary`, `text-seal-text`, …); tanpa hex dan tanpa palet mentah.
 
-## 4. Susunan halaman
+## 4. Huruf dan skala
 
-- **Beranda:** hero (judul + Portal Klien dengan segel) → pita fakta → cara kerja H-180 → hari H (`#cara-kerja`) →
-  pratinjau WO Console yang bisa diklik → dua layar, satu catatan (pita plum) → harga (`#harga`) → pertanyaan umum ringkas
-  → ajakan penutup. **Satu contoh data** untuk semua ilustrasi (hero, kartu "Cara kerja", pratinjau): `homepage/data/sample.ts`
-  (Raka & Dinda, Sabtu 12 Des 2026, kontrak Rp45.000.000 = uang muka 30% + Termin 2 40% + pelunasan 30%, diverifikasi Rina,
-  dipotret pada H-32). Angka H-, jumlah, dan tanggal diturunkan dari situ; jangan menulis angka contoh langsung di komponen
-  (QA FQ-11). Grid satu kolom di HP memakai `grid-cols-1` (`minmax(0,1fr)`), bukan trek `auto` yang melebar ke baris
-  terpanjang (QA RT-05; dijaga `structure.spec.ts` "no sideways scroll at 360 and 375 px").
-- **Tentang kami:** satu kolom prosa, tiga prinsip, ajakan.
-- **FAQ:** akordeon berkelompok, setiap pertanyaan punya tautan `#id`. Tidak menyebut nama paket atau harga (halaman
-  diprarender; paket yang dijual dibaca langsung oleh bagian Harga, QA FQ-10).
-- **Kontak:** WhatsApp dengan pesan terisi, email, jam layanan, alamat; tanpa formulir pajangan.
-- **Halaman hukum:** tata letak baca, daftar isi lengket (desktop) / lipat (HP). Di bawah judul selalu ada penyelenggara
-  (`COMPANY` + `CONTACT` di `homepage/data/contact.ts`: PT Prayora Karya Pratama (Elcodelabs), alamat, kontak pelindungan
-  data; QA FQ-12). Istilah mengikuti glosarium aplikasi (proyek, klien, jadwal/tahapan, progres, baca-saja, Portal Klien,
-  anggota tim, workspace; "Owner" tetap karena nama peran terkunci) dan didefinisikan sekali di Syarat dan ketentuan §1
-  (QA FQ-09); `check:terms` juga memindai paragraf `body: [...]`.
-- **Nama halaman:** sentence case dan satu sumber: judul di `PUBLIC_PAGES` dipakai tab, h1 halaman hukum, tautan menu dan
-  footer, sitemap, dan Open Graph ("Tentang kami", "Syarat dan ketentuan", "Kebijakan privasi", "Perjanjian pemrosesan
-  data", "Kebijakan refund"; QA FQ-14).
-- **Masuk, Daftar, Siapkan workspace, Undangan:** `AuthSplitLayout` — panel plum dengan foto dari Platform Console (segel bila
-  tidak ada foto), formulir di kanan; h1 di kolom formulir.
+Satu sumber: `homepage/components/typography.ts` (`TYPE`). Judul h1–h3 di permukaan publik **Lora 600**, tracking −0,01em
+(aturan di `marketing.css`, tidak berlapis, jadi `font-bold` di h1–h3 tidak berlaku); ukuran dan tinggi baris dari `TYPE`.
+Badan Plus Jakarta Sans, tidak lebih tebal dari semibold.
 
-## 5. Gerak dan aksesibilitas
+| Peran | Desktop | Tablet | HP |
+|---|---|---|---|
+| `display` (h1 hero Beranda) | 56/60 | 44/50 | 34/40 |
+| `pageTitle` (h1 halaman lain) | 40/46 | 40/46 | 34/40 |
+| `sectionTitle` (h2 bagian) | 36/42 | 36/42 | 28/34 |
+| `subTitle` (h2/h3 dalam bagian) | 22/28 | 22/28 | 20/26 |
+| `lead` | 18/30 | 18/30 | 17/28 |
+| `body` | 17/28 | 17/28 | 16/26 |
+
+Lora variabel menambah ±38 KB ke berkas huruf; dimuat hanya oleh `MarketingLayout` dan layar masuk (`theme/heading-font`),
+tidak oleh konsol. Baris ≤ 70 karakter; uang tabular. Target sentuh ≥ 44 px.
+
+## 5. Beranda
+
+Urutan mengikuti cara pemilik WO memutuskan: masalah → akibat → solusi → bukti → jaminan → ajakan.
+
+1. `Hero`: judul (elemen LCP), satu foto (satu-satunya gambar eager), `ProofSlip` di sudut kiri bawah foto (dari 1024 px foto
+   melebar ke tepi kanan layar); tombol utama "Coba gratis 14 hari" dan "Tanya lewat WhatsApp".
+2. `ProductScreens`: layar produk (WO Console dan Portal Klien) dari data contoh, dimuat lazy.
+3. `TrustBand`: "20+ wedding organizer terdaftar di ElProof", hanya bila API memberi angka (§10).
+4. `Problem`: biaya WhatsApp + spreadsheet (kehilangan bukti bayar, jadwal terselip), tiap butir dengan mekanisme fitur.
+5. `Steps`: cara kerja (`#cara-kerja`).
+6. `Guarantee`: apa yang dijanjikan dan dilakukan hari ini (§10).
+7. `Pricing` (`#harga`, §9), `HomeFaq`, lalu `ClosingCta`.
+
+**Satu contoh data** untuk semua ilustrasi: `homepage/data/sample.ts` (Raka & Dinda, Sabtu 12 Des 2026; kontrak
+Rp45.000.000 = uang muka 30% + termin + pelunasan; diverifikasi Rina). Angka dan tanggal diturunkan dari situ, jangan ditulis
+langsung di komponen (QA FQ-11). Setiap slip dan layar yang memuatnya berlabel "Contoh data"; ia ilustrasi produk, bukan klaim
+tentang seseorang.
+
+`ProofSlip` (`components/ProofSlip.tsx`): kartu putih, tepi atas emas 3 px, judul, nilai (Lora), "Terverifikasi oleh …", label
+contoh, segel (`ProofSeal`, `aria-hidden`). Miring 1,5° dari 768 px; di HP lurus di dalam gutter halaman.
+
+## 6. Foto
+
+- **Satu berkas sumber dan lisensi:** `src/assets/photos/CREDITS.md` (fotografer, halaman foto, lisensi Pexels/Unsplash, ukuran
+  ekspor). Foto tanpa baris di berkas itu tidak boleh dipakai.
+- Ekspor AVIF + WebP lebar 640/960/1280 px (tidak melebihi sumber); `Photo` (`shared/components/ui/Photo.tsx`) memilih sumber dengan
+  `srcset`/`sizes`, `width`/`height` tetap supaya tidak bergeser. Hanya foto hero yang eager.
+- `.photo-frame` (tidak berlapis, di `marketing.css`): sudut membulat, pencucian navy 8% (`mix-blend-mode: multiply`) supaya foto
+  yang berbeda tampak satu seri. Bungkus foto dengan `div` bila perlu posisi mutlak (aturan ini mengalahkan utilitas Tailwind).
+- Wajah boleh tampil dengan keterangan netral: tanpa nama, tanpa "klien kami", tanpa menyiratkan orang di foto memakai ElProof,
+  tidak untuk iklan berbayar. Lisensi tidak menjamin ada persetujuan tertulis dari orang di foto.
+- Bukan foto: untaian melati dipakai sebagai tekstur dekoratif (alt kosong).
+
+## 7. Halaman lain
+
+- **Tentang kami:** identitas PT (PT Prayora Karya Pratama / Elcodelabs, Bandung), apa yang dikerjakan, cara menjaga data
+  (butir yang sama dengan kebijakan privasi), kontak, ajakan. Tanpa kisah pendiri, tanpa foto tim, tanpa angka pengguna.
+- **FAQ, Kontak, Syarat dan ketentuan, Kebijakan privasi, Perjanjian pemrosesan data, Kebijakan refund:** isi tidak diubah;
+  mewarisi bingkai (header, footer, kertas, Lora). FAQ tidak menyebut nama paket atau harga (diprarender; QA FQ-10). Halaman
+  hukum: daftar isi lengket (desktop) / lipat (HP); penyelenggara di bawah judul (`COMPANY` + `CONTACT` di
+  `homepage/data/contact.ts`, QA FQ-12); istilah mengikuti glosarium, didefinisikan sekali di Syarat dan ketentuan §1 (QA FQ-09).
+- **Nama halaman:** sentence case, satu sumber: judul di `PUBLIC_PAGES` dipakai tab, h1 halaman hukum, menu, footer, sitemap,
+  dan Open Graph (QA FQ-14).
+- **Masuk, Daftar, Siapkan workspace, Undangan:** `AuthSplitLayout` (`modules/auth/components`): panel foto bertepi kertas dengan
+  `AuthAside` (judul + isi + slip contoh pada Daftar), formulir di kartu putih di sisi lain; h1 di kolom formulir. Di HP formulir
+  lebih dulu, panel foto disembunyikan. Daftar menjelaskan isi masa coba 14 hari dan, bila `?paket=<id>`, kotak "Paket pilihan Anda".
+- **Footer:** `MarketingLayout`, kertas, lima kolom: merek, Produk, Perusahaan, Legal, Hubungi kami (email, WhatsApp, alamat, jam).
+
+## 8. Gerak dan aksesibilitas
 
 - `.reveal`: CSS `animation-timeline: view()` dalam `@supports` + `prefers-reduced-motion: no-preference`; opacity + ≤ 12 px
-  selama paruh pertama elemen masuk layar, terikat posisi gulir (bisa diputar balik saat elemen keluar lewat bawah); hanya
-  Beranda dan Tentang; tidak pada harga, FAQ, formulir, atau hukum. Tidak ada JavaScript yang menyembunyikan isi.
-- Gerak yang menjawab tindakan (pudar singkat saat langkah "Cara kerja" atau tab pratinjau dipilih) boleh, di balik `motion-safe:`.
-- `.seal-press`: satu momen ekspresif (≤ 700 ms) di hero; statis bila "kurangi gerakan".
-- Tab pratinjau pola APG (panah, Home/End); akordeon dengan `aria-expanded`; "Lewati ke isi"; fokus 2 px warna plum.
+  selama paruh pertama elemen masuk layar; hanya Beranda dan Tentang kami; tidak pada harga, FAQ, formulir, atau hukum.
+  **Tidak ada JavaScript yang menyembunyikan isi.**
+- `.seal-press`: satu-satunya momen ekspresif, segel dicapkan sekali (≤ 700 ms) pada slip hero; statis bila "kurangi gerakan".
+- Gerak yang menjawab tindakan (tab pratinjau, akordeon) boleh, di balik `motion-safe:`. Kerangka muat harga berdenyut hanya
+  di bawah `motion-safe:`.
+- Tab pratinjau pola APG (panah, Home/End); akordeon `aria-expanded`; "Lewati ke isi"; fokus 2 px:
+  `focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring`.
+- Tidak ada luapan ke samping di 360 dan 375 px (dijaga `structure.spec.ts`; grid satu kolom memakai `grid-cols-1`).
+- Render pertama halaman publik tidak boleh bergantung pada browser (ukuran layar, storage, query string): baca di efek.
 
-## 6. Harga
+## 9. Harga
 
-Sumber `GET /api/v1/public/plans` (ADR-0038). Baris per paket, urut durasi; "RpX per bulan" dihitung; "Paling hemat" untuk
-harga per bulan termurah (tidak ada bila seri); "Hemat X%" terhadap paket terpendek. Memuat = kerangka tanpa angka; galat
-atau kosong = ajakan bertanya lewat WhatsApp.
+Sumber `GET /api/v1/public/plans` (ADR-0038). Baris per paket, urut durasi; "RpX per bulan" dihitung; "Paling hemat" untuk harga
+per bulan termurah; "Hemat X%" terhadap paket terpendek. Memuat = kerangka tanpa angka; galat atau kosong = ajakan bertanya
+lewat WhatsApp. Judul dan pengantar mengikuti data (`pricingIntro`, EP-14), tidak pernah menjanjikan pilihan yang tidak ada:
 
-Judul dan pengantar bagian harga mengikuti data (`pricingIntro`, EP-14), tidak pernah menjanjikan pilihan yang tidak ada:
+| Paket aktif | Judul |
+|---|---|
+| belum terbaca / galat / kosong | Harga terbuka |
+| satu paket | Harga terbuka, satu paket |
+| beberapa paket, satu durasi | Harga terbuka, pilih paketnya |
+| beberapa durasi | Harga terbuka, pilih lamanya |
 
-| Paket aktif | Judul | Pengantar |
-|---|---|---|
-| belum terbaca / galat / kosong | Harga terbuka | Mulai dengan coba gratis 14 hari. Tanpa kartu kredit. |
-| satu paket | Harga terbuka, satu paket | … lanjutkan dengan paket {nama}, ditagih per bulan / per N bulan. |
-| beberapa paket, satu durasi | Harga terbuka, pilih paketnya | … pilih paket yang sesuai kebutuhan tim Anda; semuanya ditagih … |
-| beberapa durasi | Harga terbuka, pilih lamanya | … pilih paket sesuai lama yang Anda butuhkan. |
+Kartu harga (`Pricing`) berlatar navy dengan daftar isi paket, catatan "Harga dalam Rupiah", dan langkah "Setelah Anda mendaftar".
+`/daftar?paket=<id>`: kotak paket pilihan; id tidak dikenal, paket nonaktif, atau API gagal → Daftar biasa.
 
-Satu paket saja → tombol "Pilih paket" berwarna utama. Fitur paket ditulis admin di Platform Console (data, bukan teks
-UI); formulir paket ElProof mengingatkan agar ditulis dalam bahasa Indonesia.
+## 10. Salinan dan klaim
 
-**Daftar dengan paket (`/daftar?paket=<id>`):** kotak "Paket pilihan Anda" (nama, harga, periode, tautan "Ganti paket" ke
-`/#harga`) dan catatan bahwa pendaftaran dimulai dengan coba gratis 14 hari tanpa tagihan; paket dibayar nanti di menu
-Langganan dan masa langganannya dimulai setelah masa coba habis (`SubscriptionPage`: sisa masa coba dipertahankan).
-Id yang tidak dikenal, paket nonaktif, atau API gagal → Daftar biasa tanpa kotak. Kotak muncul setelah data paket
-terbaca (render pertama sama dengan HTML prarender).
+Teks yang dibaca orang berbahasa Indonesia, satu istilah glosarium per konsep (`check:terms` hijau). Kalimat jujur: setiap klaim
+adalah hal yang dilakukan produk atau perusahaan hari ini.
 
-## 6a. Mesin pencari (ADR-0043)
+- **Boleh (psikologi jujur):** coba gratis 14 hari tanpa kartu; harga terbuka; manfaat spesifik dengan mekanismenya; kerugian
+  WhatsApp + spreadsheet yang nyata (bukti bayar hilang, jadwal terselip); otoritas = PT Prayora Karya Pratama dan keamanan data.
+- **Tidak boleh:** kelangkaan atau desakan palsu, superlatif, testimoni atau logo karangan, angka pengguna selain di bawah,
+  "klien kami" di foto, janji yang tidak ditulis di kebijakan.
+- **Jaminan (`Guarantee`):** enam butir, semua bisa dicek: masa coba, harga terbuka, pemisahan data, akses internal dibatasi,
+  data tidak dihapus otomatis saat langganan berakhir, PT penyelenggara.
+- **Angka "20+":** satu-satunya angka tentang pengguna. Sumber `GET /api/v1/public/stats` →
+  `{weddingOrganizerCount: number | null}` (`Cache-Control: public, max-age=300`). **API yang menghitung dan membulatkan**:
+  jumlah workspace WO (`tenants`) yang tidak ditangguhkan (`is_suspended = 0`) dan tidak ditandai internal
+  (`manual_activations.reason = 'internal'`), dibulatkan ke bawah ke kelipatan 10, `null` bila jumlah sebenarnya < 20. Frontend
+  tidak menghitung apa pun: `TrustBand` mencetak angkanya diikuti "+", dan tidak menampilkan apa-apa saat memuat, galat, bentuk
+  jawaban salah, atau `null`. Dijaga `e2e/tests/stats.spec.ts` (19 → tersembunyi; 20, 21, 30, 140 → tercetak apa adanya) dan tes
+  Go. Definisi "workspace WO" yang dipakai API perlu dikonfirmasi terhadap data production (hanya baca) sebelum rilis.
+- **Slot kisah pendiri:** sengaja tidak dirender; tidak ada cerita yang boleh dikarang.
 
-Sepuluh halaman (`PUBLIC_PAGES`: Beranda, Tentang Kami, FAQ, Kontak, empat halaman hukum, Daftar, Masuk) ditulis ke HTML
-saat build dengan judul, deskripsi, canonical, Open Graph/Twitter, dan isinya sendiri, lalu dihidrasi di browser.
-`sitemap.xml` memuat halaman yang boleh diindeks (tanpa Masuk); alamat yang tidak dikenal router dijawab 404 oleh server.
-Render pertama halaman publik tidak boleh bergantung pada browser (ukuran layar, storage, query string): baca di efek
-atau lewat `useMediaQuery`.
+## 11. Mesin pencari (ADR-0043)
 
-## 7. Anti-pola
+Sepuluh halaman (`PUBLIC_PAGES`: Beranda, Tentang kami, FAQ, Kontak, empat halaman hukum, Daftar, Masuk) ditulis ke HTML saat build
+dengan judul, deskripsi, canonical, Open Graph/Twitter, dan isinya sendiri, lalu dihidrasi di browser. `sitemap.xml` memuat
+halaman yang boleh diindeks (tanpa Masuk); alamat yang tidak dikenal router dijawab 404 oleh server. Bagian "20+" tidak ada
+di HTML prarender (angka dibaca di browser); dua panggilan API di Beranda (`plans` dan `stats`) dicatat di `perf-budget.json`.
 
-Gradien/kaca dekoratif, satu frasa diwarnai beda di judul, label huruf kapital di atas judul, kartu ikon seragam, angka
-atau logo pelanggan yang tidak benar, superlatif, hex di komponen, isi yang disembunyikan menunggu JavaScript.
-
-## 8. Sumber (diakses 10 Nov 2026)
+## 12. Sumber (diakses 10 dan 28 Nov 2026)
 
 [linear] https://linear.app/ · [attio] https://attio.com/ · [stripe] https://stripe.com/ · HoneyBook https://www.honeybook.com/ ·
 Aisle Planner https://www.aisleplanner.com/ · [gatera] https://gatera.id/ · [yourdae] https://yourdae.com/ · [aksana]
-https://aksana.co.id/ · [navattic] https://navattic.com/report/state-of-the-interactive-product-demo-2026 · [nng-scrolljack]
-https://www.nngroup.com/articles/scrolljacking-101/ · NN/g harga https://www.nngroup.com/articles/show-price/ · [wcag-233]
-https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html · [google-brand]
-https://developers.google.com/identity/branding-guidelines · [webdev-signup] https://web.dev/articles/sign-up-form-best-practices ·
-Scroll-driven animations https://developer.chrome.com/docs/css-ui/scroll-driven-animations · DataReportal Indonesia 2026
-https://datareportal.com/reports/digital-2026-indonesia
+https://aksana.co.id/ · [nng-scrolljack] https://www.nngroup.com/articles/scrolljacking-101/ · NN/g harga
+https://www.nngroup.com/articles/show-price/ · [wcag-233] https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html ·
+[google-brand] https://developers.google.com/identity/branding-guidelines · [webdev-signup]
+https://web.dev/articles/sign-up-form-best-practices · Scroll-driven animations
+https://developer.chrome.com/docs/css-ui/scroll-driven-animations · Lisensi foto: https://www.pexels.com/license/ ·
+https://unsplash.com/license · Foto dan fotografer: `src/assets/photos/CREDITS.md`

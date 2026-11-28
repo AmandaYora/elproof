@@ -148,7 +148,7 @@ export default function InvitationPage() {
 
         {loadError && (
           <>
-            <h1 className="text-[28px] leading-tight font-extrabold tracking-[-0.03em] text-foreground">Link tidak dapat dipakai</h1>
+            <h1 className="text-[28px] leading-[34px] text-foreground">Link tidak dapat dipakai</h1>
             <p role="alert" className="mt-3 text-[14px] leading-relaxed text-text-secondary">
               {loadError}
             </p>
@@ -164,7 +164,7 @@ export default function InvitationPage() {
         {info && (
           <>
             <p className="text-[13px] font-medium text-text-secondary">{info.tenantName || "ElProof"}</p>
-            <h1 className="mt-1 text-[28px] leading-tight font-extrabold tracking-[-0.03em] text-foreground">
+            <h1 className="mt-1 text-[28px] leading-[34px] text-foreground">
               {isStaff ? `Halo, ${info.displayName}` : isReset ? "Atur ulang kata sandi" : `Halo, ${info.displayName}`}
             </h1>
             <p className="mt-2 text-[13.5px] leading-relaxed text-text-secondary">

@@ -102,8 +102,16 @@
   --radius-md: 8px;
   --radius-lg: 12px;
 
-  /* Type: one family everywhere (ADR-0039). */
+  /* Paper (public site and sign-in only, ADR-0052): the warm page and band colours of the invitation look. The
+     consoles never use them; marketing.css assigns them to the surface tokens. --paper-line is decorative (rules). */
+  --paper: #faf7f2;
+  --paper-deep: #efe7d8; /* --muted-foreground on it 5.57:1, --seal-text 5.16:1 */
+  --paper-line: #ddd3c2;
+
+  /* Type: Plus Jakarta Sans for everything people read and use (ADR-0039). Lora only for headings on the public site
+     and the sign-in/sign-up screens (ADR-0052); consoles keep --font-sans. */
   --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Lora Variable", Lora, Georgia, "Times New Roman", serif;
 
   /* One z-index scale (DESIGN.md §4.4). */
   --z-sticky: 10;
@@ -187,6 +195,12 @@
   --color-seal-soft: var(--seal-soft);
   --color-highlight-text: var(--highlight-text);
   --color-on-primary-muted: var(--on-primary-muted);
+
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-paper-line: var(--paper-line);
+
+  --font-heading: var(--font-heading);
 
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);

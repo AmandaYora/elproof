@@ -90,8 +90,8 @@ export default function WorkspaceSetupPage() {
         />
       }
     >
-      <form ref={formRef} onSubmit={(e) => void handleSubmit(e)} noValidate className="rounded-2xl border border-border bg-card p-6 sm:p-9">
-        <h1 className="text-[28px] leading-tight font-extrabold tracking-[-0.03em] text-foreground">Buat workspace WO</h1>
+      <form ref={formRef} onSubmit={(e) => void handleSubmit(e)} noValidate className="rounded-lg border border-paper-line bg-card p-6 sm:p-9">
+        <h1 className="text-[28px] leading-[34px] text-foreground">Buat workspace WO</h1>
         <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] text-text-secondary">
           <span>
             Daftar sebagai <span className="font-semibold text-text-primary">{name || email}</span>

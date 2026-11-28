@@ -1,109 +1,166 @@
 import { Link } from "react-router-dom";
+import { MapPin, MessageCircle, Mail, Clock3 } from "lucide-react";
 import { ROUTE_PATHS } from "@/app/routes/route-paths";
+import { photos } from "@/assets/photos";
 import { Container } from "@/modules/homepage/components/Container";
-import { ctaClass } from "@/modules/homepage/components/cta";
+import { ProofSlip } from "@/modules/homepage/components/ProofSlip";
+import { ClosingCta } from "@/modules/homepage/components/home/ClosingCta";
+import { textLinkClass } from "@/modules/homepage/components/cta";
 import { TYPE } from "@/modules/homepage/components/typography";
-import { ProofSeal } from "@/modules/homepage/components/ProofSeal";
-import { CONTACT } from "@/modules/homepage/data/contact";
+import { COMPANY, CONTACT } from "@/modules/homepage/data/contact";
+import { SAMPLE } from "@/modules/homepage/data/sample";
+import { Photo } from "@/shared/components/ui/Photo";
+import { formatCurrency } from "@/shared/lib/formatters";
 import { usePageMeta } from "@/shared/hooks/usePageMeta";
 import { PUBLIC_PAGES } from "@/app/routes/public-pages";
 
-const H2 = TYPE.sectionTitle;
+// Tentang kami says who runs ElProof and how to reach them, and nothing else (ADR-0052): no founder story, no team photo,
+// no number of users. Every sentence below is a fact the product, the legal pages or the contact data already state.
 
-const PRINCIPLES = [
-  {
-    title: "Bukti di setiap angka penting",
-    body: "Pembayaran, tahapan, dan dokumen dicatat sebagai data beserta buktinya, bukan janji lisan. Semuanya bisa dilihat kembali kapan saja oleh pihak yang berhak.",
-  },
-  {
-    title: "Klien melihat yang perlu dilihat",
-    body: "Pasangan melihat jadwal, tagihan, dan bukti yang Anda pilih untuk ditampilkan. Biaya vendor dan catatan internal tim tetap rahasia. Data setiap usaha juga terpisah: klien hanya melihat proyeknya sendiri, tidak pernah data proyek atau usaha lain.",
-  },
-  {
-    title: "Dibuat untuk cara kerja WO Indonesia",
-    body: "Istilahnya istilah WO: termin, vendor, venue, H\u201130. Uang ditulis dalam Rupiah, dan klien membuka Portal Klien dari tautan WhatsApp tanpa memasang aplikasi.",
-  },
+const DATA_POINTS = [
+  "Data dipisahkan per workspace dan per peran, dan koneksi dienkripsi dengan HTTPS.",
+  "Akses internal ElProof dibatasi pada personel berwenang, dilindungi verifikasi dua langkah, dan dicatat.",
+  "Saat langganan berakhir, data tidak dihapus otomatis. Owner dapat meminta ekspor atau penghapusan lewat halaman Kontak.",
 ];
+
+// The jasmine strand is a decoration: its alt text is empty so screen readers skip it.
+const JASMINE_BAND = { ...photos.melati, alt: "" };
+
+const SLIP = SAMPLE.term("dp");
+
+const linkClass =
+  "font-semibold text-foreground underline underline-offset-4 hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring rounded-md";
 
 export default function AboutPage() {
   usePageMeta(PUBLIC_PAGES.about);
+  const [main, second] = CONTACT.phones;
 
   return (
-    <article className="py-14 md:py-24">
-      <Container>
-        <div className="max-w-[68ch]">
-          <ProofSeal size={56} className="text-seal" />
-          <h1 className={`mt-6 ${TYPE.pageTitle}`}>
-            Dibuat agar kerja wedding organizer bisa dibuktikan.
-          </h1>
-
-          <div className="mt-8 grid gap-5 text-[17px] text-muted-foreground md:text-[18px]">
-            <p>
-              Sebagian besar wedding organizer bekerja lewat grup WhatsApp dan spreadsheet. Bukti transfer tersimpan di
-              galeri HP seseorang, kabar dari vendor ada di obrolan yang berbeda, dan jadwal persiapan sering hanya
-              diingat oleh PIC-nya.
-            </p>
-            <p>
-              Akibatnya pasangan bertanya hal yang sama berulang kali: sudah lunas belum, vendor mana yang sudah pasti,
-              apa yang perlu disiapkan minggu ini. Setiap jawaban harus dicari ulang oleh tim.
-            </p>
-            <p className="text-foreground">
-              ElProof mengumpulkan semua itu di satu tempat untuk tim, lalu menunjukkan bagian yang perlu dilihat
-              pasangan, lengkap dengan buktinya.
+    <>
+      <section className="bg-paper py-12 md:py-20">
+        <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+          <div className="max-w-[40rem]">
+            <h1 className={TYPE.pageTitle}>ElProof dijalankan oleh {COMPANY.name}.</h1>
+            <p className={`mt-5 max-w-[46ch] ${TYPE.lead}`}>
+              Kami berkantor di Bandung dan melayani lewat WhatsApp serta email.
             </p>
           </div>
+          <figure className="relative mx-auto w-full max-w-[420px] pb-10 lg:max-w-none">
+            <Photo
+              photo={photos.tentang}
+              priority
+              sizes="(min-width: 1024px) 40vw, (min-width: 640px) 420px, calc(100vw - 32px)"
+              className="aspect-[4/5]"
+            />
+            <figcaption className="absolute bottom-0 left-4 z-10 w-[calc(100%-2rem)] sm:left-6">
+              <ProofSlip title={SLIP.label} value={formatCurrency(SLIP.amount)} detail={`oleh ${SLIP.verifiedLabel}`} />
+            </figcaption>
+          </figure>
+        </Container>
+      </section>
 
-          <section aria-labelledby="prinsip" className="reveal mt-16 md:mt-20">
-            <h2 id="prinsip" className={H2}>
-              Yang kami pegang
+      <section aria-labelledby="pekerjaan-judul" className="bg-card py-14 md:py-20">
+        <Container>
+          <div className="max-w-[44rem]">
+            <h2 id="pekerjaan-judul" className={TYPE.sectionTitle}>
+              Apa yang kami kerjakan
             </h2>
-            <div className="mt-6 grid gap-8">
-              {PRINCIPLES.map((principle) => (
-                <div key={principle.title} className="border-t border-border pt-6">
-                  <h3 className="text-[20px] font-bold tracking-[-0.02em]">{principle.title}</h3>
-                  <p className="mt-2 text-muted-foreground">{principle.body}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section aria-labelledby="siapa" className="reveal mt-16 md:mt-20">
-            <h2 id="siapa" className={H2}>
-              Siapa di balik ElProof
-            </h2>
-            <p className="mt-4 text-muted-foreground">
-              ElProof dikembangkan dan dijalankan oleh tim yang bisa Anda hubungi langsung, lewat email{" "}
-              <a href={`mailto:${CONTACT.email}`} className="font-semibold whitespace-nowrap text-foreground underline underline-offset-4">
-                {CONTACT.email}
-              </a>{" "}
-              atau WhatsApp{" "}
-              <a
-                href={`https://wa.me/${CONTACT.phones[0].number}`}
-                className="font-semibold whitespace-nowrap text-foreground underline underline-offset-4"
-              >
-                {CONTACT.phones[0].display}
-              </a>
-              . Jam layanan: {CONTACT.hours}.
+            <p className={`mt-5 ${TYPE.lead}`}>
+              ElProof membantu wedding organizer mencatat kontrak, termin, bukti bayar, vendor, dan jadwal setiap
+              pernikahan, lalu membagikan ringkasannya ke klien lewat Portal Klien.
             </p>
-            <p className="mt-3 text-muted-foreground">Alamat: {CONTACT.address}.</p>
-          </section>
+          </div>
+          <Photo
+            photo={JASMINE_BAND}
+            sizes="(min-width: 1160px) 1128px, calc(100vw - 32px)"
+            className="mt-10 aspect-[2/1] sm:aspect-[3/1] lg:aspect-[4/1]"
+          />
+        </Container>
+      </section>
 
-          <section aria-labelledby="mulai" className="reveal mt-16 rounded-3xl bg-muted p-6 md:mt-20 md:p-10">
-            <h2 id="mulai" className={H2}>
-              Ingin mencobanya di usaha Anda?
-            </h2>
-            <p className="mt-3 text-muted-foreground">Gratis 14 hari, tanpa kartu kredit. Daftar dengan akun Google.</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link to={ROUTE_PATHS.signup} className={ctaClass("primary", "md", "w-full sm:w-auto")}>
-                Coba gratis 14 hari
-              </Link>
-              <Link to={ROUTE_PATHS.homepageContact} className={ctaClass("outline", "md", "w-full sm:w-auto")}>
-                Hubungi kami
-              </Link>
-            </div>
-          </section>
-        </div>
-      </Container>
-    </article>
+      <section aria-labelledby="data-judul" className="bg-paper py-14 md:py-20">
+        <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <h2 id="data-judul" className={TYPE.sectionTitle}>
+            Cara kami menjaga data
+          </h2>
+          <div>
+            <ul className="grid gap-4">
+              {DATA_POINTS.map((point) => (
+                <li key={point} className={`border-t border-paper-line pt-4 first:border-t-0 first:pt-0 ${TYPE.body}`}>
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-6 flex flex-col gap-x-6 sm:flex-row sm:flex-wrap">
+              <li>
+                <Link to={ROUTE_PATHS.homepagePrivacy} className={textLinkClass()}>
+                  Kebijakan privasi
+                </Link>
+              </li>
+              <li>
+                <Link to={ROUTE_PATHS.homepageDataProcessing} className={textLinkClass()}>
+                  Pemrosesan data
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="kontak-judul" className="bg-muted py-14 md:py-20">
+        <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <h2 id="kontak-judul" className={TYPE.sectionTitle}>
+            Hubungi kami
+          </h2>
+          <div>
+            <ul className={`grid gap-5 ${TYPE.body}`}>
+              <li className="flex items-start gap-3">
+                <MessageCircle aria-hidden className="mt-1 size-5 shrink-0 text-muted-foreground" />
+                <div>
+                  <p className="text-[14px] leading-[20px] text-muted-foreground">WhatsApp</p>
+                  <p>
+                    <a href={`https://wa.me/${main.number}`} className={linkClass}>
+                      {main.display}
+                    </a>{" "}
+                    atau{" "}
+                    <a href={`https://wa.me/${second.number}`} className={linkClass}>
+                      {second.display}
+                    </a>
+                  </p>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <Mail aria-hidden className="mt-1 size-5 shrink-0 text-muted-foreground" />
+                <div>
+                  <p className="text-[14px] leading-[20px] text-muted-foreground">Email</p>
+                  <p>
+                    <a href={`mailto:${CONTACT.email}`} className={linkClass}>
+                      {CONTACT.email}
+                    </a>
+                  </p>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <MapPin aria-hidden className="mt-1 size-5 shrink-0 text-muted-foreground" />
+                <div>
+                  <p className="text-[14px] leading-[20px] text-muted-foreground">Alamat</p>
+                  <p>{CONTACT.address}</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <Clock3 aria-hidden className="mt-1 size-5 shrink-0 text-muted-foreground" />
+                <div>
+                  <p className="text-[14px] leading-[20px] text-muted-foreground">Jam layanan</p>
+                  <p>{CONTACT.hours}</p>
+                </div>
+              </li>
+            </ul>
+            <p className="mt-8 text-[14px] leading-[22px] text-muted-foreground">Foto: Pexels dan Unsplash.</p>
+          </div>
+        </Container>
+      </section>
+
+      <ClosingCta />
+    </>
   );
 }

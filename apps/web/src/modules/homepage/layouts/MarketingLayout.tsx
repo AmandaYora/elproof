@@ -10,6 +10,7 @@ import { Container } from "@/modules/homepage/components/Container";
 import { ctaClass } from "@/modules/homepage/components/cta";
 import { COMPANY, CONTACT, whatsappUrl } from "@/modules/homepage/data/contact";
 import { cn } from "@/shared/lib/cn";
+import "@/theme/heading-font";
 
 // Sections of the Beranda the header can jump to (ids set by HomePage). A link to a page uses that page's own name
 // (PUBLIC_PAGES title: the tab, the h1 of the legal pages and the sitemap say the same), sentence case (QA FQ-14).
@@ -74,8 +75,8 @@ function NavItem({ to, label, className }: { to: string; label: string; classNam
 /**
  * Scrolls to #id after navigation (react-router does not), or to the top on a new page. Keyed on location.key so a
  * second click on the same link (react-router replaces the entry with a new key) scrolls again. The page and its
- * lazy sections may still be loading: look for the target for up to 5 s, then scroll once more after the layout
- * has settled, since a lazy section above the target can change its position.
+ * lazy sections may still be loading: look for the target for up to 5 s, then keep it in place for 5 s more while the
+ * layout settles, since a lazy section or a late answer above the target (the 20+ band) can move it.
  */
 function useScrollOnNavigate() {
   const { pathname, hash, key } = useLocation();
@@ -86,6 +87,7 @@ function useScrollOnNavigate() {
     }
     const id = decodeURIComponent(hash.slice(1));
     let settle: number | undefined;
+    let observer: ResizeObserver | undefined;
     let tries = 0;
     const poll = window.setInterval(() => {
       const el = document.getElementById(id);
@@ -94,11 +96,14 @@ function useScrollOnNavigate() {
         if (!el) return;
         el.scrollIntoView({ block: "start" });
         const top = el.getBoundingClientRect().top;
-        // Only when a section above moved the target, and never after the person has started scrolling.
-        settle = window.setTimeout(() => {
+        // For a few seconds, whenever the page's height changes (a lazy section or the answer to a read above the target
+        // arrives), put the target back if it moved. Stops as soon as the person scrolls, touches or types.
+        observer = new ResizeObserver(() => {
           const now = document.getElementById(id);
           if (now && Math.abs(now.getBoundingClientRect().top - top) > 4) now.scrollIntoView({ block: "start" });
-        }, 700);
+        });
+        observer.observe(document.documentElement);
+        settle = window.setTimeout(() => observer?.disconnect(), 5000);
         window.addEventListener("wheel", cancel, { once: true, passive: true });
         window.addEventListener("touchstart", cancel, { once: true, passive: true });
         window.addEventListener("keydown", cancel, { once: true });
@@ -106,10 +111,12 @@ function useScrollOnNavigate() {
     }, 50);
     function cancel() {
       window.clearTimeout(settle);
+      observer?.disconnect();
     }
     return () => {
       window.clearInterval(poll);
       window.clearTimeout(settle);
+      observer?.disconnect();
       window.removeEventListener("wheel", cancel);
       window.removeEventListener("touchstart", cancel);
       window.removeEventListener("keydown", cancel);
@@ -202,7 +209,7 @@ export default function MarketingLayout() {
         </nav>
       </header>
 
-      <main id="isi" className="flex-1">
+      <main id="isi" tabIndex={-1} className="flex-1 outline-none">
         <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
           <Outlet />
         </Suspense>
@@ -223,14 +230,14 @@ export default function MarketingLayout() {
         </div>
       </div>
 
-      <footer className="border-t border-border bg-background pt-14 pb-28 sm:pb-8 text-[14.5px] text-muted-foreground md:pt-16">
+      <footer className="border-t border-paper-line bg-paper pt-14 pb-28 sm:pb-8 text-[14.5px] text-muted-foreground md:pt-16">
         <Container>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.6fr_1fr_1fr_1.2fr_1.4fr]">
             <div className="col-span-2 md:col-span-1">
               <BrandMark />
               <p className="mt-4 max-w-[30ch]">Aplikasi kerja untuk wedding organizer Indonesia.</p>
               <p className="mt-3 max-w-[30ch] text-[13.5px]">
-                Dibuat oleh {COMPANY.brand}, {COMPANY.name}.
+                Dijalankan oleh {COMPANY.name} ({COMPANY.brand}), Bandung.
               </p>
             </div>
             {FOOTER_GROUPS.map((group) => (
@@ -263,10 +270,11 @@ export default function MarketingLayout() {
                   </li>
                 ))}
                 <li className="pt-1.5 leading-relaxed">{CONTACT.address}</li>
+                <li className="leading-relaxed">{CONTACT.hours}</li>
               </ul>
             </div>
           </div>
-          <p className="mt-12 border-t border-border pt-6 text-[13.5px]">
+          <p className="mt-12 border-t border-paper-line pt-6 text-[13.5px]">
             © {new Date().getFullYear()} {APP_NAME}. Seluruh hak cipta dilindungi.
           </p>
         </Container>

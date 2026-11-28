@@ -16,12 +16,17 @@ import { useChosenPlan } from "@/modules/homepage/hooks/usePublicPlans";
 import { billingPeriod } from "@/modules/homepage/lib/planMath";
 import type { PublicPlan } from "@/modules/homepage/schemas/plan.schema";
 import { formatCurrency } from "@/shared/lib/formatters";
+import { photos } from "@/assets/photos";
+import { ProofSlip } from "@/modules/homepage/components/ProofSlip";
+import { SAMPLE } from "@/modules/homepage/data/sample";
 
 const INCLUDED = [
   "Akses penuh semua fitur selama 14 hari",
   "Portal Klien untuk pasangan dan keluarga",
   "Tanpa kartu kredit, tanpa tagihan otomatis",
 ];
+
+const SLIP = SAMPLE.term("t2");
 
 type GoogleAuthResponse = AuthSession | GoogleAuthOutcome;
 
@@ -102,6 +107,8 @@ export default function SignupPage() {
 
   return (
     <AuthSplitLayout
+      photo={photos.daftar}
+      slip={<ProofSlip title={SLIP.label} value={formatCurrency(SLIP.amount)} detail={`oleh ${SLIP.verifiedLabel}`} />}
       aside={
         <AuthAside
           title="Rapikan setiap pernikahan yang Anda tangani."
@@ -110,8 +117,10 @@ export default function SignupPage() {
       }
     >
       <AuthCard>
-        <h1 className="text-[28px] leading-tight font-extrabold tracking-[-0.03em] text-foreground">Coba ElProof gratis 14 hari</h1>
-        <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">Daftar dengan akun Google, workspace WO Anda siap dalam satu menit.</p>
+        <h1 className="text-[28px] leading-[34px] text-foreground">Coba ElProof gratis 14 hari</h1>
+        <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">
+          Daftar dengan akun Google, workspace WO Anda siap dalam satu menit.
+        </p>
 
         <div aria-live="polite">{chosenPlan && <ChosenPlanSummary plan={chosenPlan} />}</div>
 
@@ -132,9 +141,14 @@ export default function SignupPage() {
           )}
           <GoogleSignInButton text="signup_with" context="signup" onCredential={handleCredential} busy={busy} />
           <p className="text-[12px] leading-relaxed text-text-secondary">
-            ElProof hanya menerima nama dan alamat email akun Google Anda untuk membuat akun Owner. Baca{" "}
+            ElProof hanya menerima nama dan alamat email akun Google Anda untuk membuat akun Owner. Persetujuan atas syarat
+            diminta di langkah berikutnya, sebelum workspace dibuat. Baca{" "}
+            <Link to={ROUTE_PATHS.homepageTerms} target="_blank" className="font-medium text-text-primary underline underline-offset-2">
+              {PUBLIC_PAGES.terms.title}
+            </Link>{" "}
+            dan{" "}
             <Link to={ROUTE_PATHS.homepagePrivacy} target="_blank" className="font-medium text-text-primary underline underline-offset-2">
-              Kebijakan privasi
+              {PUBLIC_PAGES.privacy.title}
             </Link>
             .
           </p>

@@ -21,12 +21,12 @@ function PlanCard({ plan, plans, best, featured }: { plan: PublicPlan; plans: Pu
   return (
     <li
       className={cn(
-        "flex flex-col rounded-[20px] border p-6 sm:p-7",
+        "flex flex-col rounded-lg border p-6 sm:p-7",
         featured ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card",
       )}
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <h3 className="text-[22px] leading-tight font-bold tracking-[-0.02em]">{plan.name}</h3>
+        <h3 className="text-[22px] leading-tight">{plan.name}</h3>
         {best && plans.length > 1 && (
           <span
             className={cn(
@@ -38,7 +38,7 @@ function PlanCard({ plan, plans, best, featured }: { plan: PublicPlan; plans: Pu
           </span>
         )}
       </div>
-      <p className="mt-5 text-[36px] leading-none font-bold tracking-[-0.025em] tabular-nums">{formatCurrency(plan.price)}</p>
+      <p className="font-heading mt-5 text-[36px] leading-none font-semibold tabular-nums">{formatCurrency(plan.price)}</p>
       <p className={cn("mt-2 text-[14px]", featured ? "text-on-primary-muted" : "text-muted-foreground")}>
         {plan.durationMonths > 1 ? (
           <>
@@ -63,10 +63,10 @@ function PlanCard({ plan, plans, best, featured }: { plan: PublicPlan; plans: Pu
       </ul>
       <Link
         to={`${ROUTE_PATHS.signup}?paket=${plan.id}`}
-        aria-label={`Pilih paket ${plan.name}`}
+        aria-label={`Coba gratis 14 hari, ${plan.name}`}
         className={ctaClass(featured ? "inverted" : "outline", "md", "mt-8 w-full")}
       >
-        Pilih paket
+        Coba gratis 14 hari
       </Link>
     </li>
   );
@@ -80,15 +80,15 @@ function SinglePlan({ plan, plans }: { plan: PublicPlan; plans: PublicPlan[] }) 
         <PlanCard plan={plan} plans={plans} best featured />
       </ul>
       <div className="lg:pt-4">
-        <h3 className="text-[20px] font-bold tracking-[-0.02em]">Setelah Anda mendaftar</h3>
+        <h3 className="text-[20px]">Setelah Anda mendaftar</h3>
         <ol className="mt-5 grid gap-5">
           {[
             ["Workspace siap dalam semenit", "Daftar dengan akun Google, isi nama usaha, dan undang tim Anda."],
             ["14 hari memakai semua fitur", "Buat proyek sungguhan, kirim tautan Portal Klien ke pasangan lewat WhatsApp."],
-            [`Lanjut dengan paket ${plan.name}`, "Bayar dari menu Langganan bila cocok. Masa langganan dimulai setelah masa coba habis."],
+            [`Lanjut dengan ${plan.name}`, "Bayar dari menu Langganan bila cocok. Masa langganan dimulai setelah masa coba habis."],
           ].map(([title, body], i) => (
             <li key={title} className="flex gap-4">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border text-[14px] font-bold tabular-nums">{i + 1}</span>
+              <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border text-[14px] font-semibold tabular-nums">{i + 1}</span>
               <div>
                 <p className="font-semibold">{title}</p>
                 <p className="mt-0.5 text-[15px] text-muted-foreground">{body}</p>
@@ -96,7 +96,12 @@ function SinglePlan({ plan, plans }: { plan: PublicPlan; plans: PublicPlan[] }) 
             </li>
           ))}
         </ol>
-        <a href={WHATSAPP_PRICE_URL} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-md text-[15px] font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+        <a
+          href={WHATSAPP_PRICE_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-md text-[15px] font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
           <MessageCircle aria-hidden className="size-4" /> Masih ragu? Tanya dulu lewat WhatsApp
         </a>
       </div>
@@ -110,7 +115,7 @@ function SkeletonCards() {
       <p className="sr-only">Memuat harga paket</p>
       <ul aria-hidden className="grid gap-5 md:grid-cols-3">
         {[0, 1, 2].map((i) => (
-          <li key={i} className="flex flex-col gap-4 rounded-[20px] border border-border p-7">
+          <li key={i} className="flex flex-col gap-4 rounded-lg border border-border p-7">
             <span className="h-6 w-32 rounded-md bg-muted motion-safe:animate-pulse" />
             <span className="h-10 w-44 rounded-md bg-muted motion-safe:animate-pulse" />
             <span className="h-4 w-full rounded-md bg-muted motion-safe:animate-pulse" />
@@ -149,11 +154,18 @@ function PlanList({ state }: { state: PublicPlansState }) {
 
   if (state.status === "unavailable") {
     return (
-      <div className="flex flex-col gap-4 rounded-[20px] border border-border p-7 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[17px] font-semibold">Harga sedang diperbarui. Tanyakan lewat WhatsApp.</p>
-        <a href={WHATSAPP_PRICE_URL} target="_blank" rel="noreferrer" className={ctaClass("outline", "md", "w-full sm:w-auto")}>
-          Tanya harga lewat WhatsApp
-        </a>
+      <div className="flex flex-col gap-4 rounded-lg border border-border bg-card p-6 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
+        <p className="max-w-[48ch] text-[17px] leading-[26px] font-semibold">
+          Harga belum bisa ditampilkan. Muat ulang halaman, atau tanyakan lewat WhatsApp.
+        </p>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <button type="button" onClick={() => window.location.reload()} className={ctaClass("primary", "md", "w-full sm:w-auto")}>
+            Muat ulang
+          </button>
+          <a href={WHATSAPP_PRICE_URL} target="_blank" rel="noreferrer" className={ctaClass("outline", "md", "w-full sm:w-auto")}>
+            Tanya harga lewat WhatsApp
+          </a>
+        </div>
       </div>
     );
   }

@@ -31,6 +31,7 @@ type Module struct {
 	adminHandler       *presentation.PlatformAdminHandler
 	loginSlidesHandler *presentation.LoginSlidesHandler
 	signupHandler      *presentation.SignupHandler
+	publicStatsHandler *presentation.PublicStatsHandler
 	consoleHandler     *presentation.ConsoleHandler
 	consoleService     *application.ConsoleService
 	tenantService      *application.TenantService
@@ -68,6 +69,7 @@ func NewModule(
 		adminHandler:       presentation.NewPlatformAdminHandler(adminService),
 		loginSlidesHandler: presentation.NewLoginSlidesHandler(storageClient),
 		signupHandler:      presentation.NewSignupHandler(tenantService),
+		publicStatsHandler: presentation.NewPublicStatsHandler(application.NewPublicStatsService(tenantRepo)),
 		consoleHandler:     presentation.NewConsoleHandler(consoleService, tenantService),
 		consoleService:     consoleService,
 		tenantService:      tenantService,
@@ -202,11 +204,32 @@ func (m *Module) StartSubscriptionStatusSweeper(ctx context.Context, interval ti
 // slides, self-service signup), never wrapped in `authed` since no session
 // exists yet.
 func (m *Module) RegisterPublicRoutes(mux *http.ServeMux) {
-	mux.Handle("/api/v1/public/login-slides", httpx.Method(http.MethodGet, m.loginSlidesHandler.List))
-	mux.Handle("/api/v1/public/login-slides/", httpx.Method(http.MethodGet, m.loginSlidesHandler.Slide))
+	registerPublicRoutes(mux, publicHandlers{
+		loginSlides: m.loginSlidesHandler,
+		signup:      m.signupHandler,
+		stats:       m.publicStatsHandler,
+	})
+}
+
+// publicHandlers is what the pre-auth routes need, so the route table can be
+// tested without a database (the same split billing uses).
+type publicHandlers struct {
+	loginSlides *presentation.LoginSlidesHandler
+	signup      *presentation.SignupHandler
+	stats       *presentation.PublicStatsHandler
+}
+
+// registerPublicRoutes is the whole pre-auth route table. Handlers a test does
+// not need may be nil: a method value on a nil handler is only called on a
+// request to that route.
+func registerPublicRoutes(mux *http.ServeMux, h publicHandlers) {
+	mux.Handle("/api/v1/public/login-slides", httpx.Method(http.MethodGet, h.loginSlides.List))
+	mux.Handle("/api/v1/public/login-slides/", httpx.Method(http.MethodGet, h.loginSlides.Slide))
 	// Self-service WO registration (PLAN.md §3): Google credential + the
 	// one-screen workspace form.
-	mux.Handle("/api/v1/public/signup/workspace", httpx.Method(http.MethodPost, m.signupHandler.CreateWorkspace))
+	mux.Handle("/api/v1/public/signup/workspace", httpx.Method(http.MethodPost, h.signup.CreateWorkspace))
+	// The one user number the public pages may claim (floored, null below 20).
+	mux.Handle("/api/v1/public/stats", httpx.Method(http.MethodGet, h.stats.Get))
 }
 
 func (m *Module) RegisterRoutes(mux *http.ServeMux, authed func(http.Handler) http.Handler) {

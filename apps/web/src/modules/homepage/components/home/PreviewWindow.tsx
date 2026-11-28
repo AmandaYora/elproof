@@ -11,9 +11,9 @@ import { cn } from "@/shared/lib/cn";
  */
 export function PreviewWindow({ tabs, children }: { tabs: ReactNode; children: ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-xl shadow-primary/10">
+    <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
       <div className="flex items-center justify-between gap-3 border-b border-border bg-muted px-4 pt-3 sm:px-5">
-        <p className="pb-3 text-[14px] font-bold">WO Console</p>
+        <p className="pb-3 text-[14px] font-semibold">WO Console</p>
         <SampleTag className="mb-3" />
       </div>
       <div className="border-b border-border bg-muted px-2 sm:px-3">{tabs}</div>
@@ -59,7 +59,7 @@ export function PreviewFallback() {
       }
     >
       <div aria-busy="true" className="p-5 sm:p-6">
-        <p className="text-[20px] font-bold tracking-[-0.02em]">{SAMPLE.couple}</p>
+        <p className="font-heading text-[20px] font-semibold">{SAMPLE.couple}</p>
         <p className="mt-1 text-[14px] text-muted-foreground">
           {SAMPLE.eventDateLong}, {SAMPLE.venue}
         </p>
