@@ -72,6 +72,9 @@ test.describe("Beranda: bukti jumlah wedding organizer", () => {
       });
     });
     await page.goto("/#harga");
+    // Chromium keeps the scroll position by itself when content is inserted above the viewport (scroll anchoring);
+    // switch that off so the test exercises our own correction (Safari has no such feature).
+    await page.addStyleTag({ content: "html,body{overflow-anchor:none}" });
     await expect(page.getByRole("region", { name: "Pengguna ElProof" })).toBeVisible({ timeout: 10_000 });
     // The band is above the price section now; the page must have put the price section back at the top.
     await expect
