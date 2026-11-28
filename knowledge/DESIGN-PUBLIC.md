@@ -137,7 +137,7 @@ bersaing dengan lapisan lengket di luarnya.
 |---|---|---|
 | Isi halaman | semua yang ada di `<main>` (slip bukti, layar produk, foto, kartu harga) | `relative`/`absolute` + `z-10` boleh, **terkurung** oleh `isolate` pada `<main>` |
 | Header dan bar aksi HP | `header[data-testid=site-header]`, `div[data-testid=phone-action-bar]` | `z-(--z-sticky)` (10), di luar `<main>`, menang karena konteks `<main>` bernilai z-auto |
-| Menu HP terbuka | `nav` di dalam header | ikut konteks header, jadi di atas isi |
+| Menu HP terbuka | `nav` di dalam header | ikut konteks header, jadi di atas isi; tingginya dibatasi `max-h-[calc(100dvh-65px)]` (`md`: 69 px; tinggi baris header + garis bawahnya) dan menggulir sendiri |
 | "Lewati ke isi" saat fokus | tautan pertama | `z-(--z-banner)` |
 | Dialog, laci, popover, toast | portal ke `<body>` | skala `--z-*` di `theme.css`, selalu di luar `<main>` |
 
@@ -152,10 +152,19 @@ bersaing dengan lapisan lengket di luarnya.
   (dijaga tes yang sama).
 - Menu HP terbuka selalu di atas bar aksi: bar aksi disembunyikan selama menu terbuka (keduanya `z-(--z-sticky)`, jadi seri
   tidak boleh dibiarkan bertumpang).
+- Menu HP selalu terjangkau: panel menu dibatasi setinggi layar di bawah header (`dvh`) dan punya gulir sendiri
+  (`overflow-y-auto overscroll-contain`), sehingga item terakhir menu ("Masuk ke ElProof" di bawah 640 px, "Kontak" dari 640 px) tetap bisa digulir ke
+  layar pada layar pendek, dan header tetap lengket. Panjang menu bertambah → panel menggulir, bukan terpotong.
+- Esc menutup menu terbuka dan mengembalikan fokus ke tombol menu (`aria-expanded` mengikuti).
+- Di lebar `sm` ke atas (≥ 640 px) tautan "Masuk" di header sudah tampil, jadi "Masuk" di dalam menu disembunyikan (`sm:hidden`);
+  satu tujuan tidak tampil dua kali.
 - Dijaga `e2e/tests/layering.spec.ts`: titik di dalam header (kiri, tengah, kanan, tiap tautan dan tombol) dijawab elemen di
   dalam header di setiap posisi gulir (langkah 120 px, titik tiap ±40 px) pada lebar 360/375/768/1024/1280/1440/1900/2560 untuk
   Beranda, Tentang kami, FAQ, Kontak, dan halaman hukum; sama untuk bar aksi HP, menu HP terbuka (juga di layar pendek, melewati
-  ambang bar aksi), lompatan `#cara-kerja`/`#harga`, dan formulir Masuk/Daftar.
+  ambang bar aksi), lompatan `#cara-kerja`/`#harga`, dan formulir Masuk/Daftar. Tes menu: item terakhir menu terjangkau dan titik tengahnya
+  dijawab item itu pada 667×375, 375×600, 360×480 (muat tanpa gulir) serta 667×320 dan 360×400 (lebih pendek dari header terbuka,
+  jadi panel harus menggulir sendiri; tes memastikan `scrollHeight > clientHeight`); Esc menutup menu dan memulangkan fokus;
+  pada 768 px hanya satu tautan "Masuk" tampil di header.
 
 ## 9. Harga
 

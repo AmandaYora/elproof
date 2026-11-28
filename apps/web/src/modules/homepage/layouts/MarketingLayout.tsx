@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useId, useState } from "react";
+import { Suspense, useEffect, useId, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Menu, MessageCircle, X } from "lucide-react";
 import { PUBLIC_PAGES } from "@/app/routes/public-pages";
@@ -130,6 +130,7 @@ export default function MarketingLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   const menuId = useId();
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   // The phone action bar appears once the page's own buttons have scrolled away (never in the first render, so the
   // prerendered HTML and the first client render agree).
@@ -145,6 +146,18 @@ export default function MarketingLayout() {
   useEffect(() => {
     setMenuOpen(false);
   }, [location.key]);
+
+  // Escape closes the open phone menu and hands focus back to its button.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   return (
     <div className="flex min-h-screen flex-col bg-background font-sans text-[16px] leading-relaxed text-foreground">
@@ -180,6 +193,7 @@ export default function MarketingLayout() {
               Coba gratis
             </Link>
             <button
+              ref={menuButton}
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
@@ -196,13 +210,13 @@ export default function MarketingLayout() {
           id={menuId}
           aria-label="Menu"
           hidden={!menuOpen}
-          className="border-t border-border bg-background pb-5 lg:hidden"
+          className="max-h-[calc(100dvh-65px)] md:max-h-[calc(100dvh-69px)] overflow-y-auto overscroll-contain border-t border-border bg-background pb-5 lg:hidden"
         >
           <Container className="flex flex-col gap-1 pt-3">
             {NAV_LINKS.map((link) => (
               <NavItem key={link.to} to={link.to} label={link.label} className="rounded-lg px-3 py-3" />
             ))}
-            <Link to={ROUTE_PATHS.login} className={cn(ctaClass("outline"), "mt-3 w-full")}>
+            <Link to={ROUTE_PATHS.login} className={cn(ctaClass("outline"), "mt-3 w-full sm:hidden")}>
               Masuk ke {APP_NAME}
             </Link>
           </Container>

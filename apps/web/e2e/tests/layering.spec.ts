@@ -135,6 +135,21 @@ async function sweepControls(step: number): Promise<string[]> {
   return failures;
 }
 
+/** Where the last visible link of the open phone menu is, and whether it answers at its centre. */
+function menuLastLink(): { bottom: number; height: number; hits: boolean; text: string; scrolls: boolean; headerBottom: number } {
+  const menu = document.querySelector<HTMLElement>("[data-testid=site-header] nav[aria-label=Menu]");
+  const links = [...(menu?.querySelectorAll<HTMLElement>("a") ?? [])].filter((a) => a.getClientRects().length > 0);
+  const a = links[links.length - 1];
+  const b = a.getBoundingClientRect();
+  const header = document.querySelector<HTMLElement>("[data-testid=site-header]");
+  const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+  return { bottom: Math.round(b.bottom), height: window.innerHeight, hits: !!hit && a.contains(hit),
+    text: (a.textContent ?? "").trim(),
+    scrolls: !!menu && menu.scrollHeight > menu.clientHeight,
+    headerBottom: Math.round(header?.getBoundingClientRect().bottom ?? 0),
+  };
+}
+
 /** Each link of the open phone menu, and its lower edge, must answer for the menu. */
 function menuCovered(): string[] {
   const menu = document.querySelector<HTMLElement>("[data-testid=site-header] nav[aria-label=Menu]");
@@ -151,12 +166,13 @@ function menuCovered(): string[] {
   return failures;
 }
 
-const PROBE = [raf, label, visible, pointsIn, coveredNow, maxScroll, goTo, warmUp, sweepBox, sweepAround, controlsCovered, sweepControls, menuCovered]
+const PROBE = [raf, label, visible, pointsIn, coveredNow, maxScroll, goTo, warmUp, sweepBox, sweepAround, controlsCovered, sweepControls, menuLastLink, menuCovered]
   .map((fn) => fn.toString())
   .join("\n");
 
 /* ---- Node side ---- */
 
+type MenuProbe = { bottom: number; height: number; hits: boolean; text: string; scrolls: boolean; headerBottom: number };
 type Browser = Parameters<typeof open>[0];
 type Info = Parameters<typeof open>[1];
 
@@ -210,6 +226,50 @@ async function checkPhoneMenu(browser: Browser, info: Info, height: number, scro
   await close();
 }
 
+async function openMenu(page: Page) {
+  await page.getByRole("button", { name: "Buka menu" }).click();
+  const menu = page.getByRole("navigation", { name: "Menu" });
+  await expect(menu).toBeVisible();
+  return menu;
+}
+
+/** On a short screen the menu is capped to the space under the header and scrolls by itself: its last link can be reached. */
+async function checkMenuReachable(browser: Browser, info: Info, width: number, height: number, mustScroll: boolean): Promise<void> {
+  const { page, close } = await load(browser, info, "/", width, height);
+  await page.evaluate("goTo(900)");
+  const menu = await openMenu(page);
+  const last = menu.getByRole("link").last();
+  await last.scrollIntoViewIfNeeded();
+  const w = await run<MenuProbe>(page, "menuLastLink()");
+  // A guard case fits without help; a "scrolls" case is taller than the space, so only the height cap and its own scroll make it pass.
+  expect(w.scrolls, `the menu panel ${mustScroll ? "needs" : "does not need"} its own scroll at ${width}x${height}`).toBe(mustScroll);
+  expect(w.headerBottom, "the open header ends inside the screen").toBeLessThanOrEqual(w.height);
+  expect(w.bottom, `last menu link «${w.text}» ends inside the ${w.height} px screen`).toBeLessThanOrEqual(w.height);
+  expect(w.hits, `last menu link «${w.text}» answers at its centre`).toBe(true);
+  await expect(page.locator(SITE_HEADER)).toBeInViewport();
+  await close();
+}
+
+async function checkMenuEscape(browser: Browser, info: Info): Promise<void> {
+  const { page, close } = await load(browser, info, "/", 375, 812);
+  await page.evaluate("goTo(900)");
+  const menu = await openMenu(page);
+  await menu.getByRole("link").first().focus(); // keyboard users are inside the menu when they press Escape
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  const toggle = page.getByRole("button", { name: "Buka menu" });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle, "focus returns to the menu button").toBeFocused();
+  await close();
+}
+
+async function checkSingleMasuk(browser: Browser, info: Info): Promise<void> {
+  const { page, close } = await load(browser, info, "/", 768, 1024);
+  await openMenu(page);
+  await expect(page.locator(SITE_HEADER).getByRole("link", { name: /^Masuk/ }), "one Masuk link in the header between sm and lg").toHaveCount(1);
+  await close();
+}
+
 async function checkFormNotCovered(browser: Browser, info: Info, path: string, width: number): Promise<void> {
   const { page, close } = await load(browser, info, path, width);
   expectClear(await run<string[]>(page, `sweepControls(${STEP})`));
@@ -235,6 +295,23 @@ test.describe("public site layering (header and phone action bar above the conte
   // Past the action bar's threshold (560) on a short screen the menu reaches down to where the bar sits: the menu wins.
   test("the open phone menu is above the action bar on a short phone screen", ({ browser }, info) =>
     checkPhoneMenu(browser, info, 480, 900));
+
+  // The first three fit as they are (guards); the last two are shorter than the open header, so the capped panel must scroll.
+  for (const [width, height, mustScroll] of [
+    [667, 375, false],
+    [375, 600, false],
+    [360, 480, false],
+    [667, 320, true],
+    [360, 400, true],
+  ] as const) {
+    test(`the open phone menu on a ${width}x${height} screen: its last link can be reached${mustScroll ? " by scrolling the panel" : ""}`, ({ browser }, info) =>
+      checkMenuReachable(browser, info, width, height, mustScroll));
+  }
+
+  test("Escape closes the phone menu and returns focus to the menu button", ({ browser }, info) => checkMenuEscape(browser, info));
+
+  test("at 768 px the open menu does not repeat the Masuk link the header already shows", ({ browser }, info) =>
+    checkSingleMasuk(browser, info));
 
   // Masuk and Daftar have no header; their risk is the photo slip (overhanging) covering the form.
   for (const width of WIDTHS) {
