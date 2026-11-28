@@ -376,6 +376,22 @@ func (r *MySQLTenantRepository) FreeGrantTenantIDs(ctx context.Context) (map[int
 	return out, rows.Err()
 }
 
+// CountPublicWorkspaces is the real number of workspaces the public pages may
+// count as registered wedding organizers: not frozen by the platform team and
+// not marked internal/demo by a manual activation. Billing lapses (read-only,
+// past due, trialing) still count as registered; the claim says "terdaftar".
+func (r *MySQLTenantRepository) CountPublicWorkspaces(ctx context.Context) (int, error) {
+	var n int
+	err := r.db.QueryRowContext(ctx, `
+		SELECT COUNT(*) FROM tenants t
+		WHERE t.is_suspended = 0
+		  AND NOT EXISTS (
+		    SELECT 1 FROM manual_activations m
+		    WHERE m.tenant_id = t.id AND m.reason = 'internal'
+		  )`).Scan(&n)
+	return n, err
+}
+
 func (r *MySQLTenantRepository) JoinedSince(ctx context.Context, since time.Time) ([]time.Time, error) {
 	rows, err := r.db.QueryContext(ctx, `SELECT joined_at FROM tenants WHERE joined_at >= ? ORDER BY joined_at`, since)
 	if err != nil {
