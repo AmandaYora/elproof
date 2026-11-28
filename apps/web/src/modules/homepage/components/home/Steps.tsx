@@ -17,7 +17,7 @@ const STEPS = [
   },
   {
     title: "Simpan bukti di tempatnya.",
-    body: "Setiap pembayaran tersimpan bersama buktinya. Terlanjur menghapus pembayaran? Bisa dipulihkan dalam 24 jam.",
+    body: "Bukti bayar tersimpan bersama pembayarannya. Terlanjur menghapus pembayaran? Bisa dipulihkan dalam 24 jam.",
   },
   {
     title: "Pantau vendor sampai lunas.",

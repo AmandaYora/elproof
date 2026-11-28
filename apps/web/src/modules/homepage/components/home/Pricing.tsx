@@ -12,7 +12,7 @@ import { cn } from "@/shared/lib/cn";
 const WHATSAPP_PRICE_URL = whatsappUrl("Halo ElProof, saya ingin tahu harga paket langganan.");
 
 /** What every plan includes, whatever the admin wrote as features (true for all plans today). */
-const ALWAYS = ["Coba gratis 14 hari, tanpa kartu kredit", "WO Console untuk tim dan Portal Klien untuk pasangan", "Dibayar per periode dari menu Langganan"];
+const ALWAYS = ["Coba gratis 14 hari, tanpa kartu kredit", "WO Console untuk tim dan Portal Klien untuk klien", "Dibayar per periode dari menu Langganan"];
 
 function PlanCard({ plan, plans, best, featured }: { plan: PublicPlan; plans: PublicPlan[]; best: boolean; featured: boolean }) {
   const saving = savingPercent(plan, plans);
