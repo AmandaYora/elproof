@@ -19,6 +19,12 @@ export function formatLongDate(iso: string): string {
   return `${WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${d} ${MONTHS_LONG[m - 1]} ${y}`;
 }
 
+/** "Sabtu 12 Des 2026": weekday and short date, for a caption. */
+export function formatWeekdayDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]} ${formatDate(iso)}`;
+}
+
 /** "2 Nov": the short date without the year, for tight rows. */
 export function formatDayMonth(iso: string): string {
   return formatDate(iso).replace(/ \d{4}$/, "");
@@ -98,6 +104,8 @@ export const SAMPLE = {
   /** "Sabtu, 12 Desember 2026". */
   eventDateLong: formatLongDate(EVENT_DATE),
   eventDateShort: formatDate(EVENT_DATE),
+  /** "Sabtu 12 Des 2026". */
+  eventDayShort: formatWeekdayDate(EVENT_DATE),
   /** The day the pictures are "taken": "H-32". */
   today: TODAY,
   countdown: countdownTo(TODAY),

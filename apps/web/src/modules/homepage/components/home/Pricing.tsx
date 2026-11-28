@@ -83,9 +83,15 @@ function SinglePlan({ plan, plans }: { plan: PublicPlan; plans: PublicPlan[] }) 
         <h3 className="text-[20px]">Setelah Anda mendaftar</h3>
         <ol className="mt-5 grid gap-5">
           {[
-            ["Workspace siap dalam semenit", "Daftar dengan akun Google, isi nama usaha, dan undang tim Anda."],
-            ["14 hari memakai semua fitur", "Buat proyek sungguhan, kirim tautan Portal Klien ke pasangan lewat WhatsApp."],
-            [`Lanjut dengan ${plan.name}`, "Bayar dari menu Langganan bila cocok. Masa langganan dimulai setelah masa coba habis."],
+            ["Akun usaha langsung siap", "Daftar dengan akun Google, isi nama usaha, dan undang tim Anda."],
+            [
+              "14 hari memakai semua fitur",
+              "Pakai untuk pernikahan yang sedang berjalan dan kirim tautan Portal Klien ke klien lewat WhatsApp.",
+            ],
+            [
+              "Lanjut bila terasa manfaatnya",
+              "Bayar dari menu Langganan lewat QRIS. Masa langganan dimulai setelah masa coba habis.",
+            ],
           ].map(([title, body], i) => (
             <li key={title} className="flex gap-4">
               <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border text-[14px] font-semibold tabular-nums">{i + 1}</span>
@@ -182,7 +188,7 @@ function PlanList({ state }: { state: PublicPlansState }) {
           ))}
         </ul>
       )}
-      <p className="mt-6 text-[13.5px] text-muted-foreground">Harga dalam Rupiah, termasuk semua fitur paket yang tercantum.</p>
+      <p className="mt-6 text-[13.5px] text-muted-foreground">Harga dalam Rupiah, termasuk semua fitur Paket langganan yang tercantum.</p>
     </>
   );
 }

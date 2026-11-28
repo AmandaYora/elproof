@@ -4,8 +4,9 @@
  * here), balanced so a heading never ends on a lonely word. Body text is Plus Jakarta Sans, never heavier than semibold.
  */
 export const TYPE = {
-  /** The Beranda hero h1 only. 56/60 on desktop, 44/50 on tablets, 34/40 on phones. */
-  display: "text-[34px] leading-[40px] text-balance text-foreground md:text-[44px] md:leading-[50px] lg:text-[56px] lg:leading-[60px]",
+  /** The Beranda hero h1 only. 64/68 from 1280 px, 56/60 on desktop, 44/50 on tablets, 34/40 on phones. */
+  display:
+    "text-[34px] leading-[40px] text-balance text-foreground md:text-[44px] md:leading-[50px] lg:text-[56px] lg:leading-[60px] xl:text-[64px] xl:leading-[68px]",
   /** h1 of every other public page (Tentang kami, Kontak, FAQ, legal documents). */
   pageTitle: "text-[34px] leading-[40px] text-balance text-foreground md:text-[40px] md:leading-[46px]",
   /** h2 that opens a section of a page: 36/42 on desktop, 28/34 below. */

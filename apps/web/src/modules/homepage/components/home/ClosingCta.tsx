@@ -5,17 +5,17 @@ import { ctaClass } from "@/modules/homepage/components/cta";
 import { TYPE } from "@/modules/homepage/components/typography";
 import { WhatsAppCta } from "@/modules/homepage/components/home/WhatsAppCta";
 
-/** The last call: one real wedding, fourteen days. No countdown, no "limited places". */
+/** The last call: one running wedding, fourteen days, and the time that comes back. No countdown, no "limited places". */
 export function ClosingCta() {
   return (
     <section aria-labelledby="ajakan-judul" className="bg-primary py-16 text-primary-foreground md:py-24">
       <Container className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
         <div className="max-w-[640px]">
           <h2 id="ajakan-judul" className={TYPE.sectionTitle}>
-            Coba dengan satu pernikahan yang sedang Anda tangani.
+            Rasakan bedanya di satu pernikahan yang sedang berjalan.
           </h2>
           <p className="mt-4 text-[17px] leading-[28px] text-on-primary-muted md:text-[18px] md:leading-[30px]">
-            Selama 14 hari semua fitur terbuka. Buat proyek sungguhan dan kirim tautan Portal Klien ke pasangan lewat WhatsApp.
+            Selama 14 hari semua fitur terbuka. Catat termin, simpan bukti bayar, dan kirim tautan Portal Klien ke klien lewat WhatsApp. Lihat sendiri berapa banyak waktu yang kembali ke tim Anda.
           </p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">

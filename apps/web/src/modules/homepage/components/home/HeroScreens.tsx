@@ -179,7 +179,7 @@ export function HeroScreens() {
   const caption = (
     <>
       <span className="text-subtle-foreground">
-        Contoh data: {SAMPLE.couple}, {SAMPLE.eventDateLong}.
+        Contoh data: {SAMPLE.couple}, {SAMPLE.eventDayShort}.
       </span>
     </>
   );

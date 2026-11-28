@@ -3,33 +3,22 @@ import { ChevronDown } from "lucide-react";
 import { ROUTE_PATHS } from "@/app/routes/route-paths";
 import { textLinkClass } from "@/modules/homepage/components/cta";
 
-// The questions a WO weighing ElProof asks first. Wording follows the glossary (usaha Anda, tim, klien) and the FAQ page
-// (FaqPage.tsx); change both together. No number of days after expiry: those rules live on the Langganan screen.
+// The three questions a WO weighing ElProof asks first; the rest are on the FAQ page (FaqPage.tsx). Wording follows the
+// glossary (usaha Anda, tim, klien). No number of days after expiry: those rules live on the Langganan screen.
 const QUESTIONS = [
   {
-    question: "Apakah saya perlu kartu kredit untuk mencoba?",
+    question: "Apakah perlu kartu kredit untuk mencoba?",
     answer:
-      "Tidak. Daftar dengan akun Google, lalu siapkan workspace usaha Anda. Workspace baru mendapat masa coba gratis 14 hari, tanpa kartu kredit dan tanpa tagihan otomatis.",
+      "Tidak. Usaha baru mendapat masa coba gratis 14 hari, tanpa kartu kredit dan tanpa tagihan otomatis. Anda baru membayar bila memutuskan lanjut.",
   },
   {
     question: "Apakah klien harus memasang aplikasi?",
-    answer:
-      "Tidak. Klien membuka Portal Klien dari tautan WhatsApp di HP. Klien hanya melihat yang Anda pilih untuk ditampilkan; selain itu mereka hanya bisa mengirim bukti transfer dan menandai selesai tugas yang Anda berikan.",
+    answer: "Tidak. Klien membuka Portal Klien dari tautan WhatsApp, jadi bisa langsung melihat tanpa perlu diajari.",
   },
   {
-    question: "Siapa saja di tim saya yang bisa memakai ElProof?",
+    question: "Siapa saja di tim yang bisa memakainya?",
     answer:
-      "Anda mengundang anggota tim dengan peran Owner, Admin, Wedding Planner, Sales, atau Keuangan. Setiap peran hanya melihat data yang menjadi haknya.",
-  },
-  {
-    question: "Bagaimana cara membayar langganan?",
-    answer:
-      "Pemilik usaha membayar dari menu Langganan di WO Console: pilih paket, lalu ikuti petunjuk pembayaran di layar. Langganan aktif begitu pembayaran diterima.",
-  },
-  {
-    question: "Bagaimana dengan data saya bila langganan berakhir?",
-    answer:
-      "Data yang sudah tercatat tidak dihapus otomatis. Akses ke fitur dikurangi bertahap dan pulih penuh begitu pembayaran diterima. Owner dapat meminta ekspor atau penghapusan data lewat halaman Kontak.",
+      "Owner, Admin, Wedding Planner, Sales, dan Keuangan, masing-masing dengan akses sesuai peran, jadi angka margin hanya dilihat orang yang Anda izinkan. Anggota tim bergabung lewat akun Google masing-masing.",
   },
 ];
 

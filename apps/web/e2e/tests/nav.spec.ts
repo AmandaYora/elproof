@@ -143,6 +143,23 @@ test.describe("harga and Daftar (EP-14)", () => {
     await close();
   });
 
+  // The "one monthly fee for the whole team and every project" sentence is a claim about the plan, so it shows only while
+  // the plan on sale says so (planMath.isFlatMonthlyFee); any other plan keeps the neutral lead.
+  test("the flat-fee sentence appears only for a monthly plan with unlimited members and projects", async ({ browser }, info) => {
+    const { page, close } = await open(browser, info, "anon");
+    const flat = { ...BASIC, features: ["Semua fitur", "Anggota tim tanpa batas", "Proyek tanpa batas"] };
+    await page.route(PLANS_API, (route) => route.fulfill(plans([flat])));
+    await visit(page, "/");
+    const harga = page.locator("#harga");
+    await expect(harga.getByRole("heading", { level: 2 })).toHaveText("Harga terbuka, satu paket");
+    await expect(harga).toContainText("Satu biaya bulanan untuk seluruh tim dan semua proyek");
+    await page.unroute(PLANS_API);
+    await page.route(PLANS_API, (route) => route.fulfill(plans([BASIC])));
+    await visit(page, "/");
+    await expect(page.locator("#harga")).not.toContainText("Satu biaya bulanan untuk seluruh tim");
+    await close();
+  });
+
   test("'Lewati ke isi' moves keyboard focus into the page content", async ({ browser }, info) => {
     const { page, close } = await open(browser, info, "anon");
     await visit(page, "/tentang-kami");

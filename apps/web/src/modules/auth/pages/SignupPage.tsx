@@ -111,8 +111,8 @@ export default function SignupPage() {
       slip={<ProofSlip title={SLIP.label} value={formatCurrency(SLIP.amount)} detail={`oleh ${SLIP.verifiedLabel}`} />}
       aside={
         <AuthAside
-          title="Rapikan setiap pernikahan yang Anda tangani."
-          body="Jadwal, vendor, pembayaran, dan buktinya tercatat di satu tempat, sementara pasangan memantau persiapannya sendiri lewat Portal Klien."
+          title="Kurangi kerja ulang di setiap pernikahan yang Anda tangani."
+          body="Jadwal, vendor, pembayaran, dan buktinya tersimpan di satu tempat. Klien memantau persiapannya sendiri lewat Portal Klien, jadi tim Anda lebih jarang menjawab pertanyaan yang sama."
         />
       }
     >

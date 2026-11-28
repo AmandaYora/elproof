@@ -20,10 +20,11 @@ export function Hero() {
     <section className="relative overflow-x-clip pt-10 pb-12 md:pt-14 md:pb-16 lg:pt-0 lg:pb-0">
       <Container className="lg:flex lg:min-h-[600px] lg:items-center">
         <div className="lg:max-w-[52%] lg:py-20">
-          <h1 className={TYPE.display}>Berhenti mencari bukti bayar di tumpukan chat WhatsApp.</h1>
-          <p className={`mt-6 max-w-[46ch] text-muted-foreground ${TYPE.body}`}>
-            ElProof mengumpulkan kontrak, termin, bukti bayar, dan jadwal setiap pernikahan di satu tempat. Klien membuka
-            ringkasannya dari tautan WhatsApp, tanpa memasang aplikasi.
+          <h1 className={TYPE.display}>Tagih setiap termin tepat waktu, tanpa menggali chat WhatsApp.</h1>
+          <p className={`mt-6 max-w-[34em] ${TYPE.lead}`}>
+            Catat nilai kontrak sekali. ElProof menghitung termin dan menunjukkan mana yang sudah dibayar dan mana yang segera
+            jatuh tempo. Klien melihat ringkasannya sendiri dari tautan WhatsApp, jadi tim Anda tidak menjawab pertanyaan yang
+            sama berulang kali.
           </p>
           <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
             <Link to={ROUTE_PATHS.signup} className={ctaClass("primary", "md", "w-full sm:w-auto")}>

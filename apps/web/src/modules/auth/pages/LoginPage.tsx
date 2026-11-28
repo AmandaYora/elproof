@@ -189,8 +189,8 @@ export default function LoginPage() {
       slip={<ProofSlip title={SLIP.label} value={formatCurrency(SLIP.amount)} detail={`oleh ${SLIP.verifiedLabel}`} />}
       aside={
         <AuthAside
-          title="Setiap langkah menuju hari istimewa, tercatat rapi."
-          body="Tim WO mengelola jadwal, vendor, dan pembayaran di WO Console. Klien memantau persiapan dan buktinya di Portal Klien."
+          title="Termin, bukti bayar, dan jadwal Anda sudah menunggu."
+          body="Tim Anda bekerja di WO Console. Klien memantau persiapannya sendiri di Portal Klien, jadi kabar tidak perlu dikirim satu per satu."
         />
       }
     >

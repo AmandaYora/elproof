@@ -9,12 +9,11 @@ import { Pricing } from "@/modules/homepage/components/home/Pricing";
 import { Problem } from "@/modules/homepage/components/home/Problem";
 import { ProductScreens } from "@/modules/homepage/components/home/ProductScreens";
 import { Steps } from "@/modules/homepage/components/home/Steps";
-import { TrustBand } from "@/modules/homepage/components/home/TrustBand";
 import { usePageMeta } from "@/shared/hooks/usePageMeta";
 
 /**
- * Beranda, in the order a wedding organizer decides: the problem named in the headline, the product shown, the one proof
- * we can state (how many organizers use it), the problem's cost, how it works, the promise, the price, the questions,
+ * Beranda, in the order a wedding organizer decides: the problem named in the headline, the product shown (with the one proof
+ * we can state, how many organizers use it), the problem's cost, how it works, the promise, the price, the questions,
  * and one last invitation. Copy and reasons: knowledge/DESIGN-PUBLIC.md §5 and §10.
  */
 export default function HomePage() {
@@ -24,7 +23,6 @@ export default function HomePage() {
     <>
       <Hero />
       <ProductScreens />
-      <TrustBand />
       <Problem />
       <Steps />
       <Guarantee />
