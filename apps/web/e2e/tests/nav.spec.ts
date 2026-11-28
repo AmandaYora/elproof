@@ -143,6 +143,32 @@ test.describe("harga and Daftar (EP-14)", () => {
     await close();
   });
 
+  test("'Lewati ke isi' moves keyboard focus into the page content", async ({ browser }, info) => {
+    const { page, close } = await open(browser, info, "anon");
+    await visit(page, "/tentang-kami");
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Lewati ke isi" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("main#isi")).toBeFocused();
+    await close();
+  });
+
+  test("a plan whose name already starts with 'Paket' is not prefixed twice; Daftar links Syarat dan ketentuan beside Kebijakan privasi", async ({ browser }, info) => {
+    const { page, close } = await open(browser, info, "anon");
+    await page.route(PLANS_API, (route) => route.fulfill(plans([{ ...BASIC, name: "Paket 1 Tahun", durationMonths: 12, price: 1490000 }])));
+    await visit(page, "/");
+    const lead = page.locator("#harga");
+    await expect(lead).toContainText("lanjutkan dengan Paket 1 Tahun, ditagih");
+    await expect(lead).not.toContainText(/paket Paket/i);
+    await page.setViewportSize({ width: 360, height: 800 });
+    await visit(page, "/daftar");
+    await expect(page.getByRole("link", { name: "Syarat dan ketentuan" })).toHaveAttribute("href", "/syarat-ketentuan");
+    await expect(page.getByRole("link", { name: "Kebijakan privasi" })).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    await close();
+  });
+
   test("several lengths keep 'pilih lamanya'; an unknown plan id leaves Daftar the plain trial signup", async ({ browser }, info) => {
     const { page, close } = await open(browser, info, "anon");
     const yearly = { id: 2, name: "Tahunan", durationMonths: 12, price: 1490000, features: ["Semua fitur"] };

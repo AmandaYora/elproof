@@ -13,6 +13,11 @@ export interface PricingIntro {
 
 const TRIAL = "Mulai dengan coba gratis 14 hari.";
 
+/** "paket Basic", but a name that already says it ("Paket 1 Tahun") is not prefixed twice. */
+function asPackage(name: string): string {
+  return /^paket\b/i.test(name) ? name : `paket ${name}`;
+}
+
 /**
  * EP-14: the price section used to say "pilih lamanya" while a single monthly plan was on sale. The words now follow the
  * data: one plan, several plans of one length, or several lengths. Before the plans arrive (or when they cannot be read)
@@ -26,7 +31,7 @@ export function pricingIntro(plans: PublicPlan[] | null): PricingIntro {
     const [plan] = plans;
     return {
       heading: "Harga terbuka, satu paket",
-      lead: `${TRIAL} Setelah itu lanjutkan dengan paket ${plan.name}, ditagih ${billingPeriod(plan.durationMonths)}.`,
+      lead: `${TRIAL} Setelah itu lanjutkan dengan ${asPackage(plan.name)}, ditagih ${billingPeriod(plan.durationMonths)}.`,
     };
   }
   if (new Set(plans.map((p) => p.durationMonths)).size === 1) {

@@ -141,9 +141,14 @@ export default function SignupPage() {
           )}
           <GoogleSignInButton text="signup_with" context="signup" onCredential={handleCredential} busy={busy} />
           <p className="text-[12px] leading-relaxed text-text-secondary">
-            ElProof hanya menerima nama dan alamat email akun Google Anda untuk membuat akun Owner. Baca{" "}
+            ElProof hanya menerima nama dan alamat email akun Google Anda untuk membuat akun Owner. Persetujuan atas syarat
+            diminta di langkah berikutnya, sebelum workspace dibuat. Baca{" "}
+            <Link to={ROUTE_PATHS.homepageTerms} target="_blank" className="font-medium text-text-primary underline underline-offset-2">
+              {PUBLIC_PAGES.terms.title}
+            </Link>{" "}
+            dan{" "}
             <Link to={ROUTE_PATHS.homepagePrivacy} target="_blank" className="font-medium text-text-primary underline underline-offset-2">
-              Kebijakan privasi
+              {PUBLIC_PAGES.privacy.title}
             </Link>
             .
           </p>

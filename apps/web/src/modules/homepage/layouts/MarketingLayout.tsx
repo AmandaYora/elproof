@@ -209,7 +209,7 @@ export default function MarketingLayout() {
         </nav>
       </header>
 
-      <main id="isi" className="flex-1">
+      <main id="isi" tabIndex={-1} className="flex-1 outline-none">
         <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
           <Outlet />
         </Suspense>
