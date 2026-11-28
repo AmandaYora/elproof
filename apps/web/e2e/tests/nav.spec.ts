@@ -143,6 +143,38 @@ test.describe("harga and Daftar (EP-14)", () => {
     await close();
   });
 
+  // The "one monthly fee for the whole team and every project" sentence is a claim about the plan, so it shows only while
+  // the plan on sale says so (planMath.isFlatMonthlyFee); any other plan keeps the neutral lead.
+  test("the flat-fee sentence appears only for a monthly plan with unlimited members and projects", async ({ browser }, info) => {
+    const { page, close } = await open(browser, info, "anon");
+    const BOTH = ["Semua fitur", "Anggota tim tanpa batas", "Proyek tanpa batas"];
+    const flat = { ...BASIC, features: BOTH };
+    const FLAT_SENTENCE = "Satu biaya bulanan untuk seluruh tim dan semua proyek";
+    const lead = async (plan: unknown) => {
+      await page.unroute(PLANS_API);
+      await page.route(PLANS_API, (route) => route.fulfill(plans([plan])));
+      await visit(page, "/");
+      return page.locator("#harga");
+    };
+    // Positive: the monthly plan that says both things, with the heading and the sentence that follows from it.
+    const harga = await lead(flat);
+    await expect(harga.getByRole("heading", { level: 2 })).toHaveText("Harga terbuka, satu paket");
+    await expect(harga).toContainText(FLAT_SENTENCE);
+    // Negatives: each condition on its own removes the sentence and leaves the neutral lead that names the plan.
+    const negatives: Array<[string, unknown]> = [
+      ["a 12-month plan with both features", { ...flat, name: "Tahunan", durationMonths: 12, price: 1490000 }],
+      ["a monthly plan with only unlimited members", { ...BASIC, features: ["Semua fitur", "Anggota tim tanpa batas"] }],
+      ["a monthly plan with only unlimited projects", { ...BASIC, features: ["Semua fitur", "Proyek tanpa batas"] }],
+      ["a monthly plan with neither", BASIC],
+    ];
+    for (const [label, plan] of negatives) {
+      const section = await lead(plan);
+      await expect(section, label).not.toContainText("Satu biaya bulanan untuk seluruh tim");
+      await expect(section, label).toContainText("lanjutkan dengan paket");
+    }
+    await close();
+  });
+
   test("'Lewati ke isi' moves keyboard focus into the page content", async ({ browser }, info) => {
     const { page, close } = await open(browser, info, "anon");
     await visit(page, "/tentang-kami");

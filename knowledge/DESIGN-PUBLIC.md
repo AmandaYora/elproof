@@ -56,9 +56,11 @@ Badan Plus Jakarta Sans, tidak lebih tebal dari semibold.
 
 | Peran | Desktop | Tablet | HP |
 |---|---|---|---|
-| `display` (h1 hero Beranda) | 56/60 | 44/50 | 34/40 |
+| `display` (h1 hero Beranda) | 48/54 (≥1280 px: 56/62) | 44/50 | 34/40 |
 | `pageTitle` (h1 halaman lain) | 40/46 | 40/46 | 34/40 |
 | `sectionTitle` (h2 bagian) | 36/42 | 36/42 | 28/34 |
+| `bandTitle` (h2 Layar produk, Cara kerja, Jaminan) | 40/48 | 40/48 | 28/34 |
+| `statement` (h2 pita Masalah) | 44/56 | 44/56 | 28/36 |
 | `subTitle` (h2/h3 dalam bagian) | 22/28 | 22/28 | 20/26 |
 | `lead` | 18/30 | 18/30 | 17/28 |
 | `body` | 17/28 | 17/28 | 16/26 |
@@ -68,16 +70,24 @@ tidak oleh konsol. Baris ≤ 70 karakter; uang tabular. Target sentuh ≥ 44 px.
 
 ## 5. Beranda
 
-Urutan mengikuti cara pemilik WO memutuskan: masalah → akibat → solusi → bukti → jaminan → ajakan.
+Urutan mengikuti cara pemilik WO memutuskan: masalah → akibat → solusi → bukti → jaminan → ajakan. Tata letak "Surat singkat"
+(sampel A, T-20261128-2): kertas hangat, satu pita tebal bergantian dengan kertas polos, lingkar emas bernomor untuk urutan nyata.
+Teks mengikuti tiga manfaat usaha: **waktu** (kembali ke tim), **biaya** (salah hitung dan kerja ulang berkurang), **pendapatan**
+(termin tertagih tepat waktu); tanpa angka hemat, persen, atau istilah teknis (HTTPS dan verifikasi dua langkah hanya anak kalimat).
 
-1. `Hero`: judul (elemen LCP), satu foto (satu-satunya gambar eager), `ProofSlip` di sudut kiri bawah foto (dari 1024 px foto
-   melebar ke tepi kanan layar); tombol utama "Coba gratis 14 hari" dan "Tanya lewat WhatsApp".
-2. `ProductScreens`: layar produk (WO Console dan Portal Klien) dari data contoh, dimuat lazy.
-3. `TrustBand`: "20+ wedding organizer terdaftar di ElProof", hanya bila API memberi angka (§10).
-4. `Problem`: biaya WhatsApp + spreadsheet (kehilangan bukti bayar, jadwal terselip), tiap butir dengan mekanisme fitur.
-5. `Steps`: cara kerja (`#cara-kerja`).
-6. `Guarantee`: apa yang dijanjikan dan dilakukan hari ini (§10).
-7. `Pricing` (`#harga`, §9), `HomeFaq`, lalu `ClosingCta`.
+1. `Hero`: judul (elemen LCP) dan satu kalimat pendek yang menyebut dua hasil: proyek wedding lebih rapi dan klien lebih percaya
+   lewat Portal Klien; satu foto (satu-satunya gambar eager), `ProofSlip` di sudut kiri bawah foto. Dari 1024 px teks dan foto
+   berdampingan di dalam lebar isi: foto berhenti di tepi kanan isi (sejajar tombol "Coba gratis" di header, bukan tepi layar),
+   sudut membulat di semua sisi, tinggi seimbang dengan kolom teks; tombol utama "Coba gratis 14 hari", tautan "Lihat cara kerja",
+   dan catatan "Tanpa kartu kredit".
+2. `ProductScreens`: layar produk (WO Console dan Portal Klien) dari data contoh, dimuat lazy, dengan tiga catatan manfaat. Di
+   bagian yang sama `TrustBand` (baris ringan): "20+ wedding organizer menggunakan ElProof", hanya bila API memberi angka (§10).
+3. `Problem`: pita kertas dalam; satu kalimat tebal bergaris emas tentang jam kerja yang habis, termin telat ditagih, dan salah
+   hitung baru ketahuan menjelang hari H.
+4. `Steps`: cara kerja (`#cara-kerja`), empat lingkar emas bernomor (mendatar dari 1024 px). "Coba layar contoh" memuat
+   pratinjau interaktif (`AppPreview`, lazy) hanya saat diminta, supaya chunk entri tetap di anggaran.
+5. `Guarantee`: tiga butir yang dilakukan hari ini (§10), tautan kebijakan, dan badan hukum.
+6. `Pricing` (`#harga`, §9), `HomeFaq`, lalu `ClosingCta`.
 
 **Satu contoh data** untuk semua ilustrasi: `homepage/data/sample.ts` (Raka & Dinda, Sabtu 12 Des 2026; kontrak
 Rp45.000.000 = uang muka 30% + termin + pelunasan; diverifikasi Rina). Angka dan tanggal diturunkan dari situ, jangan ditulis
@@ -179,6 +189,10 @@ lewat WhatsApp. Judul dan pengantar mengikuti data (`pricingIntro`, EP-14), tida
 | beberapa paket, satu durasi | Harga terbuka, pilih paketnya |
 | beberapa durasi | Harga terbuka, pilih lamanya |
 
+Pengantar satu paket memakai kalimat "Satu biaya bulanan untuk seluruh tim dan semua proyek" hanya bila paket itu bulanan dan
+fiturnya memuat "Anggota tim tanpa batas" dan "Proyek tanpa batas" (`isFlatMonthlyFee`, dijaga `nav.spec.ts`); selain itu pengantar
+netral.
+
 Kartu harga (`Pricing`) berlatar navy dengan daftar isi paket, catatan "Harga dalam Rupiah", dan langkah "Setelah Anda mendaftar".
 `/daftar?paket=<id>`: kotak paket pilihan; id tidak dikenal, paket nonaktif, atau API gagal → Daftar biasa.
 
@@ -191,8 +205,9 @@ adalah hal yang dilakukan produk atau perusahaan hari ini.
   WhatsApp + spreadsheet yang nyata (bukti bayar hilang, jadwal terselip); otoritas = PT Prayora Karya Pratama dan keamanan data.
 - **Tidak boleh:** kelangkaan atau desakan palsu, superlatif, testimoni atau logo karangan, angka pengguna selain di bawah,
   "klien kami" di foto, janji yang tidak ditulis di kebijakan.
-- **Jaminan (`Guarantee`):** enam butir, semua bisa dicek: masa coba, harga terbuka, pemisahan data, akses internal dibatasi,
-  data tidak dihapus otomatis saat langganan berakhir, PT penyelenggara.
+- **Jaminan (`Guarantee`):** tiga butir, semua bisa dicek: masa coba tanpa kartu dan tanpa tagihan otomatis; data tiap usaha
+  terpisah per peran (HTTPS anak kalimat); akses internal dibatasi, verifikasi dua langkah, dicatat. Badan hukum PT penyelenggara
+  di baris bawah; "data tidak dihapus otomatis" ada di Tentang dan Perjanjian pemrosesan data.
 - **Angka "20+":** satu-satunya angka tentang pengguna. Sumber `GET /api/v1/public/stats` →
   `{weddingOrganizerCount: number | null}` (`Cache-Control: public, max-age=300`). **API yang menghitung dan membulatkan**:
   jumlah workspace WO (`tenants`) yang tidak ditangguhkan (`is_suspended = 0`) dan tidak ditandai internal

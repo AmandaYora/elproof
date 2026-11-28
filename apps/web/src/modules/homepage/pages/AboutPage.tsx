@@ -18,8 +18,8 @@ import { PUBLIC_PAGES } from "@/app/routes/public-pages";
 // no number of users. Every sentence below is a fact the product, the legal pages or the contact data already state.
 
 const DATA_POINTS = [
-  "Data dipisahkan per workspace dan per peran, dan koneksi dienkripsi dengan HTTPS.",
-  "Akses internal ElProof dibatasi pada personel berwenang, dilindungi verifikasi dua langkah, dan dicatat.",
+  "Data setiap usaha disimpan terpisah, dan anggota tim hanya melihat yang sesuai perannya. Sambungannya terenkripsi (HTTPS).",
+  "Di pihak ElProof, akses ke data dibatasi pada personel berwenang, dilindungi verifikasi dua langkah, dan dicatat.",
   "Saat langganan berakhir, data tidak dihapus otomatis. Owner dapat meminta ekspor atau penghapusan lewat halaman Kontak.",
 ];
 

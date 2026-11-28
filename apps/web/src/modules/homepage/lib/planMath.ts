@@ -18,6 +18,19 @@ function asPackage(name: string): string {
   return /^paket\b/i.test(name) ? name : `paket ${name}`;
 }
 
+/** The features that make "one fee for the whole team and every project" true: both must be listed on the plan. */
+const UNLIMITED_TEAM = "Anggota tim tanpa batas";
+const UNLIMITED_PROJECTS = "Proyek tanpa batas";
+
+/**
+ * True only for one plan that is billed monthly and lists both unlimited features: then, and only then, the lead may say
+ * the price is one fee for the whole team and all projects. Any other plan (another length, or fewer features) falls
+ * back to the plain lead, so the sentence never outlives the data it describes.
+ */
+export function isFlatMonthlyFee(plan: PublicPlan): boolean {
+  return plan.durationMonths === 1 && plan.features.includes(UNLIMITED_TEAM) && plan.features.includes(UNLIMITED_PROJECTS);
+}
+
 /**
  * EP-14: the price section used to say "pilih lamanya" while a single monthly plan was on sale. The words now follow the
  * data: one plan, several plans of one length, or several lengths. Before the plans arrive (or when they cannot be read)
@@ -29,6 +42,12 @@ export function pricingIntro(plans: PublicPlan[] | null): PricingIntro {
   }
   if (plans.length === 1) {
     const [plan] = plans;
+    if (isFlatMonthlyFee(plan)) {
+      return {
+        heading: "Harga terbuka, satu paket",
+        lead: "Satu biaya bulanan untuk seluruh tim dan semua proyek. Mulai dengan coba gratis 14 hari, tanpa kartu kredit.",
+      };
+    }
     return {
       heading: "Harga terbuka, satu paket",
       lead: `${TRIAL} Setelah itu lanjutkan dengan ${asPackage(plan.name)}, ditagih ${billingPeriod(plan.durationMonths)}.`,

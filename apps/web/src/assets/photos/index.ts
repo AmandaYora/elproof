@@ -17,8 +17,6 @@ function build(name: string, widths: number[], width: number, height: number, al
 export const photos = {
   /** Two make-up artists pin a gold headpiece and jasmine on a bride in Javanese dress. */
   hero: build("hero", [640, 960, 1280], 1600, 1068, "Dua perias menyematkan hiasan kepala emas dan untaian melati pada pengantin berbusana adat Jawa."),
-  /** A wedding procession walking down a corridor. */
-  procession: build("procession", [640, 960, 1280], 1600, 1068, "Arak-arakan pengantin berbusana adat berjalan di sebuah lorong."),
   /** A couple in white with a gold siger, plain white wall. */
   daftar: build("daftar", [640, 960], 1066, 1600, "Sepasang pengantin berbusana serba putih dengan siger emas di depan dinding putih."),
   /** A couple in white Javanese dress holding a pastel bouquet. */

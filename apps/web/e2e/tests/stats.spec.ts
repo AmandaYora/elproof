@@ -26,7 +26,7 @@ test.describe("Beranda: bukti jumlah wedding organizer", () => {
       await visit(page, "/");
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await expect(page.getByRole("region", { name: "Pengguna ElProof" })).toHaveCount(0);
-      await expect(page.getByText("wedding organizer terdaftar di ElProof")).toHaveCount(0);
+      await expect(page.getByText("wedding organizer menggunakan ElProof")).toHaveCount(0);
       await close();
     });
   }
@@ -39,7 +39,7 @@ test.describe("Beranda: bukti jumlah wedding organizer", () => {
       const band = page.getByRole("region", { name: "Pengguna ElProof" });
       await expect(band).toBeVisible();
       await expect(band.getByText(`${count}+`, { exact: true })).toBeVisible();
-      await expect(band.getByText("wedding organizer terdaftar di ElProof")).toBeVisible();
+      await expect(band.getByText("wedding organizer menggunakan ElProof")).toBeVisible();
       await close();
     });
   }

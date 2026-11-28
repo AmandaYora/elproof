@@ -22,7 +22,7 @@ import { SAMPLE } from "@/modules/homepage/data/sample";
 
 const INCLUDED = [
   "Akses penuh semua fitur selama 14 hari",
-  "Portal Klien untuk pasangan dan keluarga",
+  "Portal Klien untuk klien dan keluarga",
   "Tanpa kartu kredit, tanpa tagihan otomatis",
 ];
 
@@ -111,15 +111,15 @@ export default function SignupPage() {
       slip={<ProofSlip title={SLIP.label} value={formatCurrency(SLIP.amount)} detail={`oleh ${SLIP.verifiedLabel}`} />}
       aside={
         <AuthAside
-          title="Rapikan setiap pernikahan yang Anda tangani."
-          body="Jadwal, vendor, pembayaran, dan buktinya tercatat di satu tempat, sementara pasangan memantau persiapannya sendiri lewat Portal Klien."
+          title="Kurangi kerja ulang di setiap pernikahan yang Anda tangani."
+          body="Jadwal, vendor, pembayaran, dan buktinya tersimpan di satu tempat. Klien memantau persiapannya sendiri lewat Portal Klien, jadi tim Anda lebih jarang menjawab pertanyaan yang sama."
         />
       }
     >
       <AuthCard>
         <h1 className="text-[28px] leading-[34px] text-foreground">Coba ElProof gratis 14 hari</h1>
         <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">
-          Daftar dengan akun Google, workspace WO Anda siap dalam satu menit.
+          Daftar dengan akun Google, akun usaha Anda langsung siap.
         </p>
 
         <div aria-live="polite">{chosenPlan && <ChosenPlanSummary plan={chosenPlan} />}</div>
