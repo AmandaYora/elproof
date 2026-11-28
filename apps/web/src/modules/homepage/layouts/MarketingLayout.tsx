@@ -10,6 +10,7 @@ import { Container } from "@/modules/homepage/components/Container";
 import { ctaClass } from "@/modules/homepage/components/cta";
 import { COMPANY, CONTACT, whatsappUrl } from "@/modules/homepage/data/contact";
 import { cn } from "@/shared/lib/cn";
+import "@/theme/heading-font";
 
 // Sections of the Beranda the header can jump to (ids set by HomePage). A link to a page uses that page's own name
 // (PUBLIC_PAGES title: the tab, the h1 of the legal pages and the sitemap say the same), sentence case (QA FQ-14).

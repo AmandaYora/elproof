@@ -3,6 +3,7 @@ import { LoginPhotoSlider } from "@/modules/auth/components/LoginPhotoSlider";
 import { BrandMark } from "@/modules/homepage/components/BrandMark";
 import { ProofSeal } from "@/modules/homepage/components/ProofSeal";
 import { useDocumentSurface } from "@/shared/hooks/useDocumentSurface";
+import "@/theme/heading-font";
 
 /**
  * Two-panel frame for every screen before sign-in (Masuk, Daftar, Siapkan
