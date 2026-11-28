@@ -27,9 +27,9 @@ export interface PublicPageMeta {
 export const PUBLIC_PAGES = {
   home: {
     path: ROUTE_PATHS.homepage,
-    title: "Aplikasi wedding organizer: kerja tim lebih ringan, klien makin percaya",
+    title: "Aplikasi wedding organizer: bukti bayar, vendor, dan jadwal di satu tempat",
     description:
-      "Catat tahapan, vendor, dan pembayaran klien di satu tempat. Pasangan memantau persiapan sendiri lewat Portal Klien, tim Anda punya waktu untuk lebih banyak acara.",
+      "Catat kontrak, termin, bukti bayar, vendor, dan jadwal pernikahan di satu tempat, lalu bagikan ringkasannya ke klien. Coba gratis 14 hari tanpa kartu kredit.",
     // The price section (usePublicPlans).
     prefetch: [API.public.plans],
   },
@@ -37,7 +37,7 @@ export const PUBLIC_PAGES = {
     path: ROUTE_PATHS.homepageAbout,
     title: "Tentang kami",
     description:
-      "Kenapa ElProof dibuat: agar wedding organizer bisa menunjukkan pembayaran, vendor, dan progres persiapan kepada klien, lengkap dengan buktinya.",
+      "ElProof dijalankan oleh PT Prayora Karya Pratama, berkantor di Bandung. Cara menghubungi kami dan cara kami menjaga data Anda.",
   },
   faq: {
     path: ROUTE_PATHS.homepageFaq,
