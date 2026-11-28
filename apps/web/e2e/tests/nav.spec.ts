@@ -125,7 +125,7 @@ test.describe("harga and Daftar (EP-14)", () => {
   const plans = (data: unknown[]) => ({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, message: "ok", data }) });
   const PLANS_API = /\/api\/v1\/public\/plans$/;
 
-  test("the price heading follows the plans on sale and Pilih paket carries the plan to Daftar", async ({ browser }, info) => {
+  test("the price heading follows the plans on sale and the plan's trial button carries it to Daftar", async ({ browser }, info) => {
     const { page, close } = await open(browser, info, "anon");
     await page.route(PLANS_API, (route) => route.fulfill(plans([BASIC])));
     await visit(page, "/");
@@ -133,7 +133,7 @@ test.describe("harga and Daftar (EP-14)", () => {
     // One monthly plan: no "pilih lamanya".
     await expect(harga.getByRole("heading", { level: 2 })).toHaveText("Harga terbuka, satu paket");
     await expect(harga).toContainText("lanjutkan dengan paket Basic, ditagih per bulan");
-    await harga.getByRole("link", { name: "Pilih paket Basic" }).click();
+    await harga.getByRole("link", { name: "Coba gratis 14 hari, paket Basic" }).click();
     await expect(page).toHaveURL(/\/daftar\?paket=1$/);
     const summary = page.getByRole("region", { name: "Paket pilihan Anda" });
     await expect(summary).toContainText("Basic");

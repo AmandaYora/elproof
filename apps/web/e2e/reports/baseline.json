@@ -1,36 +1,36 @@
 {
   "profile": "mobile 375x812, Android Chrome UA, CPU 4x, 1.6 Mbps / 150 ms RTT, cold cache, production build via vite preview (gzip), fonts served from the local cache",
   "bundle": {
-    "totalJsRaw": 2426769,
-    "totalJsGzip": 866757,
+    "totalJsRaw": 2432379,
+    "totalJsGzip": 870256,
     "chunks": [
       {
-        "file": "index-B8E7ye4C.js",
-        "raw": 472067,
-        "gzip": 155438
+        "file": "index-C2moVXGm.js",
+        "raw": 472313,
+        "gzip": 155520
       },
       {
-        "file": "ProjectMilestoneGanttView-SgW94AiK.js",
+        "file": "ProjectMilestoneGanttView-CvzmwbpR.js",
         "raw": 258395,
-        "gzip": 85594
+        "gzip": 85593
       },
       {
-        "file": "CommandPaletteDialog-DnlMxUhc.js",
+        "file": "CommandPaletteDialog-DYAPaqbT.js",
         "raw": 59596,
-        "gzip": 20225
+        "gzip": 20228
       },
       {
-        "file": "dropdown-menu-BKTla0Qe.js",
+        "file": "dropdown-menu-GxCoe2jj.js",
         "raw": 41806,
-        "gzip": 14691
+        "gzip": 14697
       },
       {
-        "file": "usePositioner-B9M1nNZ5.js",
+        "file": "usePositioner-CYUOCsjA.js",
         "raw": 38933,
-        "gzip": 14561
+        "gzip": 14565
       },
       {
-        "file": "store-8xrfe_li.js",
+        "file": "store-B2cjDW6U.js",
         "raw": 36347,
         "gzip": 12922
       },
@@ -40,529 +40,539 @@
         "gzip": 12455
       },
       {
-        "file": "QuotationPage-NaNQg4o8.js",
+        "file": "QuotationPage-ChV3CiDo.js",
         "raw": 40466,
-        "gzip": 12394
+        "gzip": 12405
       },
       {
-        "file": "MfaSetupPage-CQ1q6Yf7.js",
+        "file": "MfaSetupPage-Bo3BcnaT.js",
         "raw": 31135,
-        "gzip": 12233
+        "gzip": 12236
       },
       {
-        "file": "direct-upload-Di3fobcy.js",
+        "file": "direct-upload-DdmDw2t_.js",
         "raw": 34169,
-        "gzip": 11098
+        "gzip": 11101
       },
       {
-        "file": "DashboardPage-DXI-gYpr.js",
+        "file": "DashboardPage-Yrfz3Yem.js",
         "raw": 36878,
-        "gzip": 10313
+        "gzip": 10316
       },
       {
-        "file": "HomePage-C8E51_6C.js",
-        "raw": 34910,
-        "gzip": 10056
-      },
-      {
-        "file": "index-CF3TzWPw.js",
+        "file": "index-COOavtn1.js",
         "raw": 35169,
         "gzip": 9873
       },
       {
-        "file": "FinancePage-uAnZkw1y.js",
+        "file": "HomePage-DeT5c-49.js",
+        "raw": 29595,
+        "gzip": 8664
+      },
+      {
+        "file": "FinancePage-B6cJ0qGe.js",
         "raw": 26478,
-        "gzip": 8380
+        "gzip": 8383
       },
       {
-        "file": "SupplierDetailDrawer-Dmu_VSEH.js",
+        "file": "SupplierDetailDrawer-BswBv_Gu.js",
         "raw": 25087,
-        "gzip": 7612
+        "gzip": 7613
       },
       {
-        "file": "TenantDetailPage-BPYajrhx.js",
+        "file": "TenantDetailPage-f0YD3VtL.js",
         "raw": 23507,
-        "gzip": 7540
+        "gzip": 7553
       },
       {
-        "file": "VendorListPage-DQaykLMS.js",
+        "file": "VendorListPage-BofdVwZQ.js",
         "raw": 22538,
-        "gzip": 7475
+        "gzip": 7477
       },
       {
-        "file": "VoucherListPage-BRHL0c7T.js",
+        "file": "VoucherListPage-DDl8nh0X.js",
         "raw": 20883,
-        "gzip": 7366
+        "gzip": 7372
       },
       {
-        "file": "CalendarPage-DrOrwTNo.js",
+        "file": "CalendarPage-Cr0gZ2kS.js",
         "raw": 20352,
-        "gzip": 7259
+        "gzip": 7265
       },
       {
-        "file": "VenueListPage-CqCS4cYl.js",
+        "file": "VenueListPage-Bid9nyAg.js",
         "raw": 21618,
-        "gzip": 7254
+        "gzip": 7258
       },
       {
-        "file": "PackageFormPage-BAIb5ZtT.js",
+        "file": "PackageFormPage-BVPqmlbI.js",
         "raw": 22337,
-        "gzip": 7141
+        "gzip": 7146
       },
       {
-        "file": "HomeTabPage-DniGEO7T.js",
+        "file": "HomeTabPage-ZCTULjgm.js",
         "raw": 21321,
-        "gzip": 6805
+        "gzip": 6815
       },
       {
-        "file": "ProjectSummaryTabPage-BSQ5KZsE.js",
+        "file": "ProjectSummaryTabPage-CYR1aRov.js",
         "raw": 19122,
-        "gzip": 6636
+        "gzip": 6645
       },
       {
-        "file": "FinanceClientTabPage-DwKPOOSm.js",
+        "file": "FinanceClientTabPage-BhANkmNV.js",
         "raw": 17968,
-        "gzip": 6471
+        "gzip": 6469
       },
       {
-        "file": "ProjectDetailLayout-CLq--Rjz.js",
+        "file": "ProjectDetailLayout-DqHe3XUV.js",
         "raw": 18216,
-        "gzip": 6430
+        "gzip": 6438
       },
       {
-        "file": "SubscriptionPage-BXWVF9yP.js",
+        "file": "SubscriptionPage-BsTtdvxb.js",
         "raw": 20974,
-        "gzip": 6412
+        "gzip": 6413
       },
       {
-        "file": "PembayaranTabPage-D4JZufJh.js",
+        "file": "PembayaranTabPage-D28exTzN.js",
         "raw": 18744,
-        "gzip": 5928
+        "gzip": 5935
       },
       {
-        "file": "useScrollLock-DKjlf2nt.js",
+        "file": "useScrollLock-DKburjPg.js",
         "raw": 14715,
-        "gzip": 5721
+        "gzip": 5719
       },
       {
-        "file": "ProjectMilestoneTabPage-DDdp8nFJ.js",
+        "file": "ProjectMilestoneTabPage-DwkPxjwS.js",
         "raw": 17850,
-        "gzip": 5697
+        "gzip": 5704
       },
       {
-        "file": "useQuotationStore-BPVGMd0h.js",
+        "file": "useQuotationStore-v0NzKsvN.js",
         "raw": 19923,
-        "gzip": 5681
+        "gzip": 5678
       },
       {
-        "file": "UserListPage-0ru0KvX3.js",
+        "file": "UserListPage-CaSuqdlp.js",
         "raw": 14199,
-        "gzip": 5402
+        "gzip": 5405
       },
       {
-        "file": "PlatformUserListPage-COLGa4rL.js",
+        "file": "PlatformUserListPage-H4sDSjJa.js",
         "raw": 16994,
-        "gzip": 5346
+        "gzip": 5355
       },
       {
-        "file": "tooltip-Cx3dY710.js",
+        "file": "tooltip-8XCx2Zjj.js",
         "raw": 13959,
-        "gzip": 5209
+        "gzip": 5212
       },
       {
-        "file": "useProjectStore-B_8SG_uq.js",
+        "file": "useProjectStore-B7HcjCMV.js",
         "raw": 21782,
-        "gzip": 5156
+        "gzip": 5154
       },
       {
-        "file": "ClientListPage-CVJphhaF.js",
+        "file": "ClientListPage-D6YmT1pX.js",
         "raw": 12964,
-        "gzip": 5088
+        "gzip": 5089
       },
       {
-        "file": "QuotationConvertPage-DR0ysBE9.js",
+        "file": "QuotationConvertPage-CL13Qw3G.js",
         "raw": 14786,
-        "gzip": 5071
+        "gzip": 5075
       },
       {
-        "file": "BusinessProfilePage-0ZCvgshX.js",
+        "file": "BusinessProfilePage-Dpo_VXId.js",
         "raw": 14410,
-        "gzip": 4891
+        "gzip": 4895
       },
       {
-        "file": "useServerRefusal-4NectOIw.js",
+        "file": "useServerRefusal-D39mMlmW.js",
         "raw": 14392,
-        "gzip": 4758
+        "gzip": 4757
       },
       {
-        "file": "ProjectCreatePage-cLUdKDq4.js",
+        "file": "ProjectCreatePage-CiMA53P4.js",
         "raw": 11502,
-        "gzip": 4747
+        "gzip": 4756
       },
       {
-        "file": "useTenantActions-DCE7AyL1.js",
+        "file": "useTenantActions-D-DPUpaA.js",
         "raw": 12026,
         "gzip": 4676
       },
       {
-        "file": "ProjectEventsTabPage-MPi7YPjY.js",
+        "file": "ProjectEventsTabPage-1kOo-IVa.js",
         "raw": 12125,
-        "gzip": 4664
+        "gzip": 4672
       },
       {
-        "file": "QuotationListPage-sST8Ba1i.js",
+        "file": "QuotationListPage-Dgd-5wCw.js",
         "raw": 12231,
         "gzip": 4544
       },
       {
-        "file": "RolesPage-D_sKsZNx.js",
-        "raw": 12495,
-        "gzip": 4514
-      },
-      {
-        "file": "AppListPage-CYJoClco.js",
+        "file": "AppListPage-r_2kgJXu.js",
         "raw": 13959,
-        "gzip": 4512
+        "gzip": 4520
       },
       {
-        "file": "ProjectListPage-PkdlqqO7.js",
+        "file": "RolesPage-34TMOFlt.js",
+        "raw": 12495,
+        "gzip": 4518
+      },
+      {
+        "file": "ProjectListPage-B14fHGrH.js",
         "raw": 11690,
-        "gzip": 4121
+        "gzip": 4123
       },
       {
-        "file": "popover-mFQE_OEJ.js",
+        "file": "popover-BilBzI09.js",
         "raw": 10539,
-        "gzip": 4102
+        "gzip": 4105
       },
       {
-        "file": "ProjectClientsSection-DhvQK8zz.js",
+        "file": "ProjectClientsSection-CfczlR8S.js",
         "raw": 13515,
-        "gzip": 4088
+        "gzip": 4097
       },
       {
-        "file": "FinanceClientPaidTabPage-DqK8t-g9.js",
+        "file": "FinanceClientPaidTabPage-DPQwFoa5.js",
         "raw": 10856,
-        "gzip": 4043
+        "gzip": 4041
       },
       {
-        "file": "FaqPage-rjyeFC2j.js",
-        "raw": 10457,
-        "gzip": 4013
+        "file": "FaqPage-Ckymk0sy.js",
+        "raw": 10494,
+        "gzip": 4031
       },
       {
-        "file": "TenantListPage-bar9dlRS.js",
+        "file": "TenantListPage-CfeXLH9y.js",
         "raw": 9076,
-        "gzip": 3707
+        "gzip": 3711
       },
       {
-        "file": "TimelineTabPage-D8C-hwQW.js",
+        "file": "TimelineTabPage-3TWVmwOg.js",
         "raw": 9719,
-        "gzip": 3635
+        "gzip": 3644
       },
       {
-        "file": "ProjectVendorTabPage-jQ448Wck.js",
+        "file": "LoginPage-D9UK2tgz.js",
+        "raw": 9976,
+        "gzip": 3634
+      },
+      {
+        "file": "ProjectVendorTabPage-8FcEcpwo.js",
         "raw": 8964,
-        "gzip": 3594
+        "gzip": 3596
       },
       {
-        "file": "LoginPage-C1TyO4AH.js",
-        "raw": 9532,
-        "gzip": 3464
-      },
-      {
-        "file": "AgreementDrawer-DbwqGka2.js",
+        "file": "AgreementDrawer-FYD0C3RU.js",
         "raw": 10252,
-        "gzip": 3454
+        "gzip": 3456
       },
       {
-        "file": "AnnouncementsPage-DeifKAVO.js",
-        "raw": 8991,
-        "gzip": 3443
-      },
-      {
-        "file": "ClientPortalLayout-Bi_q8d_F.js",
-        "raw": 9286,
-        "gzip": 3441
-      },
-      {
-        "file": "AcceptDialog-CmjBgDRQ.js",
+        "file": "AcceptDialog-BAgqsAm2.js",
         "raw": 7807,
-        "gzip": 3440
+        "gzip": 3453
       },
       {
-        "file": "LayananTabPage-MSnFd1K5.js",
+        "file": "AnnouncementsPage-C4yuYYTY.js",
+        "raw": 8991,
+        "gzip": 3448
+      },
+      {
+        "file": "ClientPortalLayout-BhPt6xH-.js",
+        "raw": 9286,
+        "gzip": 3446
+      },
+      {
+        "file": "LayananTabPage-vUyP7m6t.js",
         "raw": 9763,
-        "gzip": 3420
+        "gzip": 3427
       },
       {
-        "file": "EventKindListPage-CCaLaRtD.js",
-        "raw": 8507,
-        "gzip": 3398
-      },
-      {
-        "file": "VendorCategoryListPage-_KLHqsDt.js",
+        "file": "VendorCategoryListPage-CQjO2L-6.js",
         "raw": 8469,
+        "gzip": 3402
+      },
+      {
+        "file": "EventKindListPage-9Wq9ygev.js",
+        "raw": 8507,
+        "gzip": 3400
+      },
+      {
+        "file": "ProjectEvidenceTabPage-SOVMNdT_.js",
+        "raw": 9656,
         "gzip": 3398
       },
       {
-        "file": "ProjectEvidenceTabPage-wxBV5OPa.js",
-        "raw": 9656,
-        "gzip": 3392
-      },
-      {
-        "file": "MilestoneTemplateListPage-DiZyIPOt.js",
+        "file": "MilestoneTemplateListPage-DWcf9Af5.js",
         "raw": 8401,
-        "gzip": 3371
+        "gzip": 3377
       },
       {
-        "file": "SupplierProofReviewDrawer-Di8NtVIc.js",
+        "file": "SupplierProofReviewDrawer-4FS2BCLB.js",
         "raw": 7864,
-        "gzip": 3223
+        "gzip": 3230
       },
       {
-        "file": "usePlanActiveActions-CMmfDFQW.js",
+        "file": "usePlanActiveActions-eAQieElX.js",
         "raw": 8384,
-        "gzip": 3161
+        "gzip": 3160
       },
       {
-        "file": "FinanceSupplierTabPage-DPMdRKUf.js",
+        "file": "FinanceSupplierTabPage-T_VZRZsg.js",
         "raw": 7800,
-        "gzip": 3147
+        "gzip": 3149
       },
       {
-        "file": "QuotationTermsDrawer-AsIbuJAY.js",
+        "file": "QuotationTermsDrawer-BRYRfAEb.js",
         "raw": 8307,
-        "gzip": 3129
+        "gzip": 3134
       },
       {
-        "file": "DataTable-S0EwAAag.js",
+        "file": "DataTable-CTq8he2A.js",
         "raw": 8847,
-        "gzip": 3062
+        "gzip": 3063
       },
       {
-        "file": "ProjectIssuesTabPage-BERZkj5T.js",
+        "file": "ProjectIssuesTabPage-BVqHEvRX.js",
         "raw": 7245,
+        "gzip": 3061
+      },
+      {
+        "file": "PlanListPage-BKWWvHyO.js",
+        "raw": 6948,
         "gzip": 3053
       },
       {
-        "file": "PackageListPage-DX8T-5qC.js",
+        "file": "PackageListPage-BSzSS2PR.js",
         "raw": 7286,
-        "gzip": 3047
-      },
-      {
-        "file": "PlanListPage-Bk_tqqk9.js",
-        "raw": 6948,
         "gzip": 3043
       },
       {
-        "file": "ImportBulkModal-C8FpQauy.js",
+        "file": "ImportBulkModal-Cfjp63W_.js",
         "raw": 8488,
         "gzip": 3029
       },
       {
-        "file": "SupplierPaymentLedger-B-IHV43q.js",
+        "file": "SupplierPaymentLedger-BsM4yene.js",
         "raw": 6828,
         "gzip": 2921
       },
       {
-        "file": "CompareDrawer-Yq296EK8.js",
+        "file": "CompareDrawer-DScyQxAR.js",
         "raw": 7315,
-        "gzip": 2915
+        "gzip": 2917
       },
       {
-        "file": "PlatformDashboardPage-CINO6WnN.js",
+        "file": "PlatformDashboardPage-DiInddRt.js",
         "raw": 7842,
-        "gzip": 2908
+        "gzip": 2910
       },
       {
-        "file": "InvitationPage-Bxr_LTmb.js",
-        "raw": 6638,
-        "gzip": 2804
-      },
-      {
-        "file": "VendorMilestoneEditModal-TXjQo-bM.js",
+        "file": "VendorMilestoneEditModal-BkyPLZw6.js",
         "raw": 8030,
+        "gzip": 2808
+      },
+      {
+        "file": "AppPreview-Brf4Ysjx.js",
+        "raw": 8396,
         "gzip": 2801
       },
       {
-        "file": "GatewayConfigPage-DdXbm7GS.js",
+        "file": "GatewayConfigPage-fYTuFXrw.js",
         "raw": 7769,
-        "gzip": 2775
+        "gzip": 2783
       },
       {
-        "file": "SubmitProofDrawer-rqNwtpT8.js",
+        "file": "InvitationPage-CMQt2s3J.js",
+        "raw": 6554,
+        "gzip": 2778
+      },
+      {
+        "file": "SubmitProofDrawer-CKovx3Vx.js",
         "raw": 6302,
-        "gzip": 2769
+        "gzip": 2776
       },
       {
-        "file": "AppPreview-Ckd65vlh.js",
-        "raw": 8306,
+        "file": "DialogTitle-C5LCl-uZ.js",
+        "raw": 6945,
         "gzip": 2747
       },
       {
-        "file": "DialogTitle-B0ktE0RT.js",
-        "raw": 6945,
-        "gzip": 2745
-      },
-      {
-        "file": "AuditLogPage-j7gGvp-A.js",
+        "file": "AuditLogPage-DHB7gUun.js",
         "raw": 6529,
-        "gzip": 2678
+        "gzip": 2683
       },
       {
-        "file": "QuotationEventDrawer-56zbtOja.js",
+        "file": "QuotationEventDrawer-DYUvyKsb.js",
         "raw": 5552,
-        "gzip": 2608
+        "gzip": 2614
       },
       {
-        "file": "WorkspaceSetupPage-XmMf_CPA.js",
-        "raw": 6224,
-        "gzip": 2592
-      },
-      {
-        "file": "EventDrawer-CLRlLy6W.js",
+        "file": "EventDrawer-BIXpoJJM.js",
         "raw": 5469,
-        "gzip": 2579
+        "gzip": 2581
       },
       {
-        "file": "PlatformLayout-qkd7m48m.js",
+        "file": "WorkspaceSetupPage-mXQFsndQ.js",
+        "raw": 6176,
+        "gzip": 2573
+      },
+      {
+        "file": "PlatformLayout-B9XjOWau.js",
         "raw": 6020,
-        "gzip": 2549
+        "gzip": 2550
       },
       {
-        "file": "IssueFormModal-DTMtuV2t.js",
+        "file": "IssueFormModal-BuZV7E00.js",
         "raw": 6936,
-        "gzip": 2543
+        "gzip": 2547
       },
       {
-        "file": "QuotationSupplierModal-Qg1KWBCb.js",
+        "file": "QuotationSupplierModal-CZtpM-_S.js",
         "raw": 5518,
-        "gzip": 2507
+        "gzip": 2510
       },
       {
-        "file": "PaymentTermsDrawer-BYHcPbMM.js",
+        "file": "MarketingLayout-DQOlU_Dv.js",
+        "raw": 7125,
+        "gzip": 2509
+      },
+      {
+        "file": "PaymentTermsDrawer-A33GzSkI.js",
         "raw": 5531,
-        "gzip": 2492
+        "gzip": 2495
       },
       {
-        "file": "RecordPaymentDrawer-Cz_EOy8R.js",
+        "file": "RecordPaymentDrawer-Rw-nnenx.js",
         "raw": 5978,
-        "gzip": 2480
+        "gzip": 2484
       },
       {
-        "file": "MarketingLayout-BQERsoEe.js",
-        "raw": 7026,
-        "gzip": 2469
+        "file": "TermsPage-Bv80z8Ip.js",
+        "raw": 5889,
+        "gzip": 2425
       },
       {
-        "file": "TermsPage-Y-wVQrsb.js",
-        "raw": 5852,
-        "gzip": 2404
+        "file": "sample-B5is7Iei.js",
+        "raw": 5204,
+        "gzip": 2398
       },
       {
-        "file": "EvidenceViewerModal-B49KJqgV.js",
+        "file": "EvidenceViewerModal-dlXB5xDc.js",
         "raw": 6047,
-        "gzip": 2357
+        "gzip": 2362
       },
       {
-        "file": "QuoteSettingsDrawer-jWrqD6qW.js",
+        "file": "QuoteSettingsDrawer-C4_jKD0f.js",
         "raw": 5262,
-        "gzip": 2251
+        "gzip": 2252
       },
       {
-        "file": "input-DywpFPya.js",
+        "file": "input-OiRUEYLU.js",
         "raw": 4912,
-        "gzip": 2146
+        "gzip": 2145
       },
       {
-        "file": "BillTermsTable-zXIefsgc.js",
+        "file": "BillTermsTable-v_4nZCEO.js",
         "raw": 4541,
-        "gzip": 2115
+        "gzip": 2119
       },
       {
-        "file": "CompleteProfileModal-CgSFf2IM.js",
+        "file": "CompleteProfileModal-D7l-ibG2.js",
         "raw": 4542,
-        "gzip": 2038
+        "gzip": 2039
       },
       {
-        "file": "PlatformTransactionsPage-B6zkyLos.js",
+        "file": "PlatformTransactionsPage-BmSxY_qe.js",
         "raw": 4550,
-        "gzip": 2027
+        "gzip": 2034
       },
       {
-        "file": "SubscriptionReceiptPage-DjEl6ePR.js",
+        "file": "SignupPage-BzFvt-E5.js",
+        "raw": 4371,
+        "gzip": 1988
+      },
+      {
+        "file": "PrivacyPage-BtnlxPMl.js",
+        "raw": 4475,
+        "gzip": 1983
+      },
+      {
+        "file": "SubscriptionReceiptPage-98iWZGej.js",
         "raw": 5307,
-        "gzip": 1976
+        "gzip": 1979
       },
       {
-        "file": "PrivacyPage-CCtR55ab.js",
-        "raw": 4438,
-        "gzip": 1963
-      },
-      {
-        "file": "SubscriptionPolicyPage-DuEmwJ2q.js",
+        "file": "SubscriptionPolicyPage-CuE1i6E7.js",
         "raw": 4388,
-        "gzip": 1953
+        "gzip": 1956
       },
       {
-        "file": "EventList-DB8ek6rM.js",
+        "file": "EventList-Dnctfnct.js",
         "raw": 4833,
         "gzip": 1941
       },
       {
-        "file": "Combobox-BTnNjeWv.js",
+        "file": "Combobox-Cpf_3Ocb.js",
         "raw": 4635,
-        "gzip": 1938
+        "gzip": 1939
       },
       {
-        "file": "AddVendorModal-qeHNEAu3.js",
+        "file": "AddVendorModal-K0zBiVwZ.js",
         "raw": 3794,
-        "gzip": 1934
+        "gzip": 1936
       },
       {
-        "file": "ContactPage-B5eEgdTo.js",
-        "raw": 5323,
-        "gzip": 1934
-      },
-      {
-        "file": "EvidenceUploadModal-2EsChrCu.js",
+        "file": "EvidenceUploadModal-CiJNOBcq.js",
         "raw": 4389,
-        "gzip": 1914
+        "gzip": 1920
       },
       {
-        "file": "SignupPage-eTvIGWeo.js",
-        "raw": 4209,
-        "gzip": 1892
+        "file": "AboutPage--nmW0bgM.js",
+        "raw": 5399,
+        "gzip": 1911
       },
       {
-        "file": "BillTermFormModal-6LhboAu9.js",
+        "file": "BillTermFormModal-By-HbZ0_.js",
         "raw": 4188,
-        "gzip": 1890
+        "gzip": 1896
       },
       {
-        "file": "QuotationHeaderModal-3mnayHNY.js",
+        "file": "QuotationHeaderModal-SRq_qkCJ.js",
         "raw": 4273,
-        "gzip": 1879
+        "gzip": 1883
       },
       {
-        "file": "QuotationCreateModal-CqzOJ5b5.js",
+        "file": "QuotationCreateModal-CTMnWw4Y.js",
         "raw": 3853,
-        "gzip": 1840
+        "gzip": 1844
       },
       {
-        "file": "DokumenTabPage-VkTcO9wF.js",
+        "file": "DokumenTabPage-Bg-li6I3.js",
         "raw": 4123,
-        "gzip": 1810
+        "gzip": 1816
       },
       {
-        "file": "FormErrorSummary-CA-YVhP-.js",
+        "file": "FormErrorSummary-BVQXIf1l.js",
         "raw": 3851,
-        "gzip": 1793
+        "gzip": 1794
       },
       {
-        "file": "DataRequestsPage-C1CptrkD.js",
+        "file": "DataRequestsPage-DSo3DXGS.js",
         "raw": 3940,
-        "gzip": 1782
+        "gzip": 1790
+      },
+      {
+        "file": "legal-84pZbWLo.js",
+        "raw": 4541,
+        "gzip": 1784
       },
       {
         "file": "labels-D9ga5vzj.js",
@@ -570,124 +580,119 @@
         "gzip": 1782
       },
       {
-        "file": "legal-BPtfa5hA.js",
-        "raw": 4504,
-        "gzip": 1765
+        "file": "ContactPage-BzuEqDc2.js",
+        "raw": 5061,
+        "gzip": 1753
       },
       {
-        "file": "AboutPage-DgUW1i7u.js",
-        "raw": 3990,
-        "gzip": 1715
-      },
-      {
-        "file": "MoreTabPage-BL55lMDi.js",
+        "file": "MoreTabPage-D262rly3.js",
         "raw": 4259,
-        "gzip": 1659
+        "gzip": 1663
       },
       {
-        "file": "NextPaymentCard-BZ1PkqTs.js",
+        "file": "NextPaymentCard-1nfEW3zg.js",
         "raw": 4006,
-        "gzip": 1622
+        "gzip": 1625
       },
       {
-        "file": "LoginSlidesPage-BFm8r9gh.js",
+        "file": "LoginSlidesPage-CwRNW6yn.js",
         "raw": 3288,
-        "gzip": 1612
+        "gzip": 1608
       },
       {
-        "file": "useTriggerFocusGuards-CpWWPiwZ.js",
+        "file": "useTriggerFocusGuards-CEq6S2DR.js",
         "raw": 3458,
+        "gzip": 1591
+      },
+      {
+        "file": "RefundPolicyPage-ugaYGCQC.js",
+        "raw": 3529,
         "gzip": 1590
       },
       {
-        "file": "RefundPolicyPage-DtJj1xjn.js",
-        "raw": 3497,
-        "gzip": 1573
-      },
-      {
-        "file": "SupplierFields-De77S5ta.js",
+        "file": "SupplierFields-B-DJKD2s.js",
         "raw": 4452,
-        "gzip": 1569
+        "gzip": 1574
       },
       {
-        "file": "PackagePickerModal-AoOlZULk.js",
+        "file": "PackagePickerModal-BXkVewfB.js",
         "raw": 3170,
-        "gzip": 1564
+        "gzip": 1570
       },
       {
-        "file": "KendalaTabPage-Cu03AW6S.js",
+        "file": "KendalaTabPage-EfPsM9Ci.js",
         "raw": 3157,
-        "gzip": 1545
+        "gzip": 1549
       },
       {
-        "file": "EditSupplierPaymentModal-Dl8OS_So.js",
+        "file": "EditSupplierPaymentModal-DjuFkT-X.js",
         "raw": 3529,
-        "gzip": 1523
+        "gzip": 1532
       },
       {
-        "file": "ListToolbar-VK885Qt_.js",
+        "file": "ListToolbar-BGQ2C-fq.js",
         "raw": 3905,
         "gzip": 1510
       },
       {
-        "file": "ClientLoginStatus-CJU4u8UR.js",
+        "file": "DataProcessingPage-Bo2BR6p-.js",
+        "raw": 3260,
+        "gzip": 1506
+      },
+      {
+        "file": "ClientLoginStatus-FnWpseUb.js",
         "raw": 3555,
-        "gzip": 1496
+        "gzip": 1494
       },
       {
-        "file": "DataProcessingPage-DoBpXHJZ.js",
-        "raw": 3223,
-        "gzip": 1489
-      },
-      {
-        "file": "AccessLinkDialog-C8J2i0OO.js",
+        "file": "AccessLinkDialog-BvHLUzzV.js",
         "raw": 3262,
-        "gzip": 1397
+        "gzip": 1400
       },
       {
-        "file": "PdfPreviewModal-gR5XNZXp.js",
+        "file": "PdfPreviewModal-BXnb3XYM.js",
         "raw": 2630,
-        "gzip": 1367
+        "gzip": 1374
       },
       {
-        "file": "ExtendDialog-r0wpc0WE.js",
+        "file": "ExtendDialog-snsxnw-g.js",
         "raw": 2601,
-        "gzip": 1362
+        "gzip": 1363
       },
       {
-        "file": "VendorMilestoneFormModal-C6yETpoJ.js",
+        "file": "Photo-BcfzBEFx.js",
+        "raw": 3325,
+        "gzip": 1352
+      },
+      {
+        "file": "VendorMilestoneFormModal-gsoHzxmX.js",
         "raw": 2879,
-        "gzip": 1324
+        "gzip": 1331
       },
       {
-        "file": "quotation.schema-Bayj44Mm.js",
+        "file": "quotation.schema-DpamIZ6k.js",
         "raw": 3283,
-        "gzip": 1294
+        "gzip": 1295
       },
       {
-        "file": "AuthSplitLayout-6evN1gZ6.js",
-        "raw": 2788,
-        "gzip": 1283
-      },
-      {
-        "file": "event-display-vPv8BXal.js",
+        "file": "event-display-CpbXiOHx.js",
         "raw": 3244,
-        "gzip": 1283
+        "gzip": 1282
       },
       {
-        "file": "RejectDialog-CG3sqEuc.js",
+        "file": "RejectDialog-B8u0BfjK.js",
         "raw": 2344,
+        "gzip": 1261
+      },
+      {
+        "file": "QuotationTermsTextModal-D_VBMQXA.js",
+        "raw": 2347,
         "gzip": 1260
       },
       {
-        "file": "QuotationTermsTextModal-BccXxeIu.js",
-        "raw": 2347,
-        "gzip": 1258
-      },
-      {
-        "file": "CompleteDataRequestModal-CxKamUBX.js",
+        "file": "CompleteDataRequestModal-D6cM0qzS.js",
         "raw": 2519,
-        "gzip": 1257
+        "gzip": 1256
       },
       {
         "file": "console.schema-BJCtXrVL.js",
@@ -695,144 +700,149 @@
         "gzip": 1153
       },
       {
-        "file": "ProjectActivitySection-Bq890Sac.js",
+        "file": "ProjectActivitySection-ULBX4k91.js",
         "raw": 2207,
         "gzip": 1132
       },
       {
-        "file": "IssueCard-DSbmfNN2.js",
+        "file": "IssueCard-C1LjsyTk.js",
         "raw": 2780,
         "gzip": 1106
       },
       {
-        "file": "EvidenceListModal-C4R8cXxM.js",
+        "file": "EvidenceListModal-C8ha-FVB.js",
         "raw": 2205,
-        "gzip": 1065
+        "gzip": 1066
       },
       {
-        "file": "useSupplierBillStore-BtnZdjn2.js",
+        "file": "useSupplierBillStore-CSNWrfjD.js",
         "raw": 2674,
-        "gzip": 1059
+        "gzip": 1061
       },
       {
-        "file": "usePlatformAdminStore-BpgaK222.js",
-        "raw": 3412,
-        "gzip": 1031
-      },
-      {
-        "file": "LineDetailDrawer-CHoehGO7.js",
+        "file": "LineDetailDrawer-CyjyUXDn.js",
         "raw": 2309,
+        "gzip": 1030
+      },
+      {
+        "file": "usePlatformAdminStore-C434LMnM.js",
+        "raw": 3412,
+        "gzip": 1028
+      },
+      {
+        "file": "planMath-BiU0Vuch.js",
+        "raw": 2209,
         "gzip": 1024
       },
       {
-        "file": "planMath-4FZeDrgp.js",
-        "raw": 2209,
-        "gzip": 1023
-      },
-      {
-        "file": "auth-actions-C2dg6qlq.js",
+        "file": "auth-actions-uJMvZ5R3.js",
         "raw": 1834,
-        "gzip": 996
+        "gzip": 997
       },
       {
-        "file": "ProofSeal-CHS8yxh_.js",
-        "raw": 1869,
-        "gzip": 913
+        "file": "ClosingCta-D1WjLOxc.js",
+        "raw": 1719,
+        "gzip": 942
       },
       {
-        "file": "useFocus-BMUmf5Vw.js",
+        "file": "AuthSplitLayout-VvuXg0Fa.js",
+        "raw": 2169,
+        "gzip": 910
+      },
+      {
+        "file": "useFocus-BD_x9FX7.js",
         "raw": 1872,
-        "gzip": 900
+        "gzip": 905
       },
       {
-        "file": "MilestoneRail-DpC2rI90.js",
+        "file": "MilestoneRail-BGIMmv6g.js",
         "raw": 1774,
-        "gzip": 893
+        "gzip": 896
       },
       {
-        "file": "Modal-CGrXWz4Y.js",
+        "file": "Modal-ZZVTu3XQ.js",
         "raw": 1700,
-        "gzip": 874
+        "gzip": 872
       },
       {
-        "file": "alert-dialog-BJfcbI2o.js",
+        "file": "alert-dialog-CVXWQQYD.js",
         "raw": 2541,
         "gzip": 862
       },
       {
-        "file": "finance-ui-BTQYyr_l.js",
+        "file": "finance-ui-BEn6ExHm.js",
         "raw": 1801,
         "gzip": 844
       },
       {
-        "file": "Badge-4DJY9Qbz.js",
+        "file": "Badge-Dd4p_mSX.js",
         "raw": 1622,
-        "gzip": 837
+        "gzip": 839
       },
       {
-        "file": "usePackageStore-m6QWRvku.js",
+        "file": "usePackageStore-BTboc1LH.js",
         "raw": 2018,
-        "gzip": 826
+        "gzip": 825
       },
       {
-        "file": "Input-Cz3ETT7p.js",
+        "file": "Input-D_rJu-Nx.js",
         "raw": 1763,
-        "gzip": 818
+        "gzip": 820
       },
       {
-        "file": "TrendBarChart-BUBhk4Oi.js",
+        "file": "TrendBarChart-dmlbBv-W.js",
         "raw": 1995,
-        "gzip": 812
+        "gzip": 815
       },
       {
-        "file": "sheet-B0wyv4Bp.js",
+        "file": "sheet-CBxdd1FL.js",
         "raw": 2509,
-        "gzip": 803
+        "gzip": 804
       },
       {
-        "file": "useListState-08WAQCZq.js",
+        "file": "useListState-8ZOr2kgH.js",
         "raw": 1494,
-        "gzip": 792
+        "gzip": 793
       },
       {
-        "file": "public-pages-9W_TF-8L.js",
+        "file": "public-pages-DXIRzz9q.js",
         "raw": 1834,
-        "gzip": 790
+        "gzip": 787
       },
       {
-        "file": "sonner-D5WzDVbz.js",
-        "raw": 1454,
-        "gzip": 771
-      },
-      {
-        "file": "Drawer-fQh78A1k.js",
+        "file": "Drawer-Be8G9XK1.js",
         "raw": 1470,
         "gzip": 769
       },
       {
-        "file": "dialog-BmBPE91I.js",
+        "file": "dialog-DzHDxak_.js",
         "raw": 1899,
+        "gzip": 768
+      },
+      {
+        "file": "sonner-BqiSjIkH.js",
+        "raw": 1454,
         "gzip": 766
       },
       {
-        "file": "ConfirmDialog-DYNeEVFp.js",
+        "file": "ConfirmDialog-BgM5-TAu.js",
         "raw": 1303,
-        "gzip": 760
+        "gzip": 764
       },
       {
-        "file": "useVendorStore-5p9byJNh.js",
+        "file": "useVendorStore-C1b2UFOy.js",
         "raw": 2055,
-        "gzip": 752
+        "gzip": 751
       },
       {
-        "file": "ProofStamp-CweiM7p1.js",
+        "file": "ProofStamp-B92W0Ghp.js",
         "raw": 1238,
-        "gzip": 750
+        "gzip": 748
       },
       {
-        "file": "useClientHomeStore-Bp81L2vu.js",
+        "file": "useClientHomeStore-CJ33NRoP.js",
         "raw": 1687,
-        "gzip": 748
+        "gzip": 747
       },
       {
         "file": "access-link-BD1wgYKt.js",
@@ -840,73 +850,73 @@
         "gzip": 723
       },
       {
-        "file": "useVenueStore-L778UKi4.js",
+        "file": "useVenueStore-CHgynLOE.js",
         "raw": 1957,
         "gzip": 722
       },
       {
-        "file": "GoogleSignInButton-C6OYSEwt.js",
+        "file": "GoogleSignInButton-C2AgpluO.js",
         "raw": 1424,
-        "gzip": 718
+        "gzip": 720
       },
       {
-        "file": "NotFoundPage-hspX7JVW.js",
+        "file": "NotFoundPage-CH4UNpAG.js",
         "raw": 1427,
-        "gzip": 699
+        "gzip": 698
       },
       {
-        "file": "useConsoleStore-b-m6jlOe.js",
+        "file": "UserMenuDropdown-C_8JekrY.js",
+        "raw": 1343,
+        "gzip": 695
+      },
+      {
+        "file": "useConsoleStore-DIpEBMis.js",
         "raw": 2207,
         "gzip": 693
       },
       {
-        "file": "UserMenuDropdown-D8vsXBiO.js",
-        "raw": 1343,
-        "gzip": 690
-      },
-      {
-        "file": "CurrencyInput-Dy32SnIa.js",
+        "file": "CurrencyInput-mGExmJf0.js",
         "raw": 1171,
-        "gzip": 687
+        "gzip": 688
       },
       {
-        "file": "DayDrawer-D4SKlw3o.js",
+        "file": "DayDrawer-FnlXHzc0.js",
         "raw": 1199,
-        "gzip": 667
+        "gzip": 670
       },
       {
-        "file": "Breadcrumbs-BEI8IcqE.js",
+        "file": "Breadcrumbs-94UZ2T5w.js",
         "raw": 1508,
-        "gzip": 656
+        "gzip": 654
       },
       {
-        "file": "useProofViewer-DUgDxr-_.js",
+        "file": "useProofViewer-Cv-N3NCP.js",
         "raw": 1111,
         "gzip": 642
       },
       {
-        "file": "package-display-Di7-lVC3.js",
+        "file": "package-display-czAna4GE.js",
         "raw": 1035,
-        "gzip": 637
+        "gzip": 636
       },
       {
-        "file": "reason-parts-oxanFoQ2.js",
+        "file": "reason-parts-CKFrc29k.js",
         "raw": 1148,
         "gzip": 634
       },
       {
-        "file": "supplier-helpers-DsCWApoz.js",
+        "file": "supplier-helpers-BNykIfbn.js",
         "raw": 1238,
-        "gzip": 631
+        "gzip": 629
       },
       {
-        "file": "usePageMeta-CDXpequ9.js",
-        "raw": 1165,
+        "file": "SearchInput-CM_M-n5u.js",
+        "raw": 1122,
         "gzip": 609
       },
       {
-        "file": "SearchInput-XRYf98eR.js",
-        "raw": 1122,
+        "file": "usePageMeta-DvWBVQqK.js",
+        "raw": 1165,
         "gzip": 608
       },
       {
@@ -915,64 +925,64 @@
         "gzip": 605
       },
       {
-        "file": "ProgressMeter-BO6EnhwH.js",
+        "file": "ProgressMeter-DaXprrZQ.js",
         "raw": 1030,
         "gzip": 587
       },
       {
-        "file": "Pagination-CDq5K8sX.js",
+        "file": "StatCard-CB-MhHfY.js",
+        "raw": 1103,
+        "gzip": 572
+      },
+      {
+        "file": "Pagination-82H2AqSP.js",
         "raw": 1174,
         "gzip": 570
       },
       {
-        "file": "StatCard-DLARVTbT.js",
-        "raw": 1103,
-        "gzip": 569
-      },
-      {
-        "file": "display-GQldrFKj.js",
-        "raw": 1054,
-        "gzip": 563
-      },
-      {
-        "file": "ConflictDialog-oweqpbzk.js",
+        "file": "ConflictDialog-C3PLlYGz.js",
         "raw": 956,
-        "gzip": 561
+        "gzip": 567
       },
       {
-        "file": "QuotationStatusBadge-B8mu22pr.js",
+        "file": "display-CmDS_-Af.js",
+        "raw": 1054,
+        "gzip": 564
+      },
+      {
+        "file": "QuotationStatusBadge-CUH3jjTK.js",
         "raw": 912,
         "gzip": 557
       },
       {
-        "file": "useStaffStore-DePuF0od.js",
+        "file": "useStaffStore-C1Pjr2RV.js",
         "raw": 1341,
         "gzip": 533
       },
       {
-        "file": "TabNav-CcgZAkn0.js",
+        "file": "TabNav-CC4y7GO_.js",
         "raw": 1201,
         "gzip": 527
       },
       {
-        "file": "share-Ben0IUSC.js",
+        "file": "share-D1pJZbTS.js",
         "raw": 1015,
-        "gzip": 521
+        "gzip": 523
       },
       {
-        "file": "usePortalContact-DoGKSjJt.js",
+        "file": "usePortalContact-BNU98KBU.js",
         "raw": 955,
-        "gzip": 512
+        "gzip": 511
       },
       {
-        "file": "ListFilters-B76UUnfl.js",
+        "file": "ListFilters-VGsd7Ljb.js",
         "raw": 867,
-        "gzip": 510
+        "gzip": 509
       },
       {
-        "file": "contact-CYXikhDU.js",
-        "raw": 696,
-        "gzip": 498
+        "file": "MobileSheet-CqcsqmRd.js",
+        "raw": 861,
+        "gzip": 496
       },
       {
         "file": "evidence.schema-D6jJkofP.js",
@@ -980,34 +990,34 @@
         "gzip": 495
       },
       {
-        "file": "MobileSheet-Huqxs4BV.js",
-        "raw": 861,
-        "gzip": 492
-      },
-      {
         "file": "status-CAnj9VRA.js",
         "raw": 993,
         "gzip": 470
       },
       {
-        "file": "ActionMenu-Dt47GrN_.js",
+        "file": "ActionMenu-Bg2gizKG.js",
         "raw": 770,
-        "gzip": 461
+        "gzip": 463
       },
       {
-        "file": "IconActionButton-D-CVlUIS.js",
-        "raw": 814,
-        "gzip": 461
-      },
-      {
-        "file": "CreateMenuDropdown-BV_BrMR2.js",
+        "file": "CreateMenuDropdown-CXLx9idZ.js",
         "raw": 756,
-        "gzip": 458
+        "gzip": 461
       },
       {
-        "file": "useSubscriptionPlanStore-CKZnVc71.js",
+        "file": "IconActionButton-BDYFVeok.js",
+        "raw": 814,
+        "gzip": 460
+      },
+      {
+        "file": "cta-BozmYsBy.js",
+        "raw": 1071,
+        "gzip": 456
+      },
+      {
+        "file": "useSubscriptionPlanStore-eUFvOffJ.js",
         "raw": 920,
-        "gzip": 451
+        "gzip": 450
       },
       {
         "file": "delete-impact-BuDUi6IQ.js",
@@ -1015,12 +1025,12 @@
         "gzip": 444
       },
       {
-        "file": "useDocumentSurface-BaFp7Odm.js",
+        "file": "wght-Vbme4x05.js",
         "raw": 783,
-        "gzip": 443
+        "gzip": 444
       },
       {
-        "file": "Card-B3dBYhKo.js",
+        "file": "Card-BZ_36E24.js",
         "raw": 906,
         "gzip": 425
       },
@@ -1035,59 +1045,59 @@
         "gzip": 421
       },
       {
-        "file": "pwa-B3pLLo9w.js",
+        "file": "pwa-Dpjn-No4.js",
         "raw": 691,
         "gzip": 419
       },
       {
-        "file": "StatusBadges-Cg8Up_W4.js",
+        "file": "StatusBadges-Bzws_Ubk.js",
         "raw": 1009,
-        "gzip": 410
-      },
-      {
-        "file": "useSavedViews-Chjuyjx3.js",
-        "raw": 621,
         "gzip": 409
       },
       {
-        "file": "archive-_Thste8U.js",
+        "file": "useSavedViews-QR8vkZFk.js",
+        "raw": 621,
+        "gzip": 408
+      },
+      {
+        "file": "DialogRoot-Bwq0FxFp.js",
+        "raw": 590,
+        "gzip": 402
+      },
+      {
+        "file": "WhatsAppButton-DUHjcrBu.js",
+        "raw": 608,
+        "gzip": 400
+      },
+      {
+        "file": "archive-vMSLnG2_.js",
         "raw": 889,
         "gzip": 399
       },
       {
-        "file": "DialogRoot-DBRd74Gs.js",
-        "raw": 590,
-        "gzip": 397
-      },
-      {
-        "file": "WhatsAppButton-TuO8rxsw.js",
-        "raw": 608,
-        "gzip": 397
-      },
-      {
-        "file": "cta-CeO9nvAx.js",
-        "raw": 770,
-        "gzip": 396
-      },
-      {
-        "file": "user-x-BktR9dTM.js",
+        "file": "user-x-DRcTC-6u.js",
         "raw": 855,
-        "gzip": 391
+        "gzip": 392
       },
       {
-        "file": "useVendorCategoryStore-C-eqr_JK.js",
+        "file": "contact-ZjNkSrf0.js",
+        "raw": 507,
+        "gzip": 387
+      },
+      {
+        "file": "useVendorCategoryStore-YGbB_hx4.js",
         "raw": 925,
         "gzip": 384
       },
       {
-        "file": "eye-off-CvbJlL6_.js",
+        "file": "eye-off-CeZHFN_v.js",
         "raw": 602,
-        "gzip": 379
+        "gzip": 382
       },
       {
-        "file": "sliders-horizontal-CPXA9g8X.js",
+        "file": "sliders-horizontal-Czq-24mw.js",
         "raw": 757,
-        "gzip": 372
+        "gzip": 373
       },
       {
         "file": "payments-DMNng15J.js",
@@ -1095,23 +1105,23 @@
         "gzip": 371
       },
       {
-        "file": "PageHeader-HVIcU_9O.js",
+        "file": "PageHeader-isxgDBH2.js",
         "raw": 651,
-        "gzip": 368
+        "gzip": 369
       },
       {
-        "file": "key-round-LvZGBpV0.js",
+        "file": "key-round-dR85ZEN5.js",
         "raw": 527,
+        "gzip": 362
+      },
+      {
+        "file": "phone-BZ6MZTyU.js",
+        "raw": 567,
         "gzip": 361
       },
       {
-        "file": "api-error-f9eLWPFO.js",
+        "file": "api-error-AbVMg7V8.js",
         "raw": 722,
-        "gzip": 360
-      },
-      {
-        "file": "useRolesStore-CF1VPwdW.js",
-        "raw": 778,
         "gzip": 360
       },
       {
@@ -1120,34 +1130,39 @@
         "gzip": 359
       },
       {
-        "file": "phone-BBb_cr6U.js",
-        "raw": 567,
+        "file": "useRolesStore-DErMvkMy.js",
+        "raw": 778,
         "gzip": 359
       },
       {
-        "file": "image-plus-C86YiCVq.js",
+        "file": "image-plus-Ct7-bisf.js",
         "raw": 535,
         "gzip": 358
       },
       {
-        "file": "ProjectFinanceTabPage-BxwtjrZa.js",
-        "raw": 499,
+        "file": "trash-2-asD0BnXG.js",
+        "raw": 530,
         "gzip": 356
       },
       {
-        "file": "CardList-CxYKqO7C.js",
+        "file": "CardList-C4PshwKP.js",
         "raw": 586,
         "gzip": 355
       },
       {
-        "file": "trash-2-il-4keqD.js",
-        "raw": 530,
+        "file": "ProjectFinanceTabPage-BqASv67t.js",
+        "raw": 499,
         "gzip": 355
       },
       {
-        "file": "file-lock-2-CZvIcEGW.js",
+        "file": "LoadError-tbkqfzRu.js",
+        "raw": 486,
+        "gzip": 351
+      },
+      {
+        "file": "file-lock-2-DXAXwQqX.js",
         "raw": 503,
-        "gzip": 350
+        "gzip": 351
       },
       {
         "file": "supplier-bill.schema-CjGZoBer.js",
@@ -1155,137 +1170,137 @@
         "gzip": 350
       },
       {
-        "file": "LoadError-CeJX5xPn.js",
-        "raw": 486,
-        "gzip": 349
-      },
-      {
-        "file": "Table-BkEnWXTv.js",
+        "file": "Table-9H8UZe70.js",
         "raw": 812,
         "gzip": 345
       },
       {
-        "file": "RowActions-Bx4qbAc2.js",
+        "file": "RowActions-BXiwMx8g.js",
         "raw": 472,
         "gzip": 337
       },
       {
-        "file": "useEventKindStore-Ok6LRMGx.js",
+        "file": "scroll-text-CSlmu6_t.js",
+        "raw": 521,
+        "gzip": 336
+      },
+      {
+        "file": "send-8V50PBHq.js",
+        "raw": 463,
+        "gzip": 336
+      },
+      {
+        "file": "useEventKindStore-CTq1_bcU.js",
         "raw": 685,
         "gzip": 336
       },
       {
-        "file": "scroll-text-BSD_BTba.js",
-        "raw": 521,
-        "gzip": 335
-      },
-      {
-        "file": "send-C7Rpxz50.js",
-        "raw": 463,
-        "gzip": 335
-      },
-      {
-        "file": "ticket-percent-BQ55jmb1.js",
+        "file": "ticket-percent-CHe2Arhk.js",
         "raw": 505,
         "gzip": 334
       },
       {
-        "file": "Skeleton-BGX5C7ny.js",
+        "file": "Skeleton-CBl44THS.js",
         "raw": 579,
-        "gzip": 333
+        "gzip": 332
       },
       {
-        "file": "dates-0gWUGiMt.js",
-        "raw": 626,
-        "gzip": 331
-      },
-      {
-        "file": "paperclip-2bT_8q40.js",
+        "file": "paperclip-BbpS1Y3-.js",
         "raw": 473,
+        "gzip": 332
+      },
+      {
+        "file": "dates-ONbLgChY.js",
+        "raw": 626,
         "gzip": 330
       },
       {
-        "file": "pencil-CNBS9EZJ.js",
+        "file": "pencil-HlKYeIDk.js",
         "raw": 449,
+        "gzip": 330
+      },
+      {
+        "file": "map-pin-D-VtxPEs.js",
+        "raw": 431,
         "gzip": 329
       },
       {
-        "file": "map-pin-CTkfwslA.js",
-        "raw": 431,
-        "gzip": 328
-      },
-      {
-        "file": "refresh-cw-CHSUdC6I.js",
+        "file": "refresh-cw-CSA2RJ5P.js",
         "raw": 493,
-        "gzip": 327
+        "gzip": 329
       },
       {
-        "file": "folder-open-CzAOaEYr.js",
+        "file": "folder-open-CEXDMaYk.js",
         "raw": 464,
         "gzip": 325
       },
       {
-        "file": "useAppsStore-DIW0Kbzj.js",
+        "file": "useAppsStore-7ZgY0zJ_.js",
         "raw": 617,
         "gzip": 325
       },
       {
-        "file": "log-out-3-P7W6gW.js",
+        "file": "download-BCGt12y3.js",
+        "raw": 435,
+        "gzip": 324
+      },
+      {
+        "file": "log-out-D-8Txdi-.js",
         "raw": 431,
         "gzip": 324
       },
       {
-        "file": "download-DbX_UFBS.js",
-        "raw": 435,
-        "gzip": 323
+        "file": "upload-B4kNvdYt.js",
+        "raw": 430,
+        "gzip": 322
       },
       {
-        "file": "file-text-BoN-OS3Z.js",
+        "file": "file-text-CN8GSRFj.js",
         "raw": 505,
         "gzip": 321
       },
       {
-        "file": "upload-_Fh8sRE4.js",
-        "raw": 430,
-        "gzip": 320
-      },
-      {
-        "file": "badge-check-wKoUJMRp.js",
+        "file": "badge-check-o84Sc05S.js",
         "raw": 488,
-        "gzip": 317
+        "gzip": 319
       },
       {
-        "file": "git-compare-C3i2ICO4.js",
+        "file": "git-compare-DVAfDywj.js",
         "raw": 457,
-        "gzip": 317
+        "gzip": 318
       },
       {
-        "file": "arrow-up-CdQfxa9r.js",
+        "file": "arrow-up-DQuIHoeG.js",
         "raw": 617,
         "gzip": 316
       },
       {
-        "file": "receipt-CimsYpAA.js",
+        "file": "copy-0ZuHTCZ0.js",
+        "raw": 409,
+        "gzip": 314
+      },
+      {
+        "file": "receipt-CXoVCjVm.js",
         "raw": 465,
         "gzip": 314
       },
       {
-        "file": "copy-DKDUOpdC.js",
-        "raw": 409,
-        "gzip": 313
-      },
-      {
-        "file": "download-DxV_M1lL.js",
+        "file": "download-1atWoghI.js",
         "raw": 394,
         "gzip": 313
       },
       {
-        "file": "external-link-JxMPNz2o.js",
+        "file": "mail-DAUCV90g.js",
+        "raw": 388,
+        "gzip": 306
+      },
+      {
+        "file": "external-link-CXqJUkEz.js",
         "raw": 423,
         "gzip": 304
       },
       {
-        "file": "file-check-2-CKpUVCD4.js",
+        "file": "file-check-2-BiyH2yew.js",
         "raw": 428,
         "gzip": 304
       },
@@ -1295,19 +1310,24 @@
         "gzip": 303
       },
       {
-        "file": "capabilities-JSHDJnEE.js",
-        "raw": 464,
-        "gzip": 295
-      },
-      {
-        "file": "circle-alert-DtP3AgEb.js",
-        "raw": 422,
-        "gzip": 295
-      },
-      {
-        "file": "list-checks-lVOjnwAg.js",
+        "file": "list-checks-I_jeTfGD.js",
         "raw": 451,
+        "gzip": 297
+      },
+      {
+        "file": "circle-alert-BKLEw3Kq.js",
+        "raw": 422,
+        "gzip": 296
+      },
+      {
+        "file": "capabilities-BSbI3eM8.js",
+        "raw": 464,
         "gzip": 294
+      },
+      {
+        "file": "megaphone-DlYZl3X-.js",
+        "raw": 365,
+        "gzip": 287
       },
       {
         "file": "vendor-milestone.schema-CijJMZmL.js",
@@ -1315,88 +1335,78 @@
         "gzip": 287
       },
       {
-        "file": "EmptyState-DhrTH_Ze.js",
+        "file": "EmptyState-C9SiWFUp.js",
         "raw": 493,
         "gzip": 286
       },
       {
-        "file": "megaphone-D1zqSN6A.js",
-        "raw": 365,
-        "gzip": 286
-      },
-      {
-        "file": "circle-x-77w295H5.js",
+        "file": "circle-x-DvBfked6.js",
         "raw": 379,
         "gzip": 285
       },
       {
-        "file": "list-filter-DKHH0JXG.js",
+        "file": "list-filter-B9waTT2_.js",
         "raw": 368,
-        "gzip": 277
+        "gzip": 278
       },
       {
-        "file": "circle-check-DDVwrNwS.js",
+        "file": "circle-check-rDJCSt9A.js",
         "raw": 350,
-        "gzip": 275
+        "gzip": 276
       },
       {
-        "file": "proof-dl1LmYg2.js",
-        "raw": 344,
-        "gzip": 275
-      },
-      {
-        "file": "ban-kQe4VKn2.js",
+        "file": "ban-CTO1ekqZ.js",
         "raw": 347,
-        "gzip": 272
+        "gzip": 274
       },
       {
-        "file": "ellipsis-ct81nzf1.js",
+        "file": "proof-CwwuWJCZ.js",
+        "raw": 344,
+        "gzip": 273
+      },
+      {
+        "file": "ellipsis-J_St_HNa.js",
         "raw": 399,
-        "gzip": 270
+        "gzip": 271
       },
       {
-        "file": "arrow-left-BvlkqTZ5.js",
+        "file": "arrow-left-Qg4PVQ2z.js",
         "raw": 337,
-        "gzip": 267
+        "gzip": 268
       },
       {
-        "file": "arrow-right-ss9bcteF.js",
+        "file": "arrow-right-BAzPuEfp.js",
         "raw": 337,
-        "gzip": 267
+        "gzip": 268
       },
       {
-        "file": "usePagination-UcmfegEM.js",
+        "file": "usePagination-C-jzBpnu.js",
         "raw": 366,
-        "gzip": 265
+        "gzip": 264
       },
       {
-        "file": "message-circle-Bp3ofvuV.js",
+        "file": "message-circle-gv9OqR4X.js",
         "raw": 320,
-        "gzip": 262
+        "gzip": 263
       },
       {
-        "file": "RailTooltip-BhrV72Pj.js",
+        "file": "RailTooltip-k6qF4N9V.js",
         "raw": 366,
-        "gzip": 258
+        "gzip": 260
       },
       {
-        "file": "AppLogoMark-DS84eebN.js",
+        "file": "AppLogoMark-BrEnT1nd.js",
         "raw": 298,
-        "gzip": 255
+        "gzip": 256
       },
       {
-        "file": "chevron-left-KjyifxM8.js",
+        "file": "chevron-left-lw1vIlzW.js",
         "raw": 302,
-        "gzip": 249
+        "gzip": 251
       },
       {
-        "file": "chevron-right-Bx60mZcS.js",
+        "file": "chevron-right-BS72XMz-.js",
         "raw": 302,
-        "gzip": 249
-      },
-      {
-        "file": "undo-delete-CXXszFPu.js",
-        "raw": 353,
         "gzip": 249
       },
       {
@@ -1405,49 +1415,54 @@
         "gzip": 248
       },
       {
+        "file": "undo-delete-DFqrM7Zv.js",
+        "raw": 353,
+        "gzip": 248
+      },
+      {
+        "file": "check-BP6ESM0I.js",
+        "raw": 297,
+        "gzip": 247
+      },
+      {
         "file": "venue-display-DIhn7mb7.js",
         "raw": 385,
         "gzip": 247
       },
       {
-        "file": "check-CUebBMc_.js",
-        "raw": 297,
-        "gzip": 246
-      },
-      {
-        "file": "TenantStatusBadge-BVmMZu8j.js",
+        "file": "TenantStatusBadge-BpNibFxQ.js",
         "raw": 328,
-        "gzip": 245
+        "gzip": 243
       },
       {
-        "file": "useListView-ZhOD33xf.js",
+        "file": "useListView-CLceOsdF.js",
         "raw": 312,
-        "gzip": 241
+        "gzip": 240
       },
       {
-        "file": "useLoad-Dny19o65.js",
+        "file": "useLoad-BCucUGhR.js",
         "raw": 304,
         "gzip": 234
       },
       {
-        "file": "PageIntro-DqNHubqp.js",
+        "file": "PageIntro-MSBdjaEY.js",
         "raw": 309,
-        "gzip": 228
+        "gzip": 229
       },
       {
-        "file": "selectors-BvVS2LMj.js",
+        "file": "typography-QV1eiUhx.js",
+        "raw": 603,
+        "gzip": 227
+      },
+      {
+        "file": "selectors-Dqn3Tw6m.js",
         "raw": 273,
         "gzip": 216
       },
       {
-        "file": "typography-XM7-h6BQ.js",
-        "raw": 404,
-        "gzip": 201
-      },
-      {
-        "file": "skeleton-gLeLGJCp.js",
+        "file": "skeleton-D_af4qPk.js",
         "raw": 224,
-        "gzip": 196
+        "gzip": 195
       },
       {
         "file": "suppliers-DkyejQrz.js",
@@ -1455,14 +1470,19 @@
         "gzip": 195
       },
       {
-        "file": "useDebouncedValue-DOrHRr6l.js",
+        "file": "Container-CV8kztCa.js",
+        "raw": 193,
+        "gzip": 176
+      },
+      {
+        "file": "useDebouncedValue-CxkhYp7W.js",
         "raw": 192,
         "gzip": 168
       },
       {
-        "file": "useValueChanged-BYskkhrh.js",
+        "file": "useValueChanged--olSIynT.js",
         "raw": 165,
-        "gzip": 155
+        "gzip": 154
       },
       {
         "file": "subscriptionPlans-vKyF457e.js",
@@ -1481,19 +1501,20 @@
       "id": "marketing-beranda",
       "label": "Beranda pemasaran",
       "route": "/",
-      "apiCalls": 1,
-      "apiBytes": 361,
+      "apiCalls": 2,
+      "apiBytes": 431,
       "apiRequests": [
+        "GET /api/v1/public/stats (70 B)",
         "GET /api/v1/public/plans (361 B)"
       ],
-      "jsChunks": 18,
-      "jsTransfer": 196810,
-      "jsGzip": 189475,
-      "lcpMs": 2304,
-      "cls": 0.32,
-      "tbtMs": 29,
+      "jsChunks": 21,
+      "jsTransfer": 200137,
+      "jsGzip": 192194,
+      "lcpMs": 2708,
+      "cls": 0.321,
+      "tbtMs": 46,
       "longTasks": 1,
-      "networkIdleMs": 2974,
+      "networkIdleMs": 3186,
       "inpLikeMs": null
     },
     {
@@ -1505,17 +1526,17 @@
       "apiRequests": [
         "POST /api/v1/auth/refresh (490 B)",
         "GET /api/v1/platform-admins/1 (211 B)",
-        "GET /api/v1/platform/trends?… (721 B)",
-        "GET /api/v1/platform/metrics (422 B)"
+        "GET /api/v1/platform/metrics (422 B)",
+        "GET /api/v1/platform/trends?… (721 B)"
       ],
       "jsChunks": 27,
-      "jsTransfer": 192333,
-      "jsGzip": 180921,
-      "lcpMs": 3144,
+      "jsTransfer": 192404,
+      "jsGzip": 181013,
+      "lcpMs": 3176,
       "cls": 0.082,
-      "tbtMs": 31,
+      "tbtMs": 29,
       "longTasks": 1,
-      "networkIdleMs": 3614,
+      "networkIdleMs": 3685,
       "inpLikeMs": 16
     },
     {
@@ -1530,13 +1551,13 @@
         "GET /api/v1/subscription-transactions?… (409 B)"
       ],
       "jsChunks": 47,
-      "jsTransfer": 249390,
-      "jsGzip": 231238,
-      "lcpMs": 3356,
+      "jsTransfer": 249472,
+      "jsGzip": 231340,
+      "lcpMs": 3360,
       "cls": 0,
-      "tbtMs": 27,
+      "tbtMs": 26,
       "longTasks": 1,
-      "networkIdleMs": 4051,
+      "networkIdleMs": 4058,
       "inpLikeMs": null
     },
     {
@@ -1552,13 +1573,13 @@
         "GET /api/v1/plans?… (404 B)"
       ],
       "jsChunks": 74,
-      "jsTransfer": 300604,
-      "jsGzip": 271814,
+      "jsTransfer": 300705,
+      "jsGzip": 271940,
       "lcpMs": 4116,
       "cls": 0,
-      "tbtMs": 26,
+      "tbtMs": 33,
       "longTasks": 1,
-      "networkIdleMs": 4866,
+      "networkIdleMs": 4878,
       "inpLikeMs": null
     },
     {
@@ -1575,13 +1596,13 @@
         "GET /api/v1/console/tenants/1/overview (1251 B)"
       ],
       "jsChunks": 61,
-      "jsTransfer": 268936,
-      "jsGzip": 244676,
+      "jsTransfer": 269023,
+      "jsGzip": 244789,
       "lcpMs": 3940,
       "cls": 0.081,
-      "tbtMs": 27,
+      "tbtMs": 29,
       "longTasks": 1,
-      "networkIdleMs": 4373,
+      "networkIdleMs": 4372,
       "inpLikeMs": null
     },
     {
@@ -1597,13 +1618,13 @@
         "GET /api/v1/projects/me/home (1730 B)"
       ],
       "jsChunks": 32,
-      "jsTransfer": 204078,
-      "jsGzip": 190729,
-      "lcpMs": 2896,
+      "jsTransfer": 204159,
+      "jsGzip": 190836,
+      "lcpMs": 2928,
       "cls": 0,
-      "tbtMs": 29,
+      "tbtMs": 33,
       "longTasks": 1,
-      "networkIdleMs": 3357,
+      "networkIdleMs": 3367,
       "inpLikeMs": 0
     },
     {
@@ -1621,13 +1642,13 @@
         "GET /api/v1/projects/1/events (899 B)"
       ],
       "jsChunks": 54,
-      "jsTransfer": 297322,
-      "jsGzip": 276452,
-      "lcpMs": 3632,
+      "jsTransfer": 297422,
+      "jsGzip": 276575,
+      "lcpMs": 3636,
       "cls": 0,
-      "tbtMs": 23,
+      "tbtMs": 31,
       "longTasks": 1,
-      "networkIdleMs": 4323,
+      "networkIdleMs": 4329,
       "inpLikeMs": null
     },
     {
@@ -1644,13 +1665,13 @@
         "GET /api/v1/projects/1/issues (581 B)"
       ],
       "jsChunks": 53,
-      "jsTransfer": 295723,
-      "jsGzip": 274162,
-      "lcpMs": 3776,
+      "jsTransfer": 295817,
+      "jsGzip": 274277,
+      "lcpMs": 3816,
       "cls": 0,
-      "tbtMs": 27,
+      "tbtMs": 31,
       "longTasks": 1,
-      "networkIdleMs": 4253,
+      "networkIdleMs": 4313,
       "inpLikeMs": null
     },
     {
@@ -1669,13 +1690,13 @@
         "GET /api/v1/projects/1/issues (581 B)"
       ],
       "jsChunks": 58,
-      "jsTransfer": 301980,
-      "jsGzip": 278537,
-      "lcpMs": 3720,
+      "jsTransfer": 302078,
+      "jsGzip": 278662,
+      "lcpMs": 3724,
       "cls": 0.085,
-      "tbtMs": 24,
+      "tbtMs": 27,
       "longTasks": 1,
-      "networkIdleMs": 4438,
+      "networkIdleMs": 4425,
       "inpLikeMs": null
     },
     {
@@ -1694,13 +1715,13 @@
         "GET /api/v1/projects/1/supplier-bills (181 B)"
       ],
       "jsChunks": 58,
-      "jsTransfer": 304325,
-      "jsGzip": 281610,
-      "lcpMs": 3840,
+      "jsTransfer": 304425,
+      "jsGzip": 281733,
+      "lcpMs": 3812,
       "cls": 0.156,
-      "tbtMs": 48,
+      "tbtMs": 28,
       "longTasks": 1,
-      "networkIdleMs": 4530,
+      "networkIdleMs": 4501,
       "inpLikeMs": null
     },
     {
@@ -1711,22 +1732,22 @@
       "apiBytes": 7336,
       "apiRequests": [
         "POST /api/v1/auth/refresh (464 B)",
-        "GET /api/v1/access/me (571 B)",
         "GET /api/v1/tenants/me/branding (84 B)",
+        "GET /api/v1/access/me (571 B)",
         "GET /api/v1/tenants/me/subscription (200 B)",
         "GET /api/v1/announcements/active (306 B)",
         "GET /api/v1/dashboard (5938 B)",
         "GET /api/v1/tenants/me/onboarding (237 B)"
       ],
       "jsChunks": 54,
-      "jsTransfer": 307596,
-      "jsGzip": 285450,
-      "lcpMs": 4028,
+      "jsTransfer": 307698,
+      "jsGzip": 285573,
+      "lcpMs": 4136,
       "cls": 0.5,
-      "tbtMs": 33,
-      "longTasks": 1,
-      "networkIdleMs": 4518,
-      "inpLikeMs": 16
+      "tbtMs": 88,
+      "longTasks": 3,
+      "networkIdleMs": 4627,
+      "inpLikeMs": 24
     },
     {
       "id": "wo-klien",
@@ -1736,21 +1757,21 @@
       "apiBytes": 5104,
       "apiRequests": [
         "POST /api/v1/auth/refresh (464 B)",
-        "GET /api/v1/tenants/me/branding (84 B)",
         "GET /api/v1/access/me (571 B)",
+        "GET /api/v1/tenants/me/branding (84 B)",
         "GET /api/v1/tenants/me/subscription (200 B)",
         "GET /api/v1/announcements/active (306 B)",
         "GET /api/v1/clients?… (756 B)",
         "GET /api/v1/projects?… (3187 B)"
       ],
       "jsChunks": 69,
-      "jsTransfer": 319595,
-      "jsGzip": 292546,
-      "lcpMs": 3944,
+      "jsTransfer": 319692,
+      "jsGzip": 292671,
+      "lcpMs": 3948,
       "cls": 0.038,
-      "tbtMs": 31,
+      "tbtMs": 33,
       "longTasks": 1,
-      "networkIdleMs": 4662,
+      "networkIdleMs": 4664,
       "inpLikeMs": null
     },
     {
@@ -1761,19 +1782,19 @@
       "apiBytes": 4563,
       "apiRequests": [
         "POST /api/v1/auth/refresh (464 B)",
-        "GET /api/v1/tenants/me/branding (84 B)",
         "GET /api/v1/access/me (571 B)",
+        "GET /api/v1/tenants/me/branding (84 B)",
         "GET /api/v1/tenants/me/subscription (200 B)",
         "GET /api/v1/announcements/active (306 B)",
         "GET /api/v1/staff/summary (210 B)",
         "GET /api/v1/projects?… (3192 B)"
       ],
       "jsChunks": 63,
-      "jsTransfer": 309911,
-      "jsGzip": 284421,
-      "lcpMs": 2036,
+      "jsTransfer": 310005,
+      "jsGzip": 284539,
+      "lcpMs": 2052,
       "cls": 0.038,
-      "tbtMs": 24,
+      "tbtMs": 43,
       "longTasks": 2,
       "networkIdleMs": 4509,
       "inpLikeMs": null
@@ -1786,24 +1807,24 @@
       "apiBytes": 10699,
       "apiRequests": [
         "POST /api/v1/auth/refresh (464 B)",
-        "GET /api/v1/access/me (571 B)",
         "GET /api/v1/tenants/me/branding (84 B)",
+        "GET /api/v1/access/me (571 B)",
         "GET /api/v1/tenants/me/subscription (200 B)",
         "GET /api/v1/announcements/active (306 B)",
         "GET /api/v1/projects/1/overview (3061 B)",
         "GET /api/v1/projects/1/events (1041 B)",
-        "GET /api/v1/projects/1/lines (2289 B)",
         "GET /api/v1/projects/1/suppliers (2175 B)",
-        "GET /api/v1/vendor-categories?… (972 B)"
+        "GET /api/v1/vendor-categories?… (972 B)",
+        "GET /api/v1/projects/1/lines (2289 B)"
       ],
       "jsChunks": 71,
-      "jsTransfer": 329517,
-      "jsGzip": 300560,
-      "lcpMs": 2052,
+      "jsTransfer": 329624,
+      "jsGzip": 300696,
+      "lcpMs": 2036,
       "cls": 0.286,
-      "tbtMs": 30,
+      "tbtMs": 27,
       "longTasks": 1,
-      "networkIdleMs": 4979,
+      "networkIdleMs": 4969,
       "inpLikeMs": null
     },
     {
@@ -1823,13 +1844,13 @@
         "GET /api/v1/projects/1/suppliers (2175 B)"
       ],
       "jsChunks": 67,
-      "jsTransfer": 322398,
-      "jsGzip": 295429,
-      "lcpMs": 4360,
+      "jsTransfer": 322508,
+      "jsGzip": 295567,
+      "lcpMs": 4368,
       "cls": 0.164,
-      "tbtMs": 25,
+      "tbtMs": 28,
       "longTasks": 1,
-      "networkIdleMs": 4855,
+      "networkIdleMs": 4870,
       "inpLikeMs": null
     },
     {
@@ -1850,13 +1871,13 @@
         "GET /api/v1/projects/1/payment-terms (392 B)"
       ],
       "jsChunks": 78,
-      "jsTransfer": 337301,
-      "jsGzip": 305969,
-      "lcpMs": 2068,
+      "jsTransfer": 337400,
+      "jsGzip": 306096,
+      "lcpMs": 2044,
       "cls": 0.158,
-      "tbtMs": 42,
+      "tbtMs": 25,
       "longTasks": 1,
-      "networkIdleMs": 5433,
+      "networkIdleMs": 5457,
       "inpLikeMs": null
     },
     {
@@ -1875,13 +1896,13 @@
         "GET /api/v1/projects/1/activity?… (1423 B)"
       ],
       "jsChunks": 72,
-      "jsTransfer": 330497,
-      "jsGzip": 301986,
-      "lcpMs": 2048,
+      "jsTransfer": 330607,
+      "jsGzip": 302127,
+      "lcpMs": 2036,
       "cls": 0.158,
       "tbtMs": 26,
       "longTasks": 1,
-      "networkIdleMs": 4957,
+      "networkIdleMs": 4958,
       "inpLikeMs": null
     },
     {
@@ -1900,13 +1921,13 @@
         "GET /api/v1/projects/1/suppliers (2175 B)"
       ],
       "jsChunks": 74,
-      "jsTransfer": 331268,
-      "jsGzip": 302343,
-      "lcpMs": 2028,
+      "jsTransfer": 331373,
+      "jsGzip": 302476,
+      "lcpMs": 2036,
       "cls": 0.158,
-      "tbtMs": 29,
+      "tbtMs": 33,
       "longTasks": 2,
-      "networkIdleMs": 4962,
+      "networkIdleMs": 4996,
       "inpLikeMs": null
     },
     {
@@ -1925,13 +1946,13 @@
         "GET /api/v1/vendor-categories?… (972 B)"
       ],
       "jsChunks": 66,
-      "jsTransfer": 302888,
-      "jsGzip": 276917,
-      "lcpMs": 3832,
+      "jsTransfer": 302983,
+      "jsGzip": 277045,
+      "lcpMs": 3844,
       "cls": 0.038,
-      "tbtMs": 26,
+      "tbtMs": 34,
       "longTasks": 1,
-      "networkIdleMs": 4572,
+      "networkIdleMs": 4594,
       "inpLikeMs": null
     }
   ]

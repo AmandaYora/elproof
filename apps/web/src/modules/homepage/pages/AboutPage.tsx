@@ -113,12 +113,12 @@ export default function AboutPage() {
             Hubungi kami
           </h2>
           <div>
-            <dl className={`grid gap-5 ${TYPE.body}`}>
-              <div className="flex items-start gap-3">
+            <ul className={`grid gap-5 ${TYPE.body}`}>
+              <li className="flex items-start gap-3">
                 <MessageCircle aria-hidden className="mt-1 size-5 shrink-0 text-muted-foreground" />
                 <div>
-                  <dt className="text-[14px] leading-[20px] text-muted-foreground">WhatsApp</dt>
-                  <dd>
+                  <p className="text-[14px] leading-[20px] text-muted-foreground">WhatsApp</p>
+                  <p>
                     <a href={`https://wa.me/${main.number}`} className={linkClass}>
                       {main.display}
                     </a>{" "}
@@ -126,36 +126,36 @@ export default function AboutPage() {
                     <a href={`https://wa.me/${second.number}`} className={linkClass}>
                       {second.display}
                     </a>
-                  </dd>
+                  </p>
                 </div>
-              </div>
-              <div className="flex items-start gap-3">
+              </li>
+              <li className="flex items-start gap-3">
                 <Mail aria-hidden className="mt-1 size-5 shrink-0 text-muted-foreground" />
                 <div>
-                  <dt className="text-[14px] leading-[20px] text-muted-foreground">Email</dt>
-                  <dd>
+                  <p className="text-[14px] leading-[20px] text-muted-foreground">Email</p>
+                  <p>
                     <a href={`mailto:${CONTACT.email}`} className={linkClass}>
                       {CONTACT.email}
                     </a>
-                  </dd>
+                  </p>
                 </div>
-              </div>
-              <div className="flex items-start gap-3">
+              </li>
+              <li className="flex items-start gap-3">
                 <MapPin aria-hidden className="mt-1 size-5 shrink-0 text-muted-foreground" />
                 <div>
-                  <dt className="text-[14px] leading-[20px] text-muted-foreground">Alamat</dt>
-                  <dd>{CONTACT.address}</dd>
+                  <p className="text-[14px] leading-[20px] text-muted-foreground">Alamat</p>
+                  <p>{CONTACT.address}</p>
                 </div>
-              </div>
-              <div className="flex items-start gap-3">
+              </li>
+              <li className="flex items-start gap-3">
                 <Clock3 aria-hidden className="mt-1 size-5 shrink-0 text-muted-foreground" />
                 <div>
-                  <dt className="text-[14px] leading-[20px] text-muted-foreground">Jam layanan</dt>
-                  <dd>{CONTACT.hours}</dd>
+                  <p className="text-[14px] leading-[20px] text-muted-foreground">Jam layanan</p>
+                  <p>{CONTACT.hours}</p>
                 </div>
-              </div>
-            </dl>
-            <p className="mt-8 text-[14px] leading-[22px] text-subtle-foreground">Foto: Pexels dan Unsplash.</p>
+              </li>
+            </ul>
+            <p className="mt-8 text-[14px] leading-[22px] text-muted-foreground">Foto: Pexels dan Unsplash.</p>
           </div>
         </Container>
       </section>

@@ -35,7 +35,7 @@ export function ProofSlip({ title, value, detail, note = "Contoh data", pressSea
       </p>
       <p className="mt-2 text-[13px] leading-[18px] text-subtle-foreground">{note}</p>
       {/* The text above already says "Terverifikasi": the seal is the picture of it, hidden from screen readers. */}
-      <span aria-hidden className={cn("absolute top-1/2 right-4 -mt-[26px] -rotate-[8deg] text-seal", pressSeal && "seal-press")}>
+      <span aria-hidden className={cn("absolute top-1/2 right-4 -mt-6.5 -rotate-[8deg] text-seal", pressSeal && "seal-press")}>
         <ProofSeal size={52} />
       </span>
     </div>

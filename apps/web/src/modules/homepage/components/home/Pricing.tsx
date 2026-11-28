@@ -63,7 +63,7 @@ function PlanCard({ plan, plans, best, featured }: { plan: PublicPlan; plans: Pu
       </ul>
       <Link
         to={`${ROUTE_PATHS.signup}?paket=${plan.id}`}
-        aria-label={`Pilih paket ${plan.name}`}
+        aria-label={`Coba gratis 14 hari, paket ${plan.name}`}
         className={ctaClass(featured ? "inverted" : "outline", "md", "mt-8 w-full")}
       >
         Coba gratis 14 hari
