@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ROUTE_PATHS } from "@/app/routes/route-paths";
 import { Container } from "@/modules/homepage/components/Container";
 import { textLinkClass } from "@/modules/homepage/components/cta";
+import { TYPE } from "@/modules/homepage/components/typography";
 import { COMPANY } from "@/modules/homepage/data/contact";
 
 // Every line here is something the product or the company does today (knowledge/DESIGN-PUBLIC.md §10): the trial is the
@@ -24,7 +25,7 @@ export function Guarantee() {
   return (
     <section aria-labelledby="jaminan-judul" className="bg-card py-16 md:py-20">
       <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <h2 id="jaminan-judul" className="text-[28px] leading-[34px] text-balance md:text-[40px] md:leading-[48px]">
+        <h2 id="jaminan-judul" className={TYPE.bandTitle}>
           Coba tanpa biaya, harga jelas, data usaha Anda terjaga.
         </h2>
         <div>

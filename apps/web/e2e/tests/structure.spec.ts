@@ -1,4 +1,5 @@
-import { expect, prepareContext, visit, test } from "../lib/fixtures";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, prepareContext, settle, visit, test } from "../lib/fixtures";
 import { AUTH } from "../lib/config";
 import { open } from "../lib/suite";
 import { MARKETING_PAGES, PLATFORM_PAGES, PORTAL_PAGES, WO_PAGES, type GoldenPage } from "../lib/pages";
@@ -126,6 +127,29 @@ test("public pages: no sideways scroll at 360 and 375 px", async ({ browser }, i
     }
   }
   expect(problems, problems.join("\n")).toEqual([]);
+  await close();
+});
+
+// The Beranda's sample screen loads only when the visitor asks for it ("Coba layar contoh"), so neither the golden shots nor the
+// sweep above ever see it. Opened, it must still fit a narrow phone and carry no serious or critical accessibility violation.
+test("Beranda: the opened sample screen fits 360, 375 and 1280 px and passes axe", async ({ browser }, info) => {
+  test.setTimeout(120_000);
+  const { page, close } = await open(browser, info, "anon");
+  for (const width of [360, 375, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await visit(page, "/");
+    const toggle = page.getByRole("button", { name: "Coba layar contoh" });
+    await toggle.scrollIntoViewIfNeeded();
+    await toggle.click();
+    await expect(page.getByRole("button", { name: "Tutup layar contoh" })).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByRole("tablist", { name: "Bagian pratinjau" })).toBeVisible();
+    await settle(page);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(wide, `Beranda with the sample screen open at ${width} px scrolls sideways`).toBeLessThanOrEqual(0);
+    const results = await new AxeBuilder({ page: page as never }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    const blocking = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.nodes[0]?.target?.join(" ")}`);
+    expect(blocking, `axe on the open sample screen at ${width} px`).toEqual([]);
+  }
   await close();
 });
 

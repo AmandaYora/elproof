@@ -17,7 +17,6 @@ Satu-satunya berkas pencatat foto di repo ini. Setiap foto di folder ini harus p
 | Berkas (awalan) | Dipakai di | Fotografer | Halaman foto | Sumber / lisensi |
 |---|---|---|---|---|
 | `hero` | Beranda, bagian atas | afiful huda | https://www.pexels.com/photo/javanese-wedding-preparation-with-traditional-attire-29194878/ | Pexels |
-| `procession` | Beranda, bagian "20+" | afiful huda | https://www.pexels.com/photo/traditional-javanese-wedding-procession-indoors-29194910/ | Pexels |
 | `daftar` | Daftar (panel samping) | Galuh hari setiawan | https://unsplash.com/photos/a-man-and-a-woman-dressed-in-wedding-attire-Lr834aonJ70 | Unsplash |
 | `tentang` | Tentang kami | ONEPROPHOTO PHOTO & CINEMA | https://www.pexels.com/photo/wedding-portrait-of-a-young-couple-in-traditional-javanese-clothes-16098074/ | Pexels |
 | `melati` | Tentang kami (tekstur) | Sharath G. | https://www.pexels.com/photo/blooming-jasmine-flowers-with-lush-greenery-40182072/ | Pexels |

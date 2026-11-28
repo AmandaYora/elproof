@@ -59,6 +59,8 @@ Badan Plus Jakarta Sans, tidak lebih tebal dari semibold.
 | `display` (h1 hero Beranda) | 56/60 (≥1280 px: 64/68) | 44/50 | 34/40 |
 | `pageTitle` (h1 halaman lain) | 40/46 | 40/46 | 34/40 |
 | `sectionTitle` (h2 bagian) | 36/42 | 36/42 | 28/34 |
+| `bandTitle` (h2 Layar produk, Cara kerja, Jaminan) | 40/48 | 40/48 | 28/34 |
+| `statement` (h2 pita Masalah) | 44/56 | 44/56 | 28/36 |
 | `subTitle` (h2/h3 dalam bagian) | 22/28 | 22/28 | 20/26 |
 | `lead` | 18/30 | 18/30 | 17/28 |
 | `body` | 17/28 | 17/28 | 16/26 |
@@ -74,7 +76,7 @@ Teks mengikuti tiga manfaat usaha: **waktu** (kembali ke tim), **biaya** (salah 
 (termin tertagih tepat waktu); tanpa angka hemat, persen, atau istilah teknis (HTTPS dan verifikasi dua langkah hanya anak kalimat).
 
 1. `Hero`: judul (elemen LCP), satu foto (satu-satunya gambar eager), `ProofSlip` di sudut kiri bawah foto (dari 1024 px foto
-   melebar ke tepi kanan layar); tombol utama "Coba gratis 14 hari" dan "Tanya lewat WhatsApp".
+   melebar ke tepi kanan layar); tombol utama "Coba gratis 14 hari", tautan "Lihat cara kerja", dan catatan "Tanpa kartu kredit".
 2. `ProductScreens`: layar produk (WO Console dan Portal Klien) dari data contoh, dimuat lazy, dengan tiga catatan manfaat. Di
    bagian yang sama `TrustBand` (baris ringan): "20+ wedding organizer menggunakan ElProof", hanya bila API memberi angka (§10).
 3. `Problem`: pita kertas dalam; satu kalimat tebal bergaris emas tentang jam kerja yang habis, termin telat ditagih, dan salah
@@ -82,7 +84,7 @@ Teks mengikuti tiga manfaat usaha: **waktu** (kembali ke tim), **biaya** (salah 
 4. `Steps`: cara kerja (`#cara-kerja`), empat lingkar emas bernomor (mendatar dari 1024 px). "Coba layar contoh" memuat
    pratinjau interaktif (`AppPreview`, lazy) hanya saat diminta, supaya chunk entri tetap di anggaran.
 5. `Guarantee`: tiga butir yang dilakukan hari ini (§10), tautan kebijakan, dan badan hukum.
-7. `Pricing` (`#harga`, §9), `HomeFaq`, lalu `ClosingCta`.
+6. `Pricing` (`#harga`, §9), `HomeFaq`, lalu `ClosingCta`.
 
 **Satu contoh data** untuk semua ilustrasi: `homepage/data/sample.ts` (Raka & Dinda, Sabtu 12 Des 2026; kontrak
 Rp45.000.000 = uang muka 30% + termin + pelunasan; diverifikasi Rina). Angka dan tanggal diturunkan dari situ, jangan ditulis

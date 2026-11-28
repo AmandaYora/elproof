@@ -1,4 +1,5 @@
 import { Container } from "@/modules/homepage/components/Container";
+import { TYPE } from "@/modules/homepage/components/typography";
 
 /** The problem and what it costs, in the owner's own words: one situation, then one bold sentence naming the three losses. */
 export function Problem() {
@@ -6,7 +7,7 @@ export function Problem() {
     <section aria-labelledby="masalah-judul" className="bg-muted py-16 md:py-24">
       <Container>
         <div className="max-w-[960px]">
-          <h2 id="masalah-judul" className="text-[28px] leading-[36px] text-balance md:text-[44px] md:leading-[56px]">
+          <h2 id="masalah-judul" className={TYPE.statement}>
             Kontrak di berkas, bukti bayar di chat, jadwal di spreadsheet.
           </h2>
           <p className="mt-6 border-l-[3px] border-seal pl-5 text-[18px] leading-[28px] font-semibold text-seal-text md:text-[20px] md:leading-[32px]">

@@ -17,7 +17,7 @@ const STEPS = [
   },
   {
     title: "Simpan bukti di tempatnya.",
-    body: "Bukti bayar tersimpan bersama pembayarannya. Terlanjur menghapus pembayaran? Bisa dipulihkan dalam 24 jam.",
+    body: "Bukti bayar tersimpan bersama pembayarannya. Terlanjur menghapus pembayaran? Masih bisa diurungkan sesaat setelahnya.",
   },
   {
     title: "Pantau vendor sampai lunas.",
@@ -36,7 +36,7 @@ export function Steps() {
     <section id="cara-kerja" aria-labelledby="cara-kerja-judul" className="scroll-mt-20 py-16 md:py-24">
       <Container>
         <div className="max-w-[760px]">
-          <h2 id="cara-kerja-judul" className="text-[28px] leading-[34px] text-balance md:text-[40px] md:leading-[48px]">
+          <h2 id="cara-kerja-judul" className={TYPE.bandTitle}>
             Dari kontrak sampai lunas, satu alur.
           </h2>
           <p className={`mt-3 ${TYPE.lead}`}>Empat langkah yang mengurangi kerja bolak-balik tim Anda.</p>
@@ -56,7 +56,7 @@ export function Steps() {
                 {i + 1}
               </span>
               <div className="lg:mt-5">
-                <h3 className="font-sans text-[18px] leading-[26px] font-semibold md:text-[19px]">{step.title}</h3>
+                <h3 className="text-[18px] leading-[26px] font-semibold md:text-[19px]">{step.title}</h3>
                 <p className="mt-1.5 text-[16px] leading-[26px] text-muted-foreground">{step.body}</p>
               </div>
             </li>

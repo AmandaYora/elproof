@@ -18,7 +18,7 @@ export function ProductScreens() {
     <section aria-labelledby="layar-judul" className="bg-card py-16 md:py-24">
       <Container>
         <div className="max-w-[760px]">
-          <h2 id="layar-judul" className="text-[28px] leading-[34px] text-balance md:text-[40px] md:leading-[48px]">
+          <h2 id="layar-judul" className={TYPE.bandTitle}>
             Tim dan klien melihat angka yang sama.
           </h2>
           <p className={`mt-3 ${TYPE.lead}`}>
