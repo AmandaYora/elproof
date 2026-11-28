@@ -10,8 +10,8 @@ import { cn } from "@/shared/lib/cn";
  * the team works in, and in front of it the Client Portal the couple opens from
  * WhatsApp. One payment, "Termin 2", is verified in the Console and carries the
  * same gold seal on the phone: the brand's promise drawn once. Plain HTML in the
- * page chunk, so it is in the prerendered page; the seal is pressed once by CSS
- * (.seal-press).
+ * page chunk, so it is in the prerendered page. The seal here is still: its one
+ * motion (.seal-press) belongs to the proof slip in the hero.
  */
 
 const MENU = ["Beranda", "Proyek", "Klien", "Vendor", "Venue"];
@@ -157,7 +157,7 @@ function PortalPhone() {
         }
         detail={<span className="text-seal-text">Lunas, diverifikasi {SEALED.verifiedShort}</span>}
       >
-        <ProofSeal size={56} className="seal-press absolute top-1/2 right-2 -mt-7 text-seal" />
+        <ProofSeal size={56} className="absolute top-1/2 right-2 -mt-7 -rotate-[8deg] text-seal" />
       </MockItem>
       <MockItem
         title={
@@ -178,8 +178,9 @@ function PortalPhone() {
 export function HeroScreens() {
   const caption = (
     <>
-      Tim memverifikasi Termin 2 di WO Console. Pasangan langsung melihat segel yang sama di Portal Klien.{" "}
-      <span className="text-subtle-foreground">Contoh data.</span>
+      <span className="text-subtle-foreground">
+        Contoh data: {SAMPLE.couple}, {SAMPLE.eventDateLong}.
+      </span>
     </>
   );
   return (

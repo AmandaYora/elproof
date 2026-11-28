@@ -9,8 +9,8 @@
   "routeJsGzipKB": 300,
   "routes": {
     "marketing-beranda": {
-      "apiCalls": 1,
-      "_reason": "T-20261110-9 / ADR-0038: the price section reads the active public plans (GET /api/v1/public/plans) instead of hand-written numbers"
+      "apiCalls": 2,
+      "_reason": "T-20261128-1 / ADR-0052: the \"20+\" band also reads the wedding organizer count (GET /api/v1/public/stats, cached 5 minutes). Earlier, T-20261110-9 / ADR-0038: the price section reads the active public plans (GET /api/v1/public/plans) instead of hand-written numbers"
     },
     "platform-ringkasan": {
       "apiCalls": 3

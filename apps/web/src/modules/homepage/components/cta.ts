@@ -9,6 +9,14 @@ const VARIANT: Record<CtaVariant, string> = {
   "outline-inverted": "border-on-primary-muted/60 bg-transparent text-primary-foreground hover:bg-primary-foreground/10",
 };
 
+/** A quiet text link next to a button ("Lihat cara kerja", "Lihat semua pertanyaan"): underlined, 44px tall to touch. */
+export function textLinkClass(className?: string) {
+  return cn(
+    "inline-flex min-h-11 items-center gap-2 rounded-md font-semibold text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
+    className,
+  );
+}
+
 /**
  * Class for a link that looks like a button on the public site (pill, 48px on
  * touch). Real <button>s keep using shared/components/ui/Button.

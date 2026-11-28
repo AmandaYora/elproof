@@ -126,6 +126,8 @@ export const API = {
     signupWorkspace: "/api/v1/public/signup/workspace",
     // ElProof's active public plans for the Beranda price section (ADR-0038).
     plans: "/api/v1/public/plans",
+    // The one number the Beranda shows about users: wedding organizers, floored to ten, null below 20.
+    stats: "/api/v1/public/stats",
   },
   staff: {
     base: "/api/v1/staff",

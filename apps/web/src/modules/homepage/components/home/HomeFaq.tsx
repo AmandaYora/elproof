@@ -1,34 +1,35 @@
 import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import { ROUTE_PATHS } from "@/app/routes/route-paths";
+import { textLinkClass } from "@/modules/homepage/components/cta";
 
-// The questions a WO weighing ElProof asks first. Answers are taken from the FAQ page (FaqPage.tsx) and worded with
-// the glossary (usaha Anda, tim, klien); change both together.
+// The questions a WO weighing ElProof asks first. Wording follows the glossary (usaha Anda, tim, klien) and the FAQ page
+// (FaqPage.tsx); change both together. No number of days after expiry: those rules live on the Langganan screen.
 const QUESTIONS = [
   {
-    question: "Bagaimana cara mencoba ElProof?",
+    question: "Apakah saya perlu kartu kredit untuk mencoba?",
     answer:
-      "Daftar dengan akun Google, lalu siapkan workspace usaha Anda. Workspace baru mendapat masa coba gratis 14 hari, tanpa kartu kredit dan tanpa tagihan otomatis.",
+      "Tidak. Daftar dengan akun Google, lalu siapkan workspace usaha Anda. Workspace baru mendapat masa coba gratis 14 hari, tanpa kartu kredit dan tanpa tagihan otomatis.",
+  },
+  {
+    question: "Apakah klien harus memasang aplikasi?",
+    answer:
+      "Tidak. Klien membuka Portal Klien dari tautan WhatsApp di HP. Klien hanya melihat yang Anda pilih untuk ditampilkan; selain itu mereka hanya bisa mengirim bukti transfer dan menandai selesai tugas yang Anda berikan.",
+  },
+  {
+    question: "Siapa saja di tim saya yang bisa memakai ElProof?",
+    answer:
+      "Anda mengundang anggota tim dengan peran Owner, Admin, Wedding Planner, Sales, atau Keuangan. Setiap peran hanya melihat data yang menjadi haknya.",
   },
   {
     question: "Bagaimana cara membayar langganan?",
     answer:
-      "Pemilik usaha membayar dari menu Langganan di WO Console: pilih paket, lalu pindai kode QRIS yang muncul dengan aplikasi m-banking atau e-wallet. Langganan aktif begitu pembayaran diterima.",
+      "Pemilik usaha membayar dari menu Langganan di WO Console: pilih paket, lalu ikuti petunjuk pembayaran di layar. Langganan aktif begitu pembayaran diterima.",
   },
   {
-    question: "Apa yang terjadi jika langganan saya berakhir?",
+    question: "Bagaimana dengan data saya bila langganan berakhir?",
     answer:
-      "Akses dikurangi bertahap, bukan langsung diputus: 7 hari pertama tetap penuh dengan pengingat, 23 hari berikutnya hanya baca dan ekspor data, setelah itu tim Anda hanya bisa membuka halaman Langganan untuk membayar. Portal Klien tetap bisa dibaca, dan data yang sudah tercatat tidak dihapus. Akses penuh kembali begitu pembayaran diterima.",
-  },
-  {
-    question: "Apakah data proyek saya aman?",
-    answer:
-      "Data setiap usaha terpisah penuh dan tidak bisa diakses dari akun usaha lain. Di dalam usaha Anda, akses dibatasi per peran, jadi anggota tim dan klien hanya melihat data yang menjadi haknya.",
-  },
-  {
-    question: "Bagaimana klien melihat perkembangan persiapannya?",
-    answer:
-      "Lewat Portal Klien, yang dibuka dari tautan WhatsApp di HP tanpa memasang aplikasi. Klien hanya melihat yang Anda pilih untuk ditampilkan; selain itu mereka hanya bisa mengirim bukti transfer dan menandai selesai tugas yang Anda berikan.",
+      "Data yang sudah tercatat tidak dihapus otomatis. Akses ke fitur dikurangi bertahap dan pulih penuh begitu pembayaran diterima. Owner dapat meminta ekspor atau penghapusan data lewat halaman Kontak.",
   },
 ];
 
@@ -39,18 +40,15 @@ export function HomeFaq() {
       <div className="border-t border-foreground">
         {QUESTIONS.map((item) => (
           <details key={item.question} className="group border-b border-border">
-            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-md py-4 text-[17px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-md py-4 text-[17px] leading-[26px] font-semibold focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
               {item.question}
               <ChevronDown aria-hidden className="size-5 shrink-0 text-muted-foreground motion-safe:transition-transform group-open:rotate-180" />
             </summary>
-            <p className="max-w-[68ch] pb-5 text-muted-foreground">{item.answer}</p>
+            <p className="max-w-[68ch] pb-5 text-[16px] leading-[26px] text-muted-foreground md:text-[17px] md:leading-[28px]">{item.answer}</p>
           </details>
         ))}
       </div>
-      <Link
-        to={ROUTE_PATHS.homepageFaq}
-        className="mt-6 inline-flex min-h-11 items-center rounded-md font-semibold text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-      >
+      <Link to={ROUTE_PATHS.homepageFaq} className={`mt-4 ${textLinkClass()}`}>
         Lihat semua pertanyaan
       </Link>
     </div>

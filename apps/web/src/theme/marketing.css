@@ -49,6 +49,14 @@
   filter: saturate(0.85) contrast(1.02);
 }
 
+/* A photo that runs off the right edge of the screen (Beranda hero, from 1024 px): square on the side that bleeds. */
+@media (min-width: 1024px) {
+  .photo-frame.photo-bleed-right {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}
+
 .photo-frame::after {
   content: "";
   position: absolute;
