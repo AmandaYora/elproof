@@ -25,10 +25,10 @@ export function TrustBand() {
           <p className="font-heading text-[80px] leading-[1] font-semibold tracking-[-0.02em] tabular-nums md:text-[112px]">{count}+</p>
           <div className="pb-1 md:pb-3">
             <p className="text-[22px] leading-[30px] font-semibold text-balance md:text-[28px] md:leading-[36px]">
-              wedding organizer menggunakan ElProof
+              wedding organizer terdaftar di ElProof
             </p>
             <p className="mt-2 text-[14px] leading-[22px] text-on-primary-muted">
-              Dihitung dari workspace wedding organizer yang terdaftar di ElProof.
+              Dihitung dari workspace wedding organizer yang terdaftar, dibulatkan ke bawah ke kelipatan 10.
             </p>
           </div>
         </div>

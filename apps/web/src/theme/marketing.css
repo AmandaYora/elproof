@@ -101,19 +101,14 @@
   }
 }
 
+/* The seal's resting tilt (-8deg) comes from the `rotate` utility on the element; the animation only adds the press. */
 @keyframes marketing-seal-press {
   from {
     opacity: 0;
-    transform: scale(1.6) rotate(-18deg);
+    transform: scale(1.6) rotate(-10deg);
   }
   to {
     opacity: 1;
-    transform: scale(1) rotate(-8deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root[data-surface="marketing"] .seal-press {
-    transform: rotate(-8deg);
+    transform: none;
   }
 }

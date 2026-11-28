@@ -133,7 +133,7 @@ test.describe("harga and Daftar (EP-14)", () => {
     // One monthly plan: no "pilih lamanya".
     await expect(harga.getByRole("heading", { level: 2 })).toHaveText("Harga terbuka, satu paket");
     await expect(harga).toContainText("lanjutkan dengan paket Basic, ditagih per bulan");
-    await harga.getByRole("link", { name: "Coba gratis 14 hari, paket Basic" }).click();
+    await harga.getByRole("link", { name: "Coba gratis 14 hari, Basic" }).click();
     await expect(page).toHaveURL(/\/daftar\?paket=1$/);
     const summary = page.getByRole("region", { name: "Paket pilihan Anda" });
     await expect(summary).toContainText("Basic");

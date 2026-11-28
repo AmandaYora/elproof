@@ -2,10 +2,10 @@ import { Container } from "@/modules/homepage/components/Container";
 import { TYPE } from "@/modules/homepage/components/typography";
 import { HeroScreens } from "@/modules/homepage/components/home/HeroScreens";
 
-// Each note says what the picture above it shows; the percentages come from the same sample as the picture (SAMPLE),
-// so the two can never disagree: DP 30 %, Termin 2 40 %, Pelunasan 30 % of the contract.
+// Each note says what the picture above it shows. The first one repeats the sample's schedule (SAMPLE: Uang muka 30 %,
+// Termin 2 40 %, Pelunasan 30 %) as written text: change it together with SAMPLE.
 const NOTES = [
-  "Pada contoh ini, termin dihitung dari nilai kontrak: DP 30%, Termin 2 40%, Pelunasan 30%.",
+  "Pada contoh ini, termin dihitung dari nilai kontrak: Uang muka 30%, Termin 2 40%, Pelunasan 30%.",
   "Pasangan mengirim bukti transfer dari Portal Klien; tim Anda memeriksanya lalu menandainya sesuai.",
   "Margin Anda tidak pernah dikirim ke Portal Klien.",
 ];

@@ -73,7 +73,7 @@ Urutan mengikuti cara pemilik WO memutuskan: masalah → akibat → solusi → b
 1. `Hero`: judul (elemen LCP), satu foto (satu-satunya gambar eager), `ProofSlip` di sudut kiri bawah foto (dari 1024 px foto
    melebar ke tepi kanan layar); tombol utama "Coba gratis 14 hari" dan "Tanya lewat WhatsApp".
 2. `ProductScreens`: layar produk (WO Console dan Portal Klien) dari data contoh, dimuat lazy.
-3. `TrustBand`: "20+ wedding organizer menggunakan ElProof", hanya bila API memberi angka (§10).
+3. `TrustBand`: "20+ wedding organizer terdaftar di ElProof", hanya bila API memberi angka (§10).
 4. `Problem`: biaya WhatsApp + spreadsheet (kehilangan bukti bayar, jadwal terselip), tiap butir dengan mekanisme fitur.
 5. `Steps`: cara kerja (`#cara-kerja`).
 6. `Guarantee`: apa yang dijanjikan dan dilakukan hari ini (§10).

@@ -26,7 +26,7 @@ test.describe("Beranda: bukti jumlah wedding organizer", () => {
       await visit(page, "/");
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await expect(page.getByRole("region", { name: "Pengguna ElProof" })).toHaveCount(0);
-      await expect(page.getByText("wedding organizer menggunakan ElProof")).toHaveCount(0);
+      await expect(page.getByText("wedding organizer terdaftar di ElProof")).toHaveCount(0);
       await close();
     });
   }
@@ -39,7 +39,7 @@ test.describe("Beranda: bukti jumlah wedding organizer", () => {
       const band = page.getByRole("region", { name: "Pengguna ElProof" });
       await expect(band).toBeVisible();
       await expect(band.getByText(`${count}+`, { exact: true })).toBeVisible();
-      await expect(band.getByText("wedding organizer menggunakan ElProof")).toBeVisible();
+      await expect(band.getByText("wedding organizer terdaftar di ElProof")).toBeVisible();
       await close();
     });
   }
@@ -58,6 +58,25 @@ test.describe("Beranda: bukti jumlah wedding organizer", () => {
     await page.route(STATS_URL, (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, message: "ok", data: { weddingOrganizerCount: "banyak" } }) }));
     await visit(page, "/");
     await expect(page.getByRole("region", { name: "Pengguna ElProof" })).toHaveCount(0);
+    await close();
+  });
+
+  test("angka yang datang terlambat tidak menggeser bagian Harga yang sedang dituju", async ({ browser }, info) => {
+    const { page, close } = await open(browser, info, "anon");
+    await page.route(STATS_URL, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ success: true, message: "ok", data: { weddingOrganizerCount: 30 } }),
+      });
+    });
+    await page.goto("/#harga");
+    await expect(page.getByRole("region", { name: "Pengguna ElProof" })).toBeVisible({ timeout: 10_000 });
+    // The band is above the price section now; the page must have put the price section back at the top.
+    await expect
+      .poll(() => page.evaluate(() => document.getElementById("harga")?.getBoundingClientRect().top ?? 9999))
+      .toBeLessThan(150);
     await close();
   });
 

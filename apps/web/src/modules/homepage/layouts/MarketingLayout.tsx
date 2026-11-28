@@ -75,8 +75,8 @@ function NavItem({ to, label, className }: { to: string; label: string; classNam
 /**
  * Scrolls to #id after navigation (react-router does not), or to the top on a new page. Keyed on location.key so a
  * second click on the same link (react-router replaces the entry with a new key) scrolls again. The page and its
- * lazy sections may still be loading: look for the target for up to 5 s, then scroll once more after the layout
- * has settled, since a lazy section above the target can change its position.
+ * lazy sections may still be loading: look for the target for up to 5 s, then keep it in place for 5 s more while the
+ * layout settles, since a lazy section or a late answer above the target (the 20+ band) can move it.
  */
 function useScrollOnNavigate() {
   const { pathname, hash, key } = useLocation();
@@ -87,6 +87,7 @@ function useScrollOnNavigate() {
     }
     const id = decodeURIComponent(hash.slice(1));
     let settle: number | undefined;
+    let observer: ResizeObserver | undefined;
     let tries = 0;
     const poll = window.setInterval(() => {
       const el = document.getElementById(id);
@@ -95,11 +96,14 @@ function useScrollOnNavigate() {
         if (!el) return;
         el.scrollIntoView({ block: "start" });
         const top = el.getBoundingClientRect().top;
-        // Only when a section above moved the target, and never after the person has started scrolling.
-        settle = window.setTimeout(() => {
+        // For a few seconds, whenever the page's height changes (a lazy section or the answer to a read above the target
+        // arrives), put the target back if it moved. Stops as soon as the person scrolls, touches or types.
+        observer = new ResizeObserver(() => {
           const now = document.getElementById(id);
           if (now && Math.abs(now.getBoundingClientRect().top - top) > 4) now.scrollIntoView({ block: "start" });
-        }, 700);
+        });
+        observer.observe(document.documentElement);
+        settle = window.setTimeout(() => observer?.disconnect(), 5000);
         window.addEventListener("wheel", cancel, { once: true, passive: true });
         window.addEventListener("touchstart", cancel, { once: true, passive: true });
         window.addEventListener("keydown", cancel, { once: true });
@@ -107,10 +111,12 @@ function useScrollOnNavigate() {
     }, 50);
     function cancel() {
       window.clearTimeout(settle);
+      observer?.disconnect();
     }
     return () => {
       window.clearInterval(poll);
       window.clearTimeout(settle);
+      observer?.disconnect();
       window.removeEventListener("wheel", cancel);
       window.removeEventListener("touchstart", cancel);
       window.removeEventListener("keydown", cancel);

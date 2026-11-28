@@ -63,7 +63,7 @@ function PlanCard({ plan, plans, best, featured }: { plan: PublicPlan; plans: Pu
       </ul>
       <Link
         to={`${ROUTE_PATHS.signup}?paket=${plan.id}`}
-        aria-label={`Coba gratis 14 hari, paket ${plan.name}`}
+        aria-label={`Coba gratis 14 hari, ${plan.name}`}
         className={ctaClass(featured ? "inverted" : "outline", "md", "mt-8 w-full")}
       >
         Coba gratis 14 hari
@@ -85,7 +85,7 @@ function SinglePlan({ plan, plans }: { plan: PublicPlan; plans: PublicPlan[] }) 
           {[
             ["Workspace siap dalam semenit", "Daftar dengan akun Google, isi nama usaha, dan undang tim Anda."],
             ["14 hari memakai semua fitur", "Buat proyek sungguhan, kirim tautan Portal Klien ke pasangan lewat WhatsApp."],
-            [`Lanjut dengan paket ${plan.name}`, "Bayar dari menu Langganan bila cocok. Masa langganan dimulai setelah masa coba habis."],
+            [`Lanjut dengan ${plan.name}`, "Bayar dari menu Langganan bila cocok. Masa langganan dimulai setelah masa coba habis."],
           ].map(([title, body], i) => (
             <li key={title} className="flex gap-4">
               <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border text-[14px] font-semibold tabular-nums">{i + 1}</span>

@@ -17,7 +17,7 @@ const STEPS = [
   },
   {
     title: "Kumpulkan bukti bayar.",
-    body: "Catat pembayaran dan lampirkan buktinya. Pembayaran yang salah catat bisa dipulihkan dalam 24 jam.",
+    body: "Catat pembayaran dan lampirkan buktinya. Salah catat? Anda bisa mengurungkannya sesaat setelah dihapus.",
   },
   {
     title: "Susun jadwal dan vendor.",
