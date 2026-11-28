@@ -16,12 +16,17 @@ import { useChosenPlan } from "@/modules/homepage/hooks/usePublicPlans";
 import { billingPeriod } from "@/modules/homepage/lib/planMath";
 import type { PublicPlan } from "@/modules/homepage/schemas/plan.schema";
 import { formatCurrency } from "@/shared/lib/formatters";
+import { photos } from "@/assets/photos";
+import { ProofSlip } from "@/modules/homepage/components/ProofSlip";
+import { SAMPLE } from "@/modules/homepage/data/sample";
 
 const INCLUDED = [
-  "Akses penuh semua fitur selama 14 hari",
+  "Semua fitur terbuka selama 14 hari",
   "Portal Klien untuk pasangan dan keluarga",
-  "Tanpa kartu kredit, tanpa tagihan otomatis",
+  "Harga paket ditulis terbuka di halaman utama",
 ];
+
+const SLIP = SAMPLE.term("t2");
 
 type GoogleAuthResponse = AuthSession | GoogleAuthOutcome;
 
@@ -102,6 +107,8 @@ export default function SignupPage() {
 
   return (
     <AuthSplitLayout
+      photo={photos.daftar}
+      slip={<ProofSlip title={SLIP.label} value={formatCurrency(SLIP.amount)} detail={`oleh ${SLIP.verifiedLabel}`} />}
       aside={
         <AuthAside
           title="Rapikan setiap pernikahan yang Anda tangani."
@@ -110,8 +117,10 @@ export default function SignupPage() {
       }
     >
       <AuthCard>
-        <h1 className="text-[28px] leading-tight font-extrabold tracking-[-0.03em] text-foreground">Coba ElProof gratis 14 hari</h1>
-        <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">Daftar dengan akun Google, workspace WO Anda siap dalam satu menit.</p>
+        <h1 className="text-[28px] leading-[34px] text-foreground">Coba ElProof gratis 14 hari</h1>
+        <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">
+          Daftar dengan akun Google, workspace WO Anda siap dalam satu menit. Tanpa kartu kredit dan tanpa tagihan otomatis.
+        </p>
 
         <div aria-live="polite">{chosenPlan && <ChosenPlanSummary plan={chosenPlan} />}</div>
 

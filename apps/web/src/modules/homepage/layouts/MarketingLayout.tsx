@@ -224,14 +224,14 @@ export default function MarketingLayout() {
         </div>
       </div>
 
-      <footer className="border-t border-border bg-background pt-14 pb-28 sm:pb-8 text-[14.5px] text-muted-foreground md:pt-16">
+      <footer className="border-t border-paper-line bg-paper pt-14 pb-28 sm:pb-8 text-[14.5px] text-muted-foreground md:pt-16">
         <Container>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.6fr_1fr_1fr_1.2fr_1.4fr]">
             <div className="col-span-2 md:col-span-1">
               <BrandMark />
               <p className="mt-4 max-w-[30ch]">Aplikasi kerja untuk wedding organizer Indonesia.</p>
               <p className="mt-3 max-w-[30ch] text-[13.5px]">
-                Dibuat oleh {COMPANY.brand}, {COMPANY.name}.
+                Dijalankan oleh {COMPANY.name} ({COMPANY.brand}), Bandung.
               </p>
             </div>
             {FOOTER_GROUPS.map((group) => (
@@ -264,10 +264,11 @@ export default function MarketingLayout() {
                   </li>
                 ))}
                 <li className="pt-1.5 leading-relaxed">{CONTACT.address}</li>
+                <li className="leading-relaxed">{CONTACT.hours}</li>
               </ul>
             </div>
           </div>
-          <p className="mt-12 border-t border-border pt-6 text-[13.5px]">
+          <p className="mt-12 border-t border-paper-line pt-6 text-[13.5px]">
             © {new Date().getFullYear()} {APP_NAME}. Seluruh hak cipta dilindungi.
           </p>
         </Container>

@@ -18,6 +18,10 @@ import { landingPathFor } from "@/shared/lib/auth-actions";
 import type { GoogleAuthOutcome, GoogleSignupState } from "@/modules/auth/types";
 import { usePageMeta } from "@/shared/hooks/usePageMeta";
 import { PUBLIC_PAGES } from "@/app/routes/public-pages";
+import { ProofSlip } from "@/modules/homepage/components/ProofSlip";
+import { SAMPLE } from "@/modules/homepage/data/sample";
+import { whatsappUrl } from "@/modules/homepage/data/contact";
+import { formatCurrency } from "@/shared/lib/formatters";
 
 // The sign-in screen uses the public site's surface (AuthSplitLayout, ADR-0038)
 // and the one ElProof palette (ADR-0039).
@@ -31,6 +35,8 @@ function loginErrorMessage(err: unknown, fallback: string) {
   }
   return fallback;
 }
+
+const SLIP = SAMPLE.term("dp");
 
 const LOGIN_FIELDS = (key: string) => key === "username" || key === "password";
 const LINK_FIELDS = (key: string) => key === "password";
@@ -180,6 +186,7 @@ export default function LoginPage() {
 
   return (
     <AuthSplitLayout
+      slip={<ProofSlip title={SLIP.label} value={formatCurrency(SLIP.amount)} detail={`oleh ${SLIP.verifiedLabel}`} />}
       aside={
         <AuthAside
           title="Setiap langkah menuju hari istimewa, tercatat rapi."
@@ -188,7 +195,7 @@ export default function LoginPage() {
       }
     >
         <AuthCard>
-          <h1 className="text-[28px] leading-tight font-extrabold tracking-[-0.03em] text-foreground">Masuk ke ElProof</h1>
+          <h1 className="text-[28px] leading-[34px] text-foreground">Masuk ke ElProof</h1>
           <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">
             {mfaToken
               ? "Masukkan kode verifikasi dari aplikasi autentikator Anda."
@@ -356,12 +363,26 @@ export default function LoginPage() {
           </div>
 
           {!mfaToken && !googleLink && (
-            <p className="mt-8 border-t border-border pt-5 text-center text-[14px] text-muted-foreground">
-              Belum memakai ElProof?{" "}
-              <Link to={ROUTE_PATHS.signup} className="font-semibold text-text-primary hover:underline">
-                Coba gratis 14 hari
-              </Link>
-            </p>
+            <div className="mt-8 grid gap-2 border-t border-border pt-5 text-center text-[14px] text-muted-foreground">
+              <p>
+                Belum memakai ElProof?{" "}
+                <Link to={ROUTE_PATHS.signup} className="font-semibold text-text-primary hover:underline">
+                  Coba gratis 14 hari
+                </Link>
+              </p>
+              <p>
+                Kesulitan masuk?{" "}
+                <a
+                  href={whatsappUrl("Halo ElProof, saya kesulitan masuk ke ElProof.")}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-text-primary hover:underline"
+                >
+                  Hubungi kami lewat WhatsApp
+                </a>
+                .
+              </p>
+            </div>
           )}
         </AuthCard>
     </AuthSplitLayout>

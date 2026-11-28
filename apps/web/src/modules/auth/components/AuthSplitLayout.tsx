@@ -1,57 +1,71 @@
 import type { ReactNode } from "react";
-import { LoginPhotoSlider } from "@/modules/auth/components/LoginPhotoSlider";
+import { photos } from "@/assets/photos";
 import { BrandMark } from "@/modules/homepage/components/BrandMark";
-import { ProofSeal } from "@/modules/homepage/components/ProofSeal";
+import { Photo, type PhotoSource } from "@/shared/components/ui/Photo";
 import { useDocumentSurface } from "@/shared/hooks/useDocumentSurface";
+import { cn } from "@/shared/lib/cn";
 import "@/theme/heading-font";
 
+interface AuthSplitLayoutProps {
+  /** The quiet text of the navy block: an `AuthAside`. Decorative (not a heading); each page puts its own h1 in the form. */
+  aside: ReactNode;
+  /** The licensed photo of the block (assets/photos). Masuk and Daftar pick their own. */
+  photo?: PhotoSource;
+  /** An optional `ProofSlip` stuck to the photo's lower left corner (sample data only). */
+  slip?: ReactNode;
+  children: ReactNode;
+}
+
 /**
- * Two-panel frame for every screen before sign-in (Masuk, Daftar, Siapkan
- * workspace, Undangan), on the public site's surface (ADR-0038): white page,
- * same navy and seal gold as every console (ADR-0045).
+ * Two-panel frame for every screen before sign-in (Masuk, Daftar, Siapkan workspace, Undangan) on the public site's
+ * surface (ADR-0038, ADR-0052): paper page, white form card, navy block with a licensed photo.
  *
- * Left (large screens): the photos chosen in Platform Console, under a navy
- * scrim so the words stay readable; without photos the navy panel carries the
- * seal instead of an empty gradient. Right: the form, which comes first on a
- * phone so the keyboard never covers it. `aside` is decorative text (not a
- * heading); each page puts its own h1 in the form column.
+ * Large screens: the navy block is the left 46 % and stays in view while the form scrolls. Phones: the form comes first,
+ * so the keyboard never covers it, and the photo with its text follows underneath. No text sits on a photo.
  */
-export function AuthSplitLayout({ aside, children }: { aside: ReactNode; children: ReactNode }) {
+export function AuthSplitLayout({ aside, photo = photos.masuk, slip, children }: AuthSplitLayoutProps) {
   useDocumentSurface("marketing");
   return (
-    <div className="flex min-h-screen bg-background text-foreground">
-      <div className="relative hidden overflow-hidden bg-primary lg:flex lg:w-[46%] lg:flex-col lg:justify-between lg:p-14">
-        <div className="pointer-events-none absolute -top-20 -right-20 opacity-30" aria-hidden>
-          <ProofSeal size={360} className="text-seal-on-primary" />
-        </div>
-        <LoginPhotoSlider />
-        {/* Navy only where the words sit (bottom); the top keeps the photo's own colours — a navy wash over the whole
-            photo turned pink flowers purple. A light dark shade at the top keeps the logo readable. */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary from-15% via-primary/70 via-40% to-transparent to-70%" aria-hidden />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/45 to-transparent" aria-hidden />
-        <BrandMark inverted className="relative z-10 self-start" />
-        <div className="relative z-10 max-w-md text-primary-foreground">{aside}</div>
-      </div>
-      <main className="flex w-full flex-col items-center px-4 py-8 sm:px-6 lg:w-[54%] lg:justify-center lg:py-12">
+    <div className="flex min-h-screen flex-col bg-paper text-foreground lg:flex-row lg:items-start">
+      <aside className="hidden bg-primary text-primary-foreground lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[46%] lg:flex-col lg:p-12">
+        <BrandMark inverted className="self-start" />
+        <figure className="relative mt-10 min-h-[240px] flex-1">
+          <div className="absolute inset-0">
+            <Photo photo={photo} sizes="(min-width: 1024px) 46vw, 100vw" className="h-full" />
+          </div>
+          {slip && <figcaption className="absolute bottom-0 left-6 z-10 translate-y-1/3">{slip}</figcaption>}
+        </figure>
+        <div className={cn("max-w-md", slip ? "mt-16" : "mt-10")}>{aside}</div>
+      </aside>
+
+      <main className="flex w-full flex-1 flex-col items-center px-4 py-8 sm:px-6 lg:min-h-screen lg:w-[54%] lg:flex-none lg:justify-center lg:py-12">
         <BrandMark className="mb-8 self-start sm:self-center lg:hidden" />
         <div className="w-full max-w-[440px]">{children}</div>
       </main>
+
+      <aside className="bg-primary px-4 pt-8 pb-12 text-primary-foreground sm:px-6 lg:hidden">
+        <figure className="mx-auto max-w-[560px]">
+          <Photo photo={photo} sizes="(min-width: 640px) 560px, calc(100vw - 32px)" className="aspect-[16/10]" />
+          {slip && <figcaption className="relative z-10 mx-3 -mt-10">{slip}</figcaption>}
+        </figure>
+        <div className={cn("mx-auto max-w-[560px]", slip ? "mt-8" : "mt-10")}>{aside}</div>
+      </aside>
     </div>
   );
 }
 
-/** The quiet panel text: a large statement and one sentence under it. */
+/** The quiet panel text: a statement in the heading face and one sentence under it. */
 export function AuthAside({ title, body }: { title: string; body: string }) {
   return (
     <>
-      <p className="text-[36px] leading-[1.08] font-extrabold tracking-[-0.03em]">{title}</p>
+      <p className="font-heading text-[28px] leading-[34px] font-semibold text-balance lg:text-[32px] lg:leading-[38px]">{title}</p>
       <div className="mt-5 h-px w-12 bg-seal-on-primary" aria-hidden />
-      <p className="mt-5 text-[16px] leading-relaxed text-on-primary-muted">{body}</p>
+      <p className="mt-5 text-[16px] leading-[26px] text-on-primary-muted">{body}</p>
     </>
   );
 }
 
 /** The form surface on the right. */
 export function AuthCard({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-2xl border border-border bg-card p-6 sm:p-9 ${className}`}>{children}</div>;
+  return <div className={`rounded-lg border border-paper-line bg-card p-6 sm:p-9 ${className}`}>{children}</div>;
 }
