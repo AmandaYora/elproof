@@ -127,6 +127,36 @@ contoh, segel (`ProofSeal`, `aria-hidden`). Miring 1,5° dari 768 px; di HP luru
 - Tidak ada luapan ke samping di 360 dan 375 px (dijaga `structure.spec.ts`; grid satu kolom memakai `grid-cols-1`).
 - Render pertama halaman publik tidak boleh bergantung pada browser (ukuran layar, storage, query string): baca di efek.
 
+### Lapisan (z-index) — header selalu di atas isi
+
+Satu aturan, satu mekanisme: **isi halaman adalah satu konteks susun sendiri.** `<main>` di `MarketingLayout` memakai `isolate`
+(`isolation: isolate`), jadi `z-10` pada slip, foto, atau kartu di dalamnya hanya berlaku **di antara sesama isi** dan tidak pernah
+bersaing dengan lapisan lengket di luarnya.
+
+| Lapisan | Elemen | Cara |
+|---|---|---|
+| Isi halaman | semua yang ada di `<main>` (slip bukti, layar produk, foto, kartu harga) | `relative`/`absolute` + `z-10` boleh, **terkurung** oleh `isolate` pada `<main>` |
+| Header dan bar aksi HP | `header[data-testid=site-header]`, `div[data-testid=phone-action-bar]` | `z-(--z-sticky)` (10), di luar `<main>`, menang karena konteks `<main>` bernilai z-auto |
+| Menu HP terbuka | `nav` di dalam header | ikut konteks header, jadi di atas isi |
+| "Lewati ke isi" saat fokus | tautan pertama | `z-(--z-banner)` |
+| Dialog, laci, popover, toast | portal ke `<body>` | skala `--z-*` di `theme.css`, selalu di luar `<main>` |
+
+- **Penyebab bug produksi (28 Nov 2026):** header `z-(--z-sticky)` = 10 dan `figcaption` Hero `z-10` seri; yang berikutnya di DOM
+  menang, jadi slip "Termin 2" melukis di atas tautan Kontak/Masuk dan tombol "Coba gratis" saat digulir ±500 px.
+- Aturan penulisan: elemen isi **tidak** memakai token `--z-*` (itu skala lapisan lengket dan lapisan di atas halaman); `z-10`
+  polos di dalam `<main>` cukup untuk "di atas foto". Komponen baru di isi tidak perlu memikirkan header.
+- Jangan memindahkan header atau bar aksi ke dalam `<main>`, dan jangan menghapus `isolate` dari `<main>`.
+- Halaman Masuk dan Daftar (`AuthSplitLayout`) tidak punya header lengket. Di layar lebar (`lg`) slip pada foto berada di dalam
+  `aside` yang `sticky` (konteks susun sendiri), jadi `z-10` terkurung di kolom foto dan tidak menutup formulir. Di bawah `lg`
+  `aside` tidak lengket dan tidak punya konteks sendiri; aman hanya karena letaknya setelah `<main>` dan tidak menimpa formulir
+  (dijaga tes yang sama).
+- Menu HP terbuka selalu di atas bar aksi: bar aksi disembunyikan selama menu terbuka (keduanya `z-(--z-sticky)`, jadi seri
+  tidak boleh dibiarkan bertumpang).
+- Dijaga `e2e/tests/layering.spec.ts`: titik di dalam header (kiri, tengah, kanan, tiap tautan dan tombol) dijawab elemen di
+  dalam header di setiap posisi gulir (langkah 120 px, titik tiap ±40 px) pada lebar 360/375/768/1024/1280/1440/1900/2560 untuk
+  Beranda, Tentang kami, FAQ, Kontak, dan halaman hukum; sama untuk bar aksi HP, menu HP terbuka (juga di layar pendek, melewati
+  ambang bar aksi), lompatan `#cara-kerja`/`#harga`, dan formulir Masuk/Daftar.
+
 ## 9. Harga
 
 Sumber `GET /api/v1/public/plans` (ADR-0038). Baris per paket, urut durasi; "RpX per bulan" dihitung; "Paling hemat" untuk harga

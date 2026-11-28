@@ -154,7 +154,7 @@ export default function MarketingLayout() {
       >
         Lewati ke isi
       </a>
-      <header className="sticky top-0 z-(--z-sticky) border-b border-border bg-background">
+      <header data-testid="site-header" className="sticky top-0 z-(--z-sticky) border-b border-border bg-background">
         <Container className="flex h-16 items-center justify-between gap-4 md:h-[68px]">
           <BrandMark />
 
@@ -209,7 +209,8 @@ export default function MarketingLayout() {
         </nav>
       </header>
 
-      <main id="isi" tabIndex={-1} className="flex-1 outline-none">
+      {/* `isolate`: the page is one stacking context, so no z-index inside it can climb to the header's layer (DESIGN-PUBLIC §8 Lapisan). */}
+      <main id="isi" tabIndex={-1} className="isolate flex-1 outline-none">
         <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
           <Outlet />
         </Suspense>
@@ -217,7 +218,8 @@ export default function MarketingLayout() {
 
       {/* Phones: the two next steps always within the thumb's reach (WhatsApp first: how most visitors ask). */}
       <div
-        hidden={!actionBar}
+        hidden={!actionBar || menuOpen}
+        data-testid="phone-action-bar"
         className="fixed inset-x-0 bottom-0 z-(--z-sticky) border-t border-border bg-background/95 px-4 py-3 backdrop-blur sm:hidden"
       >
         <div className="grid grid-cols-2 gap-2.5">
