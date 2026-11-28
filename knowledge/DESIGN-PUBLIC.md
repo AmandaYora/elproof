@@ -56,7 +56,7 @@ Badan Plus Jakarta Sans, tidak lebih tebal dari semibold.
 
 | Peran | Desktop | Tablet | HP |
 |---|---|---|---|
-| `display` (h1 hero Beranda) | 56/60 (≥1280 px: 64/68) | 44/50 | 34/40 |
+| `display` (h1 hero Beranda) | 48/54 (≥1280 px: 56/62) | 44/50 | 34/40 |
 | `pageTitle` (h1 halaman lain) | 40/46 | 40/46 | 34/40 |
 | `sectionTitle` (h2 bagian) | 36/42 | 36/42 | 28/34 |
 | `bandTitle` (h2 Layar produk, Cara kerja, Jaminan) | 40/48 | 40/48 | 28/34 |
@@ -75,8 +75,11 @@ Urutan mengikuti cara pemilik WO memutuskan: masalah → akibat → solusi → b
 Teks mengikuti tiga manfaat usaha: **waktu** (kembali ke tim), **biaya** (salah hitung dan kerja ulang berkurang), **pendapatan**
 (termin tertagih tepat waktu); tanpa angka hemat, persen, atau istilah teknis (HTTPS dan verifikasi dua langkah hanya anak kalimat).
 
-1. `Hero`: judul (elemen LCP), satu foto (satu-satunya gambar eager), `ProofSlip` di sudut kiri bawah foto (dari 1024 px foto
-   melebar ke tepi kanan layar); tombol utama "Coba gratis 14 hari", tautan "Lihat cara kerja", dan catatan "Tanpa kartu kredit".
+1. `Hero`: judul (elemen LCP) dan satu kalimat pendek yang menyebut dua hasil: proyek wedding lebih rapi dan klien lebih percaya
+   lewat Portal Klien; satu foto (satu-satunya gambar eager), `ProofSlip` di sudut kiri bawah foto. Dari 1024 px teks dan foto
+   berdampingan di dalam lebar isi: foto berhenti di tepi kanan isi (sejajar tombol "Coba gratis" di header, bukan tepi layar),
+   sudut membulat di semua sisi, tinggi seimbang dengan kolom teks; tombol utama "Coba gratis 14 hari", tautan "Lihat cara kerja",
+   dan catatan "Tanpa kartu kredit".
 2. `ProductScreens`: layar produk (WO Console dan Portal Klien) dari data contoh, dimuat lazy, dengan tiga catatan manfaat. Di
    bagian yang sama `TrustBand` (baris ringan): "20+ wedding organizer menggunakan ElProof", hanya bila API memberi angka (§10).
 3. `Problem`: pita kertas dalam; satu kalimat tebal bergaris emas tentang jam kerja yang habis, termin telat ditagih, dan salah

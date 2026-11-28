@@ -185,14 +185,14 @@ export function HeroScreens() {
   );
   return (
     <figure className="relative" aria-label="Contoh tampilan WO Console dan Portal Klien dengan data contoh">
-      <div className="relative sm:min-h-[560px] lg:min-h-[620px]">
-        <div className="hidden sm:ml-[16%] sm:block lg:ml-[19%]">
+      <div className="relative sm:min-h-[560px] lg:min-h-[620px] xl:min-h-[500px]">
+        <div className="hidden sm:ml-[16%] sm:block lg:ml-[19%] xl:ml-[244px]">
           <div aria-hidden>
             <ConsoleWindow />
           </div>
           <p className="mt-5 max-w-[52ch] pl-[30%] text-[14px] text-muted-foreground lg:pl-[24%]">{caption}</p>
         </div>
-        <div aria-hidden className="mx-auto w-full max-w-[264px] sm:absolute sm:top-[170px] sm:left-0 sm:mx-0 sm:w-[236px] lg:top-[200px] lg:w-[256px]">
+        <div aria-hidden className="mx-auto w-full max-w-[264px] sm:absolute sm:top-[170px] sm:left-0 sm:mx-0 sm:w-[236px] lg:top-[200px] lg:w-[256px] xl:top-[96px]">
           <PortalPhone />
         </div>
       </div>
